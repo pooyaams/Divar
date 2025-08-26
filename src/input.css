@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "vazir";
+    src: url("../fonts/Vazir.woff2") format("woff2");
+    font-display: swap;
+}
+
+@theme{
+    --font-vazir: "vazir";
+
+    --color-bgGray: #242424;
+    --color-secondary: hsla(0, 0%, 100%, 0.56);
+    --color-primary: #ffffffde;
+    --color-darkGray: #2D2D2D;
+    --color-red: #D14757;
+
+    --shadow-one: 0 1px 2px 0 hsla(0, 0%, 100%, 0.12);
+    --shadow-box: 0 10px 30px 1px rgba(255, 255, 255, 0.08);
+
+
+    --breakpoint-xl: 90rem;
+    --breakpoint-2xl: initial;
+
+}
+
+@layer base {
+    body{
+        font-family: "vazir", serif;
+    }
+    
+    input:focus{
+        outline: none;
+    }
+
+    input[type='checkbox']{
+        accent-color: black !important;
+    }
+}
+
+@layer components {
+
+    .sidebar {
+        height: 100vh !important;
+        scrollbar-width: none;
+    }
+
+    .ad-card {
+        @apply p-1 md:p-2;
+
+        .content {
+            @apply flex border border-[#fff]/8 p-4 rounded-sm;
+        }
+
+        .info {
+            @apply w-full flex flex-col justify-between  text-secondary text-sm/6;
+
+            .title {
+                @apply text-sm md:text-base/7 line-clamp-2 font-bold overflow-hidden text-primary ;
+            }
+
+            .details {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .time-location {
+
+                overflow: hidden !important;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+
+                @apply pr-0.5 text-xs lg:text-sm font-bold md:font-normal ;
+
+                .red-text {
+                    @apply text-[#d14757];
+                }
+            }
+
+        }
+
+        .image {
+
+            @apply relative min-w-34 h-34 flex justify-center;
+
+            img {
+                @apply  mr-1 rounded-sm;
+            }
+
+            .up {
+                @apply absolute top-1 left-1 flex items-center gap-x-1 text-[#fafafa] text-xs/6 font-bold bg-[#000000b3] pl-2 pr-1 rounded-sm;
+
+                img {
+                    @apply size-4
+                }
+
+            }
+
+            .down {
+                @apply absolute bottom-1;
+
+                div {
+                    @apply flex items-center justify-center gap-x-1 text-[#fafafa] text-xs/6 font-bold bg-[#000000b3] rounded-sm pl-2 pr-1;
+                }
+
+                img {
+                    @apply size-4
+                }
+            }
+        }
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    .price-label-dots::before {
+        content: "";
+        @apply absolute flex size-0.5 rounded-full bg-primary/40
+    }
+
+
+    .custom-scroll::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+        background-color: #242424 !important;
+        border-radius: 4px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+        background-color: #373737; /* رنگ خود دکمه اسکرول (thumb) */
+        border-radius: 4px;
+        margin-right: 3px;
+    }
+
+    /* برای Firefox */
+    .custom-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #373737 #242424;
+    }
+
+    .direction-ltr {
+        direction: ltr !important;
+    }
+    .direction-rtl {
+        direction: rtl !important;
+    }
+
+}
+
+
+@utility container {
+
+    @apply mx-auto px-2 md:px-4 lg:px-2.5 max-lg:max-w-full;
+}
+
+
+
+
