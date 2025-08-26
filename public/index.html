@@ -62,7 +62,7 @@
             <div class="mt-10">
                 <!--search cities-->
                 <div class="relative">
-                    <input type="text" class="w-full h-10 text-primary rounded border border-secondary/60 hover:border-primary/50 focus:border-primary/80 pr-10 py-px" placeholder="جستجوی شهر">
+                    <input id="citySearchInput" type="text" class="w-full h-10 text-primary rounded border border-secondary/60 hover:border-primary/50 focus:border-primary/80 pr-10 py-px" placeholder="جستجوی شهر">
 
                     <!--🔍 icon-->
                     <div class="absolute top-2 right-2">
@@ -74,24 +74,15 @@
                     <!--search result-->
                     <div class="w-full absolute bg-bgGray shadow-box">
                         <!--not found-->
-                        <div class="h-70 flex flex-col justify-center items-center hidden">
+                        <div id="searchNotFound" class="h-70 flex flex-col justify-center items-center hidden">
                             <img src="./images/city-search-icon.png" alt="search-icon">
                             <span class="text-secondary text-xs"> نتیجه ایی برای جستجوی شما یافت نشد.</span>
                         </div>
 
                         <!--result-->
-                        <div class="max-h-80 overflow-auto custom-scroll hidden">
-                            <ul class="flex flex-col text-primary text-sm *:p-4 *:hover:bg-secondary/5">
-                                <li><a href="#">تهران</a></li>
-                                <li><a href="#">مشهد</a></li>
-                                <li><a href="#">کرج</a></li>
-                                <li><a href="#">ساری</a></li>
-                                <li><a href="#">تبریز</a></li>
-                                <li><a href="#">آمل</a></li>
-                                <li><a href="#">بابل</a></li>
-                                <li><a href="#">دماوند</a></li>
-                                <li><a href="#">شیراز</a></li>
-                                <li><a href="#">اصفهان</a></li>
+                        <div id="citySearchResultContainer" class="max-h-80 overflow-auto custom-scroll hidden">
+                            <ul id="citySearchResult" class="flex flex-col text-primary text-sm *:p-4 *:hover:bg-secondary/5">
+                                <!--search result-->
                             </ul>
                         </div>
                     </div>

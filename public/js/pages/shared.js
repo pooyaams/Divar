@@ -2,8 +2,7 @@ import {getSocials} from "../utils/socials.js";
 import {baseUrl} from "../utils/utils.js";
 
 window.addEventListener('load', () => {
-    showSocialAccounts()
-
+    showSocialAccounts();
 });
 
 const showSocialAccounts = async () => {
