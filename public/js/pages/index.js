@@ -1,6 +1,7 @@
 import {getAllLocations} from "../utils/cities.js";
 
 const popularCitiesContainer = document.querySelector('#popular-cities-container');
+const loader = document.querySelector('#loader');
 
 const showPopularCities = (cities) => {
 
@@ -22,6 +23,8 @@ const showPopularCities = (cities) => {
 window.addEventListener('load', async () => {
     const locations = await getAllLocations();
     const { cities } = locations.data;
+
+    loader.classList.add('hidden');
 
     showPopularCities(cities);
 });
