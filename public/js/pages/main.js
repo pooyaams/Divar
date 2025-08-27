@@ -18,6 +18,6 @@ window.addEventListener('load', async () => {
 
     showPosts(posts.data.posts, postsContainer);
 
-    // showCategories(categories, categoryContainer);
+    showCategories(categories, categoryContainer);
 });
 
