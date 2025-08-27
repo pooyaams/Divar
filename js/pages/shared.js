@@ -7,7 +7,6 @@ window.addEventListener('load', () => {
 
 const showSocialAccounts = async () => {
     const SocialResponse = await getSocials();
-    console.log(SocialResponse)
 
     const socialContainer = document.querySelector('#socials-container');
 
