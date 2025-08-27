@@ -34,10 +34,19 @@ const calculateRelativeTime = (date) => {
     }
 }
 
+const setUrlSearchParam = (param, value) => {
+    const url = new URL(location.href);
+    const searchParam = url.searchParams;
+
+    searchParam.set(param, value);
+
+    location.href = url.href;
+}
+
 export {
     baseUrl,
     saveToLocalStorage,
     getFromLocalStorage,
-    calculateRelativeTime
-
+    calculateRelativeTime,
+    setUrlSearchParam
 }
