@@ -62,7 +62,7 @@ const citySearch = (event, allCities) => {
 }
 
 const citySelectHandler = (cityName, cityId) => {
-    saveToLocalStorage('city', [{name: cityName, Id: cityId}]);
+    saveToLocalStorage('cities', [{name: cityName, id: cityId}]);
     location.href = 'main.html';
 }
 

@@ -8,8 +8,36 @@ const getFromLocalStorage = (key) => {
     return JSON.parse(localStorage.getItem(key));
 }
 
+const calculateRelativeTime = (date) => {
+    const now = new Date();
+    const createdDate = new Date(date);
+
+    const timeDifference = now - createdDate;
+    const min = Math.floor(timeDifference / 1000 / 60);
+    const hour = Math.floor(min / 60);
+    const day = Math.floor(hour / 24);
+    const month = Math.floor(day / 30);
+    const year = Math.floor(month / 12);
+
+    if (min < 1){
+        return "لحظاتی قبل";
+    } else if (hour < 1) {
+        return `${min} دقیقه قبل`;
+    } else if (day < 1){
+        return `${hour} ساعت قبل`;
+    } else if (month < 1){
+        return `${day} روز قبل`;
+    } else if (year < 1){
+        return `${month} ماه قبل`;
+    } else {
+        return `${year} سال قبل`;
+    }
+}
+
 export {
     baseUrl,
     saveToLocalStorage,
     getFromLocalStorage,
+    calculateRelativeTime
+
 }

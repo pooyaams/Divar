@@ -1,0 +1,62 @@
+import {baseUrl, calculateRelativeTime} from "./utils.js";
+
+const getPosts = async (cityId) => {
+    const api = `${baseUrl}/v1/post/?city=${cityId}`;
+
+    try {
+        const res = await fetch(api);
+
+        return await res.json();
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const showPosts = (posts, parent) => {
+    posts.forEach((post) => {
+        parent.insertAdjacentHTML("beforeend",
+            `
+                <div class="ad-card">
+                    <article>
+                        <a href="#" class="content">
+                            <div class="info">
+                                <h3 class="title">${post.title}</h3>
+                                <div class="card-footer">
+                                    <div class="details">
+                                        <p>${post.dynamicFields[0].data}</p>
+                                        <p>${post.price === 0 ? 'توافقی' : post.price.toLocaleString() + ' تومان '}</p>
+                                    </div>
+                                    <div class="time-location">
+                                        <span class="red-text">${calculateRelativeTime(post.createdAt)}</span>
+                                        <span> در ${post.neighborhood.name}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="image">
+                                ${
+                                    post.pics.length ? 
+                                        `
+                                            <img src="${baseUrl}/${post.pics[0].path}" alt="">
+                                        ` 
+                                        :
+                                        `
+                                            <div class="w-full flex items-center justify-center bg-stone-900/40">
+                                               <img src="images/no-camera.png" alt="">
+                                            </div> 
+                                        `
+                                }
+                               
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            `
+        );
+    })
+}
+
+export {
+    getPosts,
+    showPosts
+}
