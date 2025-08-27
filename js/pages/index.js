@@ -1,4 +1,5 @@
 import {getAllLocations} from "../utils/cities.js";
+import {getFromLocalStorage, saveToLocalStorage} from "../utils/utils.js";
 
 const popularCitiesContainer = document.querySelector('#popular-cities-container');
 const loader = document.querySelector('#loader');
@@ -17,7 +18,7 @@ const showPopularCities = (cities) => {
         popularCitiesContainer.insertAdjacentHTML("beforeend",
 
             `
-                <a href="main.html?city=${city}" onclick="getSelectedCity(event, '${city.href}')">${city.name}</a>
+                <span onclick="citySelectHandler('${city.name}', '${city.id}')">${city.name}</span>
             `
         );
     });
@@ -43,7 +44,7 @@ const citySearch = (event, allCities) => {
             searchedCities.forEach((city) => {
                 citySearchResult.insertAdjacentHTML("beforeend",
                     `
-                        <li><a href="#">${city.name}</a></li>
+                        <li><span onclick="citySelectHandler('${city.name}', '${city.id}')">${city.name}</span></li>
                     `
                 );
             });
@@ -60,9 +61,29 @@ const citySearch = (event, allCities) => {
 
 }
 
+const citySelectHandler = (cityName, cityId) => {
+    saveToLocalStorage('city', [{name: cityName, Id: cityId}]);
+    location.href = 'main.html';
+}
+
+const goToLastCity = () => {
+    const city = getFromLocalStorage('city');
+    if (city) {
+        location.href = 'main.html';
+    }
+}
+
+window.citySelectHandler = citySelectHandler;
+
 window.addEventListener('load', async () => {
+
+    // go to last selected city if exists
+    goToLastCity();
+
     const locations = await getAllLocations();
     const { cities } = locations.data;
+
+    console.log(cities)
 
     loader.classList.add('hidden');
 
