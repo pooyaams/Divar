@@ -152,11 +152,14 @@
             stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
     </symbol>
-    <symbol id="home" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+    <symbol id="home" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
     </symbol>
-    <symbol id="plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    <symbol id="plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
     </symbol>
 
 </svg>
@@ -307,8 +310,49 @@
             <!--content-->
             <main class="w-full">
                 <!--categories-->
-                <ul id="categoryContainer" class="pt-3 *:text-secondary *:text-sm/7 *:font-bold *:hover:text-primary *:transition-colors *:duration-300 *:cursor-pointer">
+                <ul id="categoryContainer"
+                    class="flex flex-col gap-y-3 pt-3 *:text-secondary *:text-sm/7 *:font-bold">
                     <!--categories-->
+                    <li class="hover:text-primary transition-colors duration-300 cursor-pointer">
+                        <a class="flex items-center gap-x-3 " href="#">
+                            <svg class="size-4">
+                                <use href="#arrow-right"></use>
+                            </svg>
+                            همه آگهی ها
+                        </a>
+                    </li>
+                    <li>
+                        <span class="flex items-center gap-x-3 text-primary font-bold">
+                            <svg class="size-4 rotate-90">
+                                <use href="#chevron-down"></use>
+                            </svg>
+                            کالای دیجیتال
+                        </span>
+                    </li>
+                    <li>
+                        <ul class="flex flex-col gap-y-2 pr-10 *:text-secondary *:text-sm/7 *:font-bold *:hover:text-primary *:transition-colors *:duration-300 *:cursor-pointer">
+                            <li>
+                                <a class="flex items-center gap-x-3 " href="#">
+                                    همه آگهی ها
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center gap-x-3 " href="#">
+                                    همه آگهی ها
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center gap-x-3 " href="#">
+                                    همه آگهی ها
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center gap-x-3 " href="#">
+                                    همه آگهی ها
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <!--filters-->
@@ -416,8 +460,9 @@
                         <li><a href="#">پشتیبانی و قوانین</a></li>
                     </ul>
                 </div>
-                <div id="socials-container" class="social flex justify-center items-center gap-x-8 my-4 **:hover:text-primary **:transition-colors **:duration-300">
-                <!--social media accounts-->
+                <div id="socials-container"
+                     class="social flex justify-center items-center gap-x-8 my-4 **:hover:text-primary **:transition-colors **:duration-300">
+                    <!--social media accounts-->
                 </div>
                 <div class="namad flex my-10">
                     <a href="#"><img src="./images/etemad.png" alt=""></a>
@@ -479,7 +524,7 @@
                 <span>انواع آگهی‌ها و نیازمندی های تهران</span>
             </div>
             <div id="postsContainer" class="ads grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-            <!--posts-->
+                <!--posts-->
             </div>
         </main>
     </div>
@@ -556,7 +601,8 @@
             <main class="cities-container md:max-h-100 overflow-auto custom-scroll mx-px px-4 sm:px-8 py-2">
                 <div class="divide-y divide-secondary/10 ">
                     <div class="py-3">
-                        <label for="whole-iran" class="checkbox-container flex items-center justify-between cursor-pointer">
+                        <label for="whole-iran"
+                               class="checkbox-container flex items-center justify-between cursor-pointer">
                             <span class="text-primary font-bold">کل ایران</span>
                             <input id="whole-iran" class="custom-checkbox size-4" checked type="checkbox">
                             <span class="checkmark"></span>
