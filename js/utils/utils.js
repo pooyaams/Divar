@@ -43,10 +43,17 @@ const setUrlSearchParam = (param, value) => {
     location.href = url.href;
 }
 
+const getUrlSearchParam = (param) => {
+    const url = new URL(location.href);
+
+    return url.searchParams.get(param);
+}
+
 export {
     baseUrl,
     saveToLocalStorage,
     getFromLocalStorage,
     calculateRelativeTime,
-    setUrlSearchParam
+    setUrlSearchParam,
+    getUrlSearchParam
 }
