@@ -49,11 +49,21 @@ const getUrlSearchParam = (param) => {
     return url.searchParams.get(param);
 }
 
+const deleteUrlSearchParam = (param) => {
+    const url = new URL(location.href);
+    const searchParam = url.searchParams;
+
+    searchParam.delete(param);
+
+    location.href = url.href;
+}
+
 export {
     baseUrl,
     saveToLocalStorage,
     getFromLocalStorage,
     calculateRelativeTime,
     setUrlSearchParam,
-    getUrlSearchParam
+    getUrlSearchParam,
+    deleteUrlSearchParam
 }
