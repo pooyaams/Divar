@@ -167,7 +167,6 @@
 <!-- laptop header -->
 <header class="h-16 shadow-one hidden lg:block bg-bgGray fixed top-0 left-0 right-0 z-20">
     <nav class="max-w-360 h-full mx-auto flex justify-between px-4">
-
         <div class="header-right flex items-center gap-x-2 xl:gap-x-4">
             <!-- logo -->
             <div class="logo">
@@ -189,15 +188,18 @@
                         <use href="#chevron-down"></use>
                     </svg>
                 </div>
-                <div class="search-input relative flex mr-2">
-                    <input type="text" placeholder="جستجو در همهٔ آگهی‌ها"
-                           class="w-70 xl:w-120 h-10 bg-[#ffffff14] rounded-sm pr-3 text-primary text-sm font-bold focus:outline-0">
+                <form class="search-input relative flex mr-2" onsubmit="return false">
+                    <input id="global-search-laptop-input" autocomplete="off" type="text" placeholder="جستجو در همهٔ آگهی‌ها"
+                           class="w-70 xl:w-120 h-10 bg-[#ffffff14] rounded-sm pr-3 text-primary text-sm  focus:outline-0">
                     <div class="absolute left-2 top-3 text-[#ffffff52]">
-                        <svg class="size-4">
+                        <svg id="global-search-icon" class="size-4">
                             <use href="#magnifying-glass"></use>
                         </svg>
+                        <svg id="global-search-x-icon" class="size-4 hidden">
+                            <use href="#x-mark"></use>
+                        </svg>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
 
