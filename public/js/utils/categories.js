@@ -67,7 +67,7 @@ const showCategories = (categories, parent) => {
                     </li>
                     <li>
                         <span class="pt-3 pr-10 text-sm text-primary font-bold">${subCategory.title}</span>
-                        <ul class="flex flex-col gap-y-2 pr-2 mt-3 mr-16 border-r border-secondary/30 *:text-secondary *:text-sm/7 *:font-bold *:hover:text-primary *:transition-colors *:duration-300 *:cursor-pointer">
+                        <ul class="flex flex-col gap-y-2 pr-2 mt-3 mr-14 border-r border-secondary/30 *:text-secondary *:text-sm/7 *:font-bold *:hover:text-primary *:transition-colors *:duration-300 *:cursor-pointer">
                             ${subCategory.subCategories.map(renderSubMenuTemplate).join("")}
                         </ul>
                     </li>
