@@ -3,9 +3,13 @@ import {baseUrl, calculateRelativeTime, getUrlSearchParam} from "./utils.js";
 const getPosts = async (cityId) => {
     let api = `${baseUrl}/v1/post/?city=${cityId}`;
     const categoryId = getUrlSearchParam('category');
+    const search = getUrlSearchParam('search');
 
     if (categoryId) {
         api += `&categoryId=${categoryId}`;
+    }
+    if (search) {
+        api += `&search=${search}`;
     }
 
     try {

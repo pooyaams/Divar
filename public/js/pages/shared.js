@@ -30,7 +30,7 @@ const globalSearchHandler = () => {
     const globalSearchValue = getUrlSearchParam('search');
 
     globalSearchLaptopInput?.addEventListener('keyup', (event) => {
-        if(event.keyCode === 13){
+        if(event.keyCode === 13 && event.target.value.trim()) {
             setUrlSearchParam("search", event.target.value.trim());
         }
 
