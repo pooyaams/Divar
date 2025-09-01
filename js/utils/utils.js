@@ -58,6 +58,14 @@ const deleteUrlSearchParam = (param) => {
     location.href = url.href;
 }
 
+const showModal = (id) => {
+    document.querySelector(`#${id}`)?.classList.remove('hidden');
+}
+
+const hideModal = (id) => {
+    document.querySelector(`#${id}`)?.classList.add('hidden');
+}
+
 export {
     baseUrl,
     saveToLocalStorage,
@@ -65,5 +73,7 @@ export {
     calculateRelativeTime,
     setUrlSearchParam,
     getUrlSearchParam,
-    deleteUrlSearchParam
+    deleteUrlSearchParam,
+    showModal,
+    hideModal,
 }

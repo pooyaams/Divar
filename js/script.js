@@ -13,8 +13,6 @@ const mobileSearch = document.querySelector('#mobile-search');
 const mobileSearchModal = document.querySelector('#mobile-search-modal');
 const mobileSearchBack = document.querySelector('#mobile-search-back');
 const mobileSearchInput = document.querySelector('#mobile-search-input');
-const mobileSearchInputEmptyIcon = document.querySelector('#mobile-search-input-empty');
-const mobileSearchInputFullIcon = document.querySelector('#mobile-search-input-full');
 const mobileNavbarItem = document.querySelectorAll('.mobile-navbar-item');
 const overlay = document.querySelector('#overlay');
 
@@ -40,7 +38,7 @@ document.addEventListener("click", (e) => {
 });
 
 
-priceFilterInput.forEach((input) => {
+priceFilterInput?.forEach((input) => {
     const parent = input.parentElement;
     const p = parent.querySelector('p');
     const svg = parent.querySelector('svg');
@@ -113,22 +111,6 @@ mobileSearchBack.addEventListener('click', (e) => {
     mobileSearchModal.classList.add('hidden');
     body.style.overflowY = '';
 
-});
-
-mobileSearchInput.addEventListener('input', (e) => {
-    if (e.target.value !== "") {
-        mobileSearchInputEmptyIcon.classList.add('hidden');
-        mobileSearchInputFullIcon.classList.remove('hidden');
-    } else {
-        mobileSearchInputEmptyIcon.classList.remove('hidden');
-        mobileSearchInputFullIcon.classList.add('hidden');
-    }
-});
-
-mobileSearchInputFullIcon.addEventListener('click', (e) => {
-    mobileSearchInput.value = "";
-    mobileSearchInputEmptyIcon.classList.remove('hidden');
-    mobileSearchInputFullIcon.classList.add('hidden');
 });
 
 mobileNavbarItem.forEach((btn) => {
