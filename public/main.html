@@ -331,7 +331,7 @@
                             </span>
                         </button>
                     </div>
-                    <div class="filters-container">
+                    <div class="divide-y divide-white/5" id="filters-container">
                         <div class="filter py-4 transition-all duration-300">
                             <button id="price-panel-btn" aria-expanded="true" aria-controls="price-panel"
                                     class="filter-btn w-full flex items-center gap-x-1.5 text-primary text-xs font-bold cursor-pointer">
@@ -376,36 +376,23 @@
 
                             </div>
                         </div>
-                        <div class="filter py-4 transition-all duration-300">
-                            <button aria-expanded="false"
-                                    class="filter-btn flex items-center gap-x-1.5 text-primary text-xs font-bold cursor-pointer">
-                                <svg class="main-svg size-5 text-secondary">
-                                    <use href="#chevron-down"></use>
-                                </svg>
-                                وضعیت آگهی
-                            </button>
-                            <div class="flex flex-col gap-y-2 pr-3 max-h-0 overflow-hidden transition-all duration-300">
-                                <div class="flex flex-col gap-y-2 py-2">
-                                    <div class="flex justify-between items-center">
-                                        <label for="with-picture">
-                                            <span class="text-xs text-secondary">عکس دار</span>
-                                        </label>
-                                        <label class="switch">
-                                            <input id="with-picture" type="checkbox">
-                                            <span class="slider"></span>
-                                        </label>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <label for="fast">
-                                            <span class="text-xs text-secondary">فوری</span>
-                                        </label>
-                                        <label class="switch">
-                                            <input id="fast" type="checkbox">
-                                            <span class="slider"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="flex justify-between items-center py-3 px-1.5">
+                            <label for="with-picture">
+                                <span class="text-xs text-secondary">عکس دار</span>
+                            </label>
+                            <label class="switch">
+                                <input id="with-picture" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex justify-between items-center py-3 px-1.5">
+                            <label for="exchange">
+                                <span class="text-xs text-secondary">معاوضه</span>
+                            </label>
+                            <label class="switch">
+                                <input id="exchange" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -899,7 +886,6 @@
                     <use href="#x-mark"></use>
                 </svg>
             </div>
-
         </form>
     </div>
     <div class="flex justify-center py-3">
@@ -943,7 +929,7 @@
 </div>
 
 <script src="./js/pages/shared.js" type="module"></script>
-<script src="./js/script.js"></script>
 <script src="./js/pages/main.js" type="module"></script>
+<script src="./js/script.js"></script>
 </body>
 </html>

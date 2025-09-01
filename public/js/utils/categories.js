@@ -47,6 +47,8 @@ const showCategories = (categories, parent) => {
             const subCategory = findSubCategory(categories, categoryId);
             const parentCategory = findCategory(categories, subCategory.parent);
 
+            showDynamicFilters(subCategory.filters);
+
             parent.insertAdjacentHTML("beforeend",
                 `
                     <li class="hover:text-primary transition-colors duration-300 cursor-pointer">
@@ -115,6 +117,54 @@ const findSubCategory = (categories, subCategoryId) => {
     return categories
         .flatMap(category => category.subCategories)
         .find((subCategory) => subCategory._id === subCategoryId);
+}
+
+const showDynamicFilters = (filters) => {
+
+    console.log(filters)
+
+    const filtersContainer = document.querySelector('#filters-container');
+
+    filters.forEach((filter) => {
+        if (filter.type === "selectbox") {
+            filtersContainer.insertAdjacentHTML("afterbegin",
+                `
+                    <div class="filter py-4 transition-all duration-300">
+                        <button id="filter-btn" aria-expanded="false" aria-controls="filter-panel"
+                                class="filter-btn w-full flex items-center gap-x-1.5 text-primary text-xs font-bold cursor-pointer">
+                            <svg class="main-svg size-5 text-secondary">
+                                <use href="#chevron-down"></use>
+                            </svg>
+                            ${filter.name}
+                        </button>
+                        <div id="filter-panel" aria-labelledby="filter-btn"
+                             class="transition-[max-height] duration-300 max-h-0 overflow-hidden">
+                            <div class="pt-3">
+                                <select id="${filter.slug}" class="price-filter-input bg-bgGray w-full h-9 pl-13 pr-2 rounded-md text-secondary border border-secondary/60 hover:border-secondary focus:outline-0">
+                                    <option class="hidden">انتخاب کنید.</option>
+                                    ${filter.options.map((option) => `<option value="${option}">${option}</option>`).join("")}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `
+            );
+        }else if(filter.type === "checkbox"){
+            filtersContainer.insertAdjacentHTML("beforeend",
+                `
+                    <div class="flex justify-between items-center py-3 px-1.5">
+                        <label for="${filter.slug}">
+                            <span class="text-xs text-secondary">${filter.name}</span>
+                        </label>
+                        <label class="switch">
+                            <input id="${filter.slug}" type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                `
+            );
+        }
+    });
 }
 
 window.categoryClickHandler = categoryClickHandler;
