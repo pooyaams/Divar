@@ -18,26 +18,27 @@ const mobileSearchInputFullIcon = document.querySelector('#mobile-search-input-f
 const mobileNavbarItem = document.querySelectorAll('.mobile-navbar-item');
 const overlay = document.querySelector('#overlay');
 
-filterBtn.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-        let open = e.currentTarget.getAttribute('aria-expanded') === "true";
-        const panel = e.currentTarget.nextElementSibling;
-        const svg = e.currentTarget.querySelector('svg');
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn"); // کلاس دکمه‌هات
+    if (!btn) return;
 
-        if (open) {
-            e.currentTarget.setAttribute('aria-expanded', "false")
-            panel.style.maxHeight = "0";
-            panel.classList.toggle('overflow-hidden');
-            svg.classList.toggle('rotate-180')
-        } else {
-            e.currentTarget.setAttribute('aria-expanded', "true")
-            panel.style.maxHeight = `${panel.scrollHeight}px`;
-            panel.classList.toggle('overflow-hidden');
-            svg.classList.toggle('rotate-180')
-        }
+    let open = btn.getAttribute('aria-expanded') === "true";
+    const panel = btn.nextElementSibling;
+    const svg = btn.querySelector('svg');
 
-    })
+    if (open) {
+        btn.setAttribute('aria-expanded', "false")
+        panel.style.maxHeight = "0";
+        panel.classList.toggle('overflow-hidden');
+        svg.classList.remove('rotate-180');
+    } else {
+        btn.setAttribute('aria-expanded', "true")
+        panel.style.maxHeight = `${panel.scrollHeight}px`;
+        panel.classList.toggle('overflow-hidden');
+        svg.classList.toggle('rotate-180');
+    }
 });
+
 
 priceFilterInput.forEach((input) => {
     const parent = input.parentElement;
