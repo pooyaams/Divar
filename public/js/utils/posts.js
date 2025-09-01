@@ -1,7 +1,12 @@
-import {baseUrl, calculateRelativeTime} from "./utils.js";
+import {baseUrl, calculateRelativeTime, getUrlSearchParam} from "./utils.js";
 
 const getPosts = async (cityId) => {
-    const api = `${baseUrl}/v1/post/?city=${cityId}`;
+    let api = `${baseUrl}/v1/post/?city=${cityId}`;
+    const categoryId = getUrlSearchParam('category');
+
+    if (categoryId) {
+        api += `&categoryId=${categoryId}`;
+    }
 
     try {
         const res = await fetch(api);
@@ -14,9 +19,10 @@ const getPosts = async (cityId) => {
 }
 
 const showPosts = (posts, parent) => {
-    posts.forEach((post) => {
-        parent.insertAdjacentHTML("beforeend",
-            `
+    if (posts.length){
+        posts.forEach((post) => {
+            parent.insertAdjacentHTML("beforeend",
+                `
                 <div class="ad-card">
                     <article>
                         <a href="#" class="content">
@@ -35,25 +41,33 @@ const showPosts = (posts, parent) => {
                             </div>
                             <div class="image">
                                 ${
-                                    post.pics.length ? 
-                                        `
+                    post.pics.length ?
+                        `
                                             <img src="${baseUrl}/${post.pics[0].path}" alt="">
-                                        ` 
-                                        :
                                         `
+                        :
+                        `
                                             <div class="w-full flex items-center justify-center bg-stone-900/40">
                                                <img src="images/no-camera.png" alt="">
                                             </div> 
                                         `
-                                }
+                }
                                
                             </div>
                         </a>
                     </article>
                 </div>
             `
-        );
-    })
+            );
+        });
+    }else {
+        parent.className = 'flex items-center justify-center mt-20';
+        parent.insertAdjacentHTML("beforeend",
+            `
+                <span class="font-bold text-red text-xl">آگهی یافت نشد.</span>
+            `
+        )
+    }
 }
 
 export {
