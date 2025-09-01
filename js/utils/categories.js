@@ -42,15 +42,17 @@ const showCategories = (categories, parent) => {
                         </ul>
                     </li>
                 `
-            )
+            );
         }else{
             const subCategory = findSubCategory(categories, categoryId);
-            const parentCategory = findCategory(categories, subCategory.parent);
 
-            showDynamicFilters(subCategory.filters);
+            if (subCategory) {
 
-            parent.insertAdjacentHTML("beforeend",
-                `
+                const parentCategory = findCategory(categories, subCategory?.parent);
+                showDynamicFilters(subCategory.filters);
+
+                parent.insertAdjacentHTML("beforeend",
+                    `
                     <li class="hover:text-primary transition-colors duration-300 cursor-pointer">
                         <a class="flex items-center gap-x-3 " href="#" onclick="deleteUrlSearchParam('category')">
                             <svg class="size-4">
@@ -74,7 +76,41 @@ const showCategories = (categories, parent) => {
                         </ul>
                     </li>
                 `
-            );
+                );
+            }else {
+                const subSubCategory = findSubSubCategory(categories, categoryId);
+                const subSubCategoryParent = findSubCategory(categories, subSubCategory?.parent);
+                const subCategoryParent = findCategory(categories, subSubCategoryParent?.parent);
+
+                showDynamicFilters(subSubCategory.filters);
+
+                parent.insertAdjacentHTML("beforeend",
+                    `
+                    <li class="hover:text-primary transition-colors duration-300 cursor-pointer">
+                        <a class="flex items-center gap-x-3 " href="#" onclick="deleteUrlSearchParam('category')">
+                            <svg class="size-4">
+                                <use href="#arrow-right"></use>
+                            </svg>
+                            همه آگهی ها
+                        </a>
+                    </li>
+                    <li>
+                        <span class="flex items-center gap-x-3 text-primary font-bold cursor-pointer" onclick="categoryClickHandler('${subCategoryParent._id}')">
+                            <svg class="size-4">
+                                <use href="#chevron-down"></use>
+                            </svg>
+                            ${subCategoryParent.title}
+                        </span>
+                    </li>
+                    <li>
+                        <span class="pt-3 pr-10 text-sm text-primary font-bold">${subSubCategoryParent.title}</span>
+                        <ul class="flex flex-col gap-y-2 mt-3 mr-14 border-r border-secondary/30 *:text-secondary *:text-sm/7 *:font-bold *:hover:text-primary *:transition-colors *:duration-300 *:cursor-pointer">
+                            ${subSubCategoryParent.subCategories.map(renderSubMenuTemplate).join("")}
+                        </ul>
+                    </li>
+                `
+                );
+            }
         }
     }else{
         categories.forEach((category) => {
@@ -99,9 +135,11 @@ const categoryClickHandler = (id) => {
 }
 
 const renderSubMenuTemplate = (subCategory) => {
+    const categoryId = getUrlSearchParam('category')
+
     return `
-        <li>
-            <span class="flex items-center gap-x-3 cursor-pointer" onclick="categoryClickHandler('${subCategory._id}')">
+        <li class="relative left-px ${subCategory._id === categoryId ? '*:text-red border-r-2 border-red' : ''}">
+            <span class="flex items-center gap-x-3 cursor-pointer pr-2" onclick="categoryClickHandler('${subCategory._id}')">
                 ${subCategory.title}
             </span>
         </li>
@@ -119,9 +157,15 @@ const findSubCategory = (categories, subCategoryId) => {
         .find((subCategory) => subCategory._id === subCategoryId);
 }
 
-const showDynamicFilters = (filters) => {
+const findSubSubCategory = (categories, subSubCategoryId) => {
 
-    console.log(filters)
+    return categories
+        .flatMap(category => category.subCategories)
+        .flatMap(subCategory => subCategory.subCategories)
+        .find((subSubCategory) => subSubCategory._id === subSubCategoryId);
+}
+
+const showDynamicFilters = (filters) => {
 
     const filtersContainer = document.querySelector('#filters-container');
 
