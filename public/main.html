@@ -199,6 +199,12 @@
                             <use href="#x-mark"></use>
                         </svg>
                     </div>
+                    <div id="laptop-search-modal" class="absolute left-0 right-0 top-10 w-full bg-bgGray shadow-one p-4 border-t border-secondary/5 hidden">
+                        <span class="text-sm text-bold text-secondary pt-2"> بیشترین جستجو های دیوار</span>
+                        <ul class="most-searched flex flex-wrap gap-3 pt-4">
+                        <!--most searched-->
+                        </ul>
+                    </div>
                 </form>
             </div>
         </div>
@@ -284,7 +290,7 @@
     <div class="h-11 flex items-center bg-bgGray rounded border border-secondary divide-x divide-secondary/10">
         <div id="mobile-search" class="flex-1 px-4">
             <div class="flex items-center justify-between">
-                <span class="text-secondary/60">جستجو در همه اگهی ها</span>
+                <span id="mobile-search-top" class="text-secondary/60">جستجو در همه اگهی ها</span>
                 <svg class="size-5 text-secondary/60">
                     <use href="#magnifying-glass"></use>
                 </svg>
@@ -482,7 +488,7 @@
 </section>
 
 <!--mobile bottom navbar-->
-<div class="fixed bottom-0 left-0 right-0 block lg:hidden">
+<div class="sticky bottom-0 left-0 right-0 block lg:hidden">
     <div class="flex justify-between items-center bg-[#333]">
         <a class="mobile-navbar-item flex-1 flex flex-col items-center gap-y-1 py-3 text-red" href="#">
             <svg class="size-5">
@@ -893,26 +899,9 @@
     </div>
     <div class="flex flex-col gap-y-4 p-3">
         <span class="text-secondary font-bold text-sm">بیشترین جستجوهای دیوار</span>
-        <div class="flex flex-wrap gap-3">
-            <div class="h-7 flex items-center text-secondary text-sm border border-secondary/50 px-2 rounded-full">
-                خودروی سواری
-            </div>
-            <div class="h-7 flex items-center text-secondary text-sm border border-secondary/50 px-2 rounded-full">
-                صقرصرصرصثرثصرصث
-            </div>
-            <div class="h-7 flex items-center text-secondary text-sm border border-secondary/50 px-2 rounded-full">
-                خودروی سواری
-            </div>
-            <div class="h-7 flex items-center text-secondary text-sm border border-secondary/50 px-2 rounded-full">
-                خودرثصرصثروی سواری
-            </div>
-            <div class="h-7 flex items-center text-secondary text-sm border border-secondary/50 px-2 rounded-full">
-                خودروی سواری
-            </div>
-            <div class="h-7 flex items-center text-secondary text-sm border border-secondary/50 px-2 rounded-full">
-                خودرصثبصثبوی سواری
-            </div>
-        </div>
+        <ul class="most-searched flex flex-wrap gap-3">
+        <!--most searched-->
+        </ul>
     </div>
 </section>
 
