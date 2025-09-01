@@ -3,6 +3,11 @@ import {getFromLocalStorage} from "../utils/utils.js";
 import {getCategories, showCategories} from "../utils/categories.js";
 
 window.addEventListener('load', async () => {
+    const cities = getFromLocalStorage('cities')?.length;
+    if (!cities) {
+        location.href = 'index.html';
+    }
+
     const loader = document.querySelector('#loader');
     const postsContainer = document.querySelector('#postsContainer');
     const categoryContainer = document.querySelector('#categoryContainer');
