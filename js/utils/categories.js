@@ -138,7 +138,7 @@ const renderSubMenuTemplate = (subCategory) => {
     const categoryId = getUrlSearchParam('category')
 
     return `
-        <li class="relative left-px ${subCategory._id === categoryId ? '*:text-red border-r-2 border-red' : ''}">
+        <li class="relative left-0.5 ${subCategory._id === categoryId ? '*:text-red border-r-2 border-red' : ''}">
             <span class="flex items-center gap-x-3 cursor-pointer pr-2" onclick="categoryClickHandler('${subCategory._id}')">
                 ${subCategory.title}
             </span>
