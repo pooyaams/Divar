@@ -184,7 +184,7 @@ const showDynamicFilters = (filters) => {
                         <div id="filter-panel" aria-labelledby="filter-btn"
                              class="transition-[max-height] duration-300 max-h-0 overflow-hidden">
                             <div class="pt-3">
-                                <select id="${filter.slug}" class="price-filter-input bg-bgGray w-full h-9 pl-13 pr-2 rounded-md text-secondary border border-secondary/60 hover:border-secondary focus:outline-0">
+                                <select id="${filter.slug}" class="dynamic-selectbox-filters bg-bgGray w-full h-9 pl-13 pr-2 rounded-md text-secondary border border-secondary/60 hover:border-secondary focus:outline-0">
                                     <option class="hidden">انتخاب کنید.</option>
                                     ${filter.options.map((option) => `<option value="${option}">${option}</option>`).join("")}
                                 </select>
