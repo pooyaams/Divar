@@ -37,14 +37,17 @@ document.addEventListener("click", (e) => {
     }
 });
 
-
 priceFilterInput?.forEach((input) => {
     const parent = input.parentElement;
     const p = parent.querySelector('p');
     const svg = parent.querySelector('svg');
 
     input.addEventListener('input', (e) => {
-
+        const value = input.value.replace(/,/g, "");
+        input.value = '';
+        if (!isNaN(value) && value) {
+            input.value = Number(value).toLocaleString();
+        }
 
         if (input.value !== "") {
             p.classList.add('hidden');

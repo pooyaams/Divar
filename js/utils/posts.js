@@ -23,7 +23,10 @@ const getPosts = async (cityId) => {
 }
 
 const showPosts = (posts, parent) => {
+    parent.innerHTML = "";
+
     if (posts.length){
+        parent.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3';
         posts.forEach((post) => {
             parent.insertAdjacentHTML("beforeend",
                 `
