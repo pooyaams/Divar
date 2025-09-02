@@ -11,6 +11,8 @@ const minPrice = document.querySelector('#min-price');
 const maxPrice = document.querySelector('#max-price');
 const priceInputX = document.querySelectorAll('.price-input-x');
 
+let dynamicFilters = {};
+
 window.addEventListener('load', async () => {
     const cities = getFromLocalStorage('cities')?.length;
     if (!cities) {
@@ -30,7 +32,7 @@ window.addEventListener('load', async () => {
 
     showCategories(categories, categoryContainer);
 
-    // filters
+    // static filters
     hasPic.addEventListener('change', () => {
         filterPosts(posts);
     });
@@ -59,6 +61,15 @@ window.addEventListener('load', async () => {
             filterPosts(posts);
         });
     });
+
+    // dynamic filters
+    const dynamicSelectBoxFilters = document.querySelectorAll('.dynamic-selectbox-filters');
+    dynamicSelectBoxFilters.forEach((filter) => {
+        filter.addEventListener('change', (event) => {
+            dynamicFilters[event.target.id] = event.target.value;
+            filterPosts(posts);
+        });
+    });
 });
 
 const filterPosts = (posts) => {
@@ -78,6 +89,12 @@ const filterPosts = (posts) => {
     }
     if (maxPriceValue) {
         filteredPosts = filteredPosts.filter(post => post.price <= maxPriceValue);
+    }
+
+    for (const slug in dynamicFilters){
+        filteredPosts = filteredPosts.filter((post) =>
+            post.dynamicFields.some(field => field.slug === slug && field.data === dynamicFilters[slug])
+        );
     }
 
     showPosts(filteredPosts, postsContainer);
