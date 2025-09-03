@@ -1,7 +1,7 @@
 import {getSocials} from "../utils/socials.js";
 import {
     baseUrl,
-    deleteUrlSearchParam,
+    deleteUrlSearchParam, getFromLocalStorage,
     getUrlSearchParam,
     hideModal,
     setUrlSearchParam,
@@ -11,6 +11,7 @@ import {
 window.addEventListener('load', () => {
     showSocialAccounts();
     globalSearchHandler();
+    showCityNameInNavbar();
 });
 
 const showSocialAccounts = async () => {
@@ -43,28 +44,28 @@ const globalSearchHandler = () => {
     const globalSearchValue = getUrlSearchParam('search');
 
     globalSearchLaptopInput?.addEventListener('keyup', (event) => {
-        if(event.keyCode === 13 && event.target.value.trim()) {
+        if (event.keyCode === 13 && event.target.value.trim()) {
             setUrlSearchParam("search", event.target.value.trim());
         }
 
-        if (event.target.value.trim() !== ""){
+        if (event.target.value.trim() !== "") {
             globalSearchXIcon.classList.remove('hidden');
             globalSearchIcon.classList.add('hidden');
-        }else {
+        } else {
             globalSearchXIcon.classList.add('hidden');
             globalSearchIcon.classList.remove('hidden');
         }
     });
 
     mobileSearchInput?.addEventListener('keyup', (event) => {
-        if(event.keyCode === 13 && event.target.value.trim()) {
+        if (event.keyCode === 13 && event.target.value.trim()) {
             setUrlSearchParam("search", event.target.value.trim());
         }
 
-        if (event.target.value.trim() !== ""){
+        if (event.target.value.trim() !== "") {
             mobileSearchXIcon.classList.remove('hidden');
             mobilSearchIcon.classList.add('hidden');
-        }else {
+        } else {
             mobileSearchXIcon.classList.add('hidden');
             mobilSearchIcon.classList.remove('hidden');
         }
@@ -132,4 +133,16 @@ const globalSearchHandler = () => {
             setUrlSearchParam('search', e.currentTarget.innerText);
         });
     })
+}
+
+const showCityNameInNavbar = () => {
+    const cityNameNavbar = document.querySelectorAll('.cityNameNavbar');
+    const cities = getFromLocalStorage('cities');
+
+    if (cityNameNavbar) {
+        cityNameNavbar.forEach((elm) => {
+            elm.innerHTML = cities.length === 1 ? cities[0].name : `${cities.length}شهر `;
+        });
+    }
+
 }
