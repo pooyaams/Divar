@@ -18,7 +18,7 @@ const showPopularCities = (cities) => {
         popularCitiesContainer.insertAdjacentHTML("beforeend",
 
             `
-                <span onclick="citySelectHandler('${city.name}', '${city.id}')">${city.name}</span>
+                <span onclick="citySelectHandler('${city.name}', '${city.id}', '${city.province_id}')">${city.name}</span>
             `
         );
     });
@@ -44,7 +44,7 @@ const citySearch = (event, allCities) => {
             searchedCities.forEach((city) => {
                 citySearchResult.insertAdjacentHTML("beforeend",
                     `
-                        <li><span onclick="citySelectHandler('${city.name}', '${city.id}')">${city.name}</span></li>
+                        <li><span onclick="citySelectHandler('${city.name}', '${city.id}'provinceId)">${city.name}</span></li>
                     `
                 );
             });
@@ -61,8 +61,8 @@ const citySearch = (event, allCities) => {
 
 }
 
-const citySelectHandler = (cityName, cityId) => {
-    saveToLocalStorage('cities', [{name: cityName, id: cityId}]);
+const citySelectHandler = (cityName, cityId, provinceId) => {
+    saveToLocalStorage('cities', [{name: cityName, id: cityId, provinceId}]);
     location.href = 'main.html';
 }
 
@@ -81,9 +81,7 @@ window.addEventListener('load', async () => {
     goToLastCity();
 
     const locations = await getAllLocations();
-    const { cities } = locations.data;
-
-    console.log(cities)
+    const { cities } = locations;
 
     loader.classList.add('hidden');
 

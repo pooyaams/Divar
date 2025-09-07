@@ -533,295 +533,37 @@
             <header class="sticky top-0 bg-bgGray flex flex-col gap-y-5 py-6 px-4 sm:px-8 shadow-one z-50">
                 <div class="flex items-center justify-between">
                     <h3 class="text-white font-bold text-lg cursor-pointer">انتخاب شهر</h3>
-                    <div class="text-red px-2 py-1 rounded-full text-xs hover:bg-red/10">
+                    <div id="deleteAllCities" class="text-red px-2 py-1 rounded-full text-xs hover:bg-red/10 cursor-pointer hidden">
                         حذف همه
                     </div>
                 </div>
-                <div id="selected-cities" class="flex gap-x-3">
-                    <div class="flex items-center gap-x-2 text-red px-3 py-1 bg-red/5 rounded-full text-sm border border-red">
-                        <span class="mb-0.5">کل ایران</span>
-                        <svg class="size-3 cursor-pointer">
-                            <use href="#x-mark"></use>
-                        </svg>
-                    </div>
+                <div id="selected-cities-container" class="flex gap-x-3 px-px cursor-pointer overflow-x-auto scrollbar-hide">
+                    <!--selected cities-->
                 </div>
                 <div class="">
                     <div class="relative">
                         <input type="text" placeholder="جستجو در شهرها" id="city-modal-search"
                                class="w-full py-2 px-10 border border-white/30 rounded-md font-bold text-white/80 text-sm">
-                        <svg class="size-5 absolute top-2.5 right-3 text-white/60 cursor-pointer strok">
+                        <svg class="size-5 absolute top-2.5 right-3 text-white/60 cursor-pointer">
                             <use href="#magnifying-glass"></use>
+                        </svg>
+                        <svg id="citiesModalSearchXBtn" class="size-5 absolute top-2.5 left-3 text-white/60 cursor-pointer hover:bg-secondary/20 rounded-full hidden">
+                            <use href="#x-mark"></use>
                         </svg>
                     </div>
                 </div>
             </header>
-            <main class="cities-container md:max-h-100 overflow-auto custom-scroll mx-px px-4 sm:px-8 py-2">
-                <div class="divide-y divide-secondary/10 ">
-                    <div class="py-3">
-                        <label for="whole-iran"
-                               class="checkbox-container flex items-center justify-between cursor-pointer">
-                            <span class="text-primary font-bold">کل ایران</span>
-                            <input id="whole-iran" class="custom-checkbox size-4" checked type="checkbox">
-                            <span class="checkmark"></span>
-                        </label>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">آذربایجان شرقی</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">آذربایجان غربی</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">اردبیل</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">اصفهان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">البرز</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">ایلام</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">بوشهر</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">تهران</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">چهارمحال و بختیاری</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">خراسان جنوبی</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">خراسان رضوی</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">خراسان شمالی</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">خوزستان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">زنجان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">سمنان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">سیستان و بلوچستان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">فارس</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">قزوین</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">قم</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">کردستان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">کرمان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">کرمانشاه</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">کهگیلویه و بویراحمد</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">گلستان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">گیلان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">لرستان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">مازندران</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">مرکزی</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">هرمزگان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">همدان</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="py-3">
-                        <a href="#" class="flex items-center justify-between">
-                            <span class="text-primary font-bold text-sm">یزد</span>
-                            <svg class="size-6 rotate-90 text-white/40">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </a>
-                    </div>
+            <main class="cities-container md:h-[400px] overflow-auto custom-scroll mx-px px-4 sm:px-8 py-2">
+                <div id="cities-modal-container" class="divide-y divide-secondary/10 ">
                 </div>
             </main>
             <footer class="sticky bottom-0 shadow-one bg-bgGray border-t border-secondary/20 px-4 pt-4 sm:px-8 sm:py-4">
                 <div class="flex gap-x-4">
-                    <button id="cancel-login-modal"
-                            class="flex-1 font-bold text-secondary border border-secondary py-2 hover:bg-darkGray transition-colors rounded-sm">
+                    <button id="cancel-cities-modal"
+                            class="flex-1 font-bold text-secondary border border-secondary py-2 hover:bg-darkGray transition-colors rounded-sm cursor-pointer">
                         انصراف
                     </button>
-                    <button class="flex-1 font-bold black bg-red py-2 hover:bg-[#c35767] transition-colors rounded-sm">
+                    <button id="cities-modal-submit" type="button" class="flex-1 font-bold black bg-red py-2 hover:bg-[#c35767] transition-colors rounded-sm cursor-pointer">
                         تایید
                     </button>
                 </div>

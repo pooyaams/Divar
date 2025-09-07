@@ -8,13 +8,14 @@ const loginModal = document.querySelector('#login-modal');
 const loginModalXBtn = document.querySelector('#loginModalXBtn');
 const citiesModalBtn = document.querySelectorAll('.cities-modal-btn');
 const citiesModal = document.querySelector('#cities-modal');
-const cancelLoginModal = document.querySelector('#cancel-login-modal');
+const cancelCitiesModal = document.querySelector('#cancel-cities-modal');
 const mobileSearch = document.querySelector('#mobile-search');
 const mobileSearchModal = document.querySelector('#mobile-search-modal');
 const mobileSearchBack = document.querySelector('#mobile-search-back');
 const mobileSearchInput = document.querySelector('#mobile-search-input');
 const mobileNavbarItem = document.querySelectorAll('.mobile-navbar-item');
 const overlay = document.querySelector('#overlay');
+const slider = document.querySelector('#selected-cities-container');
 
 document.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn"); // کلاس دکمه‌هات
@@ -91,7 +92,7 @@ citiesModalBtn.forEach((btn) => {
     });
 })
 
-cancelLoginModal.addEventListener('click', (e) => {
+cancelCitiesModal.addEventListener('click', (e) => {
     citiesModal.classList.add('hidden');
     overlay.classList.add('hidden');
     body.style.overflowY = '';
@@ -126,4 +127,29 @@ mobileNavbarItem.forEach((btn) => {
         e.currentTarget.classList.add('text-red');
         e.currentTarget.classList.remove('text-secondary');
     });
+});
+
+let isDown = false;
+let startX;
+let scrollLeft;
+slider.addEventListener('mousedown', (e) => {
+    isDown = true;
+    slider.classList.add('cursor-grabbing');
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+});
+slider.addEventListener('mouseleave', () => {
+    isDown = false;
+    slider.classList.remove('cursor-grabbing');
+});
+slider.addEventListener('mouseup', () => {
+    isDown = false;
+    slider.classList.remove('cursor-grabbing');
+});
+slider.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 1.5; // سرعت اسکرول
+    slider.scrollLeft = scrollLeft - walk;
 });
