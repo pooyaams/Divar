@@ -52,7 +52,6 @@
 }
 
 
-
 /*chack box*/
 .checkbox-container {
     position: relative;
@@ -71,7 +70,6 @@
 
 .checkmark {
     position: absolute;
-    top: 0;
     left: 0;
     height: 18px;
     width: 18px;

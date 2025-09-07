@@ -143,6 +143,10 @@
         margin-right: 3px;
     }
 
+    .scrollbar-hide {
+        scrollbar-width: none;
+    }
+
     /* برای Firefox */
     .custom-scroll {
         scrollbar-width: thin;

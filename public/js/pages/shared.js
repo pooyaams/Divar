@@ -1,17 +1,167 @@
 import {getSocials} from "../utils/socials.js";
 import {
     baseUrl,
-    deleteUrlSearchParam, getFromLocalStorage,
+    deleteUrlSearchParam,
+    getFromLocalStorage,
     getUrlSearchParam,
     hideModal,
+    saveToLocalStorage,
     setUrlSearchParam,
     showModal
 } from "../utils/utils.js";
+import {getAllLocations, showCitiesByProvinceId, showProvinces, showSelectedCities, generateCitiesTemplate} from "../utils/cities.js";
 
-window.addEventListener('load', () => {
+
+window.addEventListener('load', async () => {
     showSocialAccounts();
     globalSearchHandler();
     showCityNameInNavbar();
+
+    // cities modal
+    const citiesModalContainer = document.querySelector('#cities-modal-container');
+    const citiesModalSubmit = document.querySelector('#cities-modal-submit');
+    const deleteAllCities = document.querySelector('#deleteAllCities');
+    const cancelCitiesModal = document.querySelector('#cancel-cities-modal');
+    const cityModalSearch = document.querySelector('#city-modal-search');
+    const citiesModalSearchXBtn = document.querySelector('#citiesModalSearchXBtn');
+
+    const locations = await getAllLocations();
+    const userCities = getFromLocalStorage('cities');
+    let selectedCities = [];
+
+    if (userCities) {
+        selectedCities = [...userCities];
+    }
+
+
+    // show selected cities
+    showSelectedCities(selectedCities);
+
+    // show all provinces
+    showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+
+    // show province cities
+    document.addEventListener('click', (event) => {
+        const province = event.target.closest('.province');
+        if (!province) return;
+
+        const provinceId = province.dataset.id;
+
+        showCitiesByProvinceId(locations, provinceId, citiesModalContainer, selectedCities);
+    });
+
+    // back to all provinces
+    document.addEventListener('click', (event) => {
+        const backToAllProvinces = event.target.closest('#backToProvinces');
+        if (!backToAllProvinces) return;
+
+        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+    });
+
+    // add or remove cities
+    document.addEventListener('change', (event) => {
+        const selectedCity = event.target.closest('.city');
+
+        const selectedCityInfo = locations.cities.find((city) => {
+            return +city.id === +selectedCity?.dataset.id;
+        });
+
+        if (selectedCity?.checked) {
+            selectedCities.push({name: selectedCityInfo.name, id: selectedCityInfo.id, provinceId: selectedCityInfo.province_id});
+            showSelectedCities(selectedCities);
+        } else {
+            selectedCities = selectedCities.filter((city) => {
+                return +city.id !== +selectedCity?.dataset.id;
+            });
+            showSelectedCities(selectedCities);
+        }
+    });
+
+    // delete city from selected cities
+    document.addEventListener('click', (event) => {
+        const xBtn = event.target.closest('.selected-cities-xBtn');
+
+        if (!xBtn) return;
+
+        selectedCities = selectedCities.filter((city) => {
+            return +city.id !== +xBtn.dataset.id;
+        });
+
+        showSelectedCities(selectedCities);
+
+        const cities = document.querySelectorAll('.city');
+        cities?.forEach((city) => {
+            if (city.dataset.id === xBtn.dataset.id) {
+                city.removeAttribute('checked');
+                city.checked = false;
+            }
+        });
+        document.querySelector('#whole-iran').checked = false;
+    });
+
+    // delete all selected cities
+    deleteAllCities.addEventListener('click', () => {
+        selectedCities = [];
+        showSelectedCities(selectedCities);
+
+        const cities = document.querySelectorAll('.city');
+        cities?.forEach((city) => {
+            city.removeAttribute('checked');
+            city.checked = false;
+        });
+
+        document.querySelector('#whole-iran').checked = false;
+    });
+
+    // search in cities
+    cityModalSearch.addEventListener('keyup', (event) => {
+        const searchValue = event.target.value;
+
+        if (searchValue){
+            citiesModalSearchXBtn.classList.remove('hidden');
+
+            const searchedCities = locations.cities.filter(city => city.name.startsWith(searchValue));
+            citiesModalContainer.innerHTML = '';
+            citiesModalContainer.insertAdjacentHTML("beforeend", generateCitiesTemplate(searchedCities, selectedCities))
+        }else{
+            citiesModalSearchXBtn.classList.add('hidden');
+            showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+        }
+    });
+    citiesModalSearchXBtn.addEventListener("click", () => {
+        citiesModalSearchXBtn.classList.add('hidden');
+        citiesModalContainer.innerHTML = '';
+        cityModalSearch.value = '';
+        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+    });
+
+    // select whole iran
+    citiesModalContainer.addEventListener('change', (event) => {
+        const wholeIran = event.target.closest('#whole-iran');
+        if (!wholeIran) return;
+
+        if (wholeIran.checked){
+            selectedCities = locations.cities.map((city) => {
+                return {name: city.name, id:city.id, provinceId: city.province_id}
+            });
+        }else{
+            selectedCities = [];
+        }
+
+
+        showSelectedCities(selectedCities)
+    });
+
+    citiesModalSubmit.addEventListener('click', () => {
+        saveToLocalStorage('cities', selectedCities);
+        location.reload();
+    });
+
+    cancelCitiesModal.addEventListener('click', () => {
+        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+        selectedCities = userCities;
+        showSelectedCities(selectedCities);
+    });
 });
 
 const showSocialAccounts = async () => {
@@ -141,7 +291,7 @@ const showCityNameInNavbar = () => {
 
     if (cityNameNavbar) {
         cityNameNavbar.forEach((elm) => {
-            elm.innerHTML = cities.length === 1 ? cities[0].name : `${cities.length}شهر `;
+            elm.innerHTML = cities.length === 1 ? cities[0].name : `${cities.length} شهر `;
         });
     }
 
