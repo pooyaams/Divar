@@ -1,7 +1,10 @@
 import {baseUrl, calculateRelativeTime, getUrlSearchParam} from "./utils.js";
+import {prepareCities} from "./cities.js";
 
-const getPosts = async (cityId) => {
-    let api = `${baseUrl}/v1/post/?city=${cityId}`;
+const getPosts = async () => {
+    const cities = prepareCities();
+
+    let api = `${baseUrl}/v1/post/?city=${cities}`;
     const categoryId = getUrlSearchParam('category');
     const search = getUrlSearchParam('search');
 
@@ -81,3 +84,4 @@ export {
     getPosts,
     showPosts
 }
+

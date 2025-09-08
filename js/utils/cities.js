@@ -117,10 +117,17 @@ const showSelectedCities = (selectedCities) => {
     }
 }
 
+const prepareCities = () => {
+    const cities = getFromLocalStorage('cities');
+
+    return cities.map(city => city.id).join("|");
+}
+
 export {
     getAllLocations,
     showProvinces,
     showCitiesByProvinceId,
     showSelectedCities,
-    generateCitiesTemplate
+    generateCitiesTemplate,
+    prepareCities
 }

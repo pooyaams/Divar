@@ -21,8 +21,7 @@ window.addEventListener('load', async () => {
 
     document.title = `دیوار ${cities[0].name} و ${cities.length > 1 ? cities.length - 1 + ' شهر دیگر - ' : ''} آگهی های رایگان خرید، فروش و استخدام | دیوار`
 
-
-    const res = await Promise.allSettled([getPosts(cities[0].id), getCategories()]);
+    const res = await Promise.allSettled([getPosts(), getCategories()]);
 
     const posts = res[0].value.data.posts;
     const categories = res[1].value;
