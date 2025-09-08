@@ -195,40 +195,29 @@
                     </svg>
                     <span class="cityNameNavbar text-sm font-bold"></span>
                 </div>
-                <div class="mega-menu relative text-secondary  transition-colors duration-300 cursor-pointer">
-                    <div class="h-10 flex items-center gap-x-2 hover:bg-darkGray hover:text-primary pr-3 xl:pr-4 pl-3 rounded-sm">
+                <div class="mega-menu relative text-secondary  transition-colors duration-300 cursor-pointer select-none">
+                    <div id="category-menu-btn" class="h-10 flex items-center gap-x-2 hover:bg-darkGray hover:text-primary pr-3 xl:pr-4 pl-3 rounded-sm">
                         <span class="text-sm font-bold">دسته ها</span>
                         <svg class="size-5">
                             <use href="#chevron-down"></use>
                         </svg>
                     </div>
                     <div id="categories-dropdown-menu"
-                         class="grid grid-cols-12 absolute top-13 w-300 h-130 bg-bgGray shadow-box rounded-sm divide-x divide-secondary/30 p-8">
+                         class="grid grid-cols-12 absolute top-13 w-300 h-130 bg-bgGray shadow-box rounded-sm divide-x divide-secondary/30 p-8 hidden">
                         <div class="col-span-2 pl-4">
-                            <div class="flex items-center gap-x-2 text-secondary border border-secondary/10 px-2 py-1.5 rounded-sm hover:bg-secondary/10">
+                            <div id="categories-menu-back-to-all-posts" class="flex items-center gap-x-2 text-secondary border border-secondary/10 px-2 py-1.5 rounded-sm hover:bg-secondary/10">
                                 <svg class="size-3">
                                     <use href="#arrow-right"></use>
                                 </svg>
                                 <span class="text-xs">همه ی آگهی ها</span>
                             </div>
                             <ul id="category-menu-container" class="flex flex-col gap-y-2 pt-4 *:px-2 *:py-1.5 *:rounded">
-                                <li class="flex items-center justify-between bg-secondary/5 text-primary/80">
-                                    <span class="text-xs">وسایل نقلیه</span>
-                                    <svg class="size-4 rotate-90">
-                                        <use href="#chevron-down"></use>
-                                    </svg>
-                                </li>
+                                <!--categories-->
                             </ul>
                         </div>
                         <div class="col-span-10">
-                            <div class="[column-width:300px] columns-auto pr-4">
-                                <div class="flex flex-col break-inside-avoid py-3">
-                                    <h3 class="text-primary text-sm hover:text-red">سواری و وانت</h3>
-                                    <ul class="flex flex-col gap-y-1.5 pt-4 text-xs text-secondary/80 *:hover:text-red">
-                                        <li>تست یک</li>
-                                        <li>تست دو</li>
-                                    </ul>
-                                </div>
+                            <div id="subcategory-menu-container" class="[column-width:300px] columns-auto pr-4">
+                                <!--subcategories-->
                             </div>
                         </div>
                     </div>
@@ -571,7 +560,7 @@
 </div>
 
 <!--blur overlay-->
-<div id="overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 "></div>
+<div id="overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
 
 <!--cities modal-->
 <section id="cities-modal" class="fixed inset-0 flex justify-center items-center z-40 hidden">
