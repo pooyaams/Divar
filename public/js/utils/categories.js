@@ -211,10 +211,34 @@ const showDynamicFilters = (filters) => {
     });
 }
 
+const showSubCategoriesInMenu = (id, categories, parent) => {
+    const category = categories.find(category => category._id === id);
+
+    parent.innerHTML = '';
+
+    category.subCategories.forEach((subCategory) => {
+        parent.insertAdjacentHTML("beforeend",
+            `
+                <div class="flex flex-col break-inside-avoid py-3">
+                    <h3 class="subCategory-item text-primary text-sm hover:text-red" data-id="${subCategory._id}">${subCategory.title}</h3>
+                    <ul class="flex flex-col gap-y-1.5 pt-4 text-xs text-secondary/80 *:hover:text-red">
+                        ${subCategory.subCategories.map((subSubCategory) => 
+                            `
+                                <li class="subCategory-item" data-id="${subSubCategory._id}">${subSubCategory.title}</li>
+                            `
+                        ).join("")}
+                    </ul>
+                </div>
+            `
+        )
+    })
+}
+
 window.categoryClickHandler = categoryClickHandler;
 window.deleteUrlSearchParam = deleteUrlSearchParam;
 
 export {
     getCategories,
-    showCategories
+    showCategories,
+    showSubCategoriesInMenu
 }

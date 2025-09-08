@@ -10,6 +10,7 @@ import {
     showModal
 } from "../utils/utils.js";
 import {getAllLocations, showCitiesByProvinceId, showProvinces, showSelectedCities, generateCitiesTemplate} from "../utils/cities.js";
+import {getCategories, showSubCategoriesInMenu} from "../utils/categories.js";
 
 
 window.addEventListener('load', async () => {
@@ -24,6 +25,7 @@ window.addEventListener('load', async () => {
     const cancelCitiesModal = document.querySelector('#cancel-cities-modal');
     const cityModalSearch = document.querySelector('#city-modal-search');
     const citiesModalSearchXBtn = document.querySelector('#citiesModalSearchXBtn');
+    const overlay = document.querySelector('#overlay');
 
     const locations = await getAllLocations();
     const userCities = getFromLocalStorage('cities');
@@ -32,7 +34,6 @@ window.addEventListener('load', async () => {
     if (userCities) {
         selectedCities = [...userCities];
     }
-
 
     // show selected cities
     showSelectedCities(selectedCities);
@@ -152,16 +153,91 @@ window.addEventListener('load', async () => {
         showSelectedCities(selectedCities)
     });
 
+    // submit selected cities
     citiesModalSubmit.addEventListener('click', () => {
         saveToLocalStorage('cities', selectedCities);
         location.reload();
     });
 
+    // discard selected cities
     cancelCitiesModal.addEventListener('click', () => {
         showProvinces(locations.provinces, citiesModalContainer, selectedCities);
         selectedCities = userCities;
         showSelectedCities(selectedCities);
     });
+
+    //------------------------------
+    // menu categories
+    const categoriesDropdownMenu = document.querySelector('#categories-dropdown-menu');
+    const categoryMenuContainer = document.querySelector('#category-menu-container');
+    const subCategoryMenuContainer = document.querySelector('#subcategory-menu-container');
+    const categoryMenuBtn = document.querySelector('#category-menu-btn');
+    const categoriesMenuBackToAllPosts = document.querySelector('#categories-menu-back-to-all-posts');
+
+    const categories = await getCategories();
+
+    // show category menu modal
+    categoryMenuBtn.addEventListener('click', () => {
+        categoriesDropdownMenu.classList.toggle('hidden');
+        overlay.classList.toggle('hidden');
+    });
+
+    // hide categories menu modal
+    overlay.addEventListener('click', () => {
+        categoriesDropdownMenu.classList.toggle('hidden');
+        overlay.classList.toggle('hidden');
+    });
+
+    // show main categories
+    categories.forEach((category, index) => {
+        categoryMenuContainer.insertAdjacentHTML("beforeend",
+            `
+                <li class="category-item flex items-center justify-between ${index === 0 ? 'bg-secondary/5 text-primary/80' : ''}" data-id="${category._id}">
+                    <span class="text-xs">${category.title}</span>
+                    <svg class="size-4 rotate-90">
+                        <use href="#chevron-down"></use>
+                    </svg>
+                </li>
+            `
+        );
+    });
+
+    // show sub categories
+    const categoryItems = document.querySelectorAll('.category-item');
+    categoryItems.forEach((categoryItem) => {
+        categoryItem.addEventListener('mouseenter', (event) => {
+            const target = event.target;
+            const id = event.target.dataset.id;
+
+            categoryItems.forEach(item => item.classList.remove('bg-secondary/5', 'text-primary/80'));
+            target.classList.add('bg-secondary/5', 'text-primary/80');
+
+            showSubCategoriesInMenu(id, categories, subCategoryMenuContainer);
+        });
+    });
+    showSubCategoriesInMenu(categories[0]._id, categories, subCategoryMenuContainer);
+
+    // go to selected category
+    categoriesDropdownMenu.addEventListener('click', (event) => {
+        const subCategoryItem = event.target.closest('.subCategory-item');
+        if (!subCategoryItem) return;
+
+        const id = subCategoryItem.dataset.id;
+
+        setUrlSearchParam('category', id);
+    });
+
+    // back to all posts
+    categoriesMenuBackToAllPosts.addEventListener('click', () => {
+
+        if (getUrlSearchParam('category')){
+            deleteUrlSearchParam('category');
+        }else {
+            categoriesDropdownMenu.classList.toggle('hidden');
+            overlay.classList.toggle('hidden');
+        }
+    });
+
 });
 
 const showSocialAccounts = async () => {
