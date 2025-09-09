@@ -229,13 +229,7 @@ window.addEventListener('load', async () => {
 
     // back to all posts
     categoriesMenuBackToAllPosts.addEventListener('click', () => {
-
-        if (getUrlSearchParam('category')){
-            deleteUrlSearchParam('category');
-        }else {
-            categoriesDropdownMenu.classList.toggle('hidden');
-            overlay.classList.toggle('hidden');
-        }
+        location.href = 'main.html'
     });
 
 });
@@ -246,7 +240,7 @@ const showSocialAccounts = async () => {
     const socialContainer = document.querySelector('#socials-container');
 
     SocialResponse.data.socials.forEach((social) => {
-        socialContainer.insertAdjacentHTML("beforeend",
+        socialContainer?.insertAdjacentHTML("beforeend",
             `
                 <a href="${social.link}">
                     <img src="${baseUrl}/${social.icon.path}" class="size-5" alt="${social.name}">

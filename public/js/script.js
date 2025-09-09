@@ -66,25 +66,25 @@ priceFilterInput?.forEach((input) => {
     })
 });
 
-myDivarBtn.addEventListener('click', (e) => {
+myDivarBtn?.addEventListener('click', (e) => {
 
     myDivarMenu.classList.remove('hidden');
 })
 
-loginModalBtn.addEventListener('click', (e) => {
+loginModalBtn?.addEventListener('click', (e) => {
     loginModal.classList.remove('hidden');
     overlay.classList.remove('hidden');
     body.style.overflowY = 'hidden';
 });
 
-loginModalXBtn.addEventListener('click', (e) => {
+loginModalXBtn?.addEventListener('click', (e) => {
     loginModal.classList.add('hidden');
     overlay.classList.add('hidden');
     body.style.overflowY = '';
 
 });
 
-citiesModalBtn.forEach((btn) => {
+citiesModalBtn?.forEach((btn) => {
     btn.addEventListener('click', (e) => {
         citiesModal.classList.remove('hidden');
         overlay.classList.remove('hidden');
@@ -92,7 +92,7 @@ citiesModalBtn.forEach((btn) => {
     });
 })
 
-cancelCitiesModal.addEventListener('click', (e) => {
+cancelCitiesModal?.addEventListener('click', (e) => {
     citiesModal.classList.add('hidden');
     overlay.classList.add('hidden');
     body.style.overflowY = '';
@@ -105,19 +105,19 @@ document.addEventListener('click', (e) => {
     }
 });
 
-mobileSearch.addEventListener('click', (e) => {
+mobileSearch?.addEventListener('click', (e) => {
     mobileSearchModal.classList.remove('hidden');
     mobileSearchInput.focus();
     body.style.overflowY = 'hidden';
 });
 
-mobileSearchBack.addEventListener('click', (e) => {
+mobileSearchBack?.addEventListener('click', (e) => {
     mobileSearchModal.classList.add('hidden');
     body.style.overflowY = '';
 
 });
 
-mobileNavbarItem.forEach((btn) => {
+mobileNavbarItem?.forEach((btn) => {
     btn.addEventListener('click', (e) => {
         mobileNavbarItem.forEach((btn) => {
             btn.classList.remove('text-red');
@@ -132,21 +132,21 @@ mobileNavbarItem.forEach((btn) => {
 let isDown = false;
 let startX;
 let scrollLeft;
-slider.addEventListener('mousedown', (e) => {
+slider?.addEventListener('mousedown', (e) => {
     isDown = true;
     slider.classList.add('cursor-grabbing');
     startX = e.pageX - slider.offsetLeft;
     scrollLeft = slider.scrollLeft;
 });
-slider.addEventListener('mouseleave', () => {
+slider?.addEventListener('mouseleave', () => {
     isDown = false;
     slider.classList.remove('cursor-grabbing');
 });
-slider.addEventListener('mouseup', () => {
+slider?.addEventListener('mouseup', () => {
     isDown = false;
     slider.classList.remove('cursor-grabbing');
 });
-slider.addEventListener('mousemove', (e) => {
+slider?.addEventListener('mousemove', (e) => {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - slider.offsetLeft;
