@@ -21,8 +21,14 @@ const calculateRelativeTime = (date) => {
 
     if (min < 1){
         return "لحظاتی قبل";
-    } else if (hour < 1) {
-        return `${min} دقیقه قبل`;
+    } else if (min < 15) {
+        return `دقایقی قبل`;
+    }else if (min < 30) {
+        return `یک ربع قبل`;
+    } else if (min < 45) {
+        return `نیم ساعت قبل`;
+    }else if (hour < 1) {
+        return `45 دقیقه قبل`;
     } else if (day < 1){
         return `${hour} ساعت قبل`;
     } else if (month < 1){

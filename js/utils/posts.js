@@ -35,7 +35,7 @@ const showPosts = (posts, parent) => {
                 `
                 <div class="ad-card">
                     <article>
-                        <a href="#" class="content">
+                        <a href="post.html?id=${post._id}" class="content">
                             <div class="info">
                                 <h3 class="title">${post.title}</h3>
                                 <div class="card-footer">
@@ -80,8 +80,22 @@ const showPosts = (posts, parent) => {
     }
 }
 
+const getPostById = async (id) => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/post/${id}`);
+
+        return await res.json();
+
+    } catch (error) {
+        console.error(error);
+    }
+
+    return await res.json();
+}
+
 export {
     getPosts,
-    showPosts
+    showPosts,
+    getPostById
 }
 
