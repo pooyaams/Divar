@@ -613,7 +613,7 @@
 </section>
 
 <!--login modal-->
-<section id="login-modal" class="fixed bottom-0 left-0 right-0 sm:inset-0 flex justify-center items-center z-40 hidden">
+<section id="login-modal" class="fixed bottom-0 left-0 right-0 sm:inset-0 flex justify-center items-center z-40 ">
     <div class="sm:w-125 max-h-150 bg-bgGray rounded-md shadow-box">
         <header class="flex flex-col gap-y-5 py-6 px-6 shadow-one">
             <div class="flex items-center justify-between">
@@ -627,27 +627,56 @@
             </div>
         </header>
         <main class="py-11 px-6">
-            <h4 class="text-white font-bold">شمارهٔ موبایل خود را وارد کنید</h4>
-            <p class="text-secondary text-sm pt-8 pb-6">
-                برای استفاده از امکانات دیوار، لطفاً شمارهٔ موبایل خود را وارد کنید. کد تأیید به این شماره پیامک خواهد
-                شد.
-            </p>
-            <div class="relative">
-                <input type="number" autocomplete="tel" placeholder="شماره موبایل"
-                       class="w-full py-2 pr-2 pl-13 text-sm text-primary border border-secondary rounded-md direction-ltr placeholder:text-secondary placeholder:direction-rtl placeholder:text-right hover:border-primary focus:border-red">
-                <span class="absolute top-2 left-2 inline-flex items-center justify-center px-2 py-1 rounded-full text-primary bg-secondary/10 text-xs">۹۸+</span>
-            </div>
-            <span class="block text-xs font-bold text-secondary pt-6">
+            <div id="login-content-step1">
+                <h4 class="text-white font-bold">شمارهٔ موبایل خود را وارد کنید</h4>
+                <p class="text-secondary text-sm pt-8 pb-6">
+                    برای استفاده از امکانات دیوار، لطفاً شمارهٔ موبایل خود را وارد کنید. کد تأیید به این شماره پیامک خواهد
+                    شد.
+                </p>
+                <div class="relative">
+                    <input type="number" autocomplete="tel" placeholder="شماره موبایل"
+                           class="w-full py-2 pr-2 pl-13 text-sm text-primary border border-secondary rounded-md direction-ltr placeholder:text-secondary placeholder:direction-rtl placeholder:text-right hover:border-primary focus:border-red">
+                    <span class="absolute top-2 left-2 inline-flex items-center justify-center px-2 py-1 rounded-full text-primary bg-secondary/10 text-xs">۹۸+</span>
+                </div>
+                <span class="block text-xs font-bold text-secondary pt-6">
                 <a href="#" class="text-red">شرایط استفاده خدمات</a>
                  و
                 <a href="#" class="text-red">حریم خصوصی</a>
                 دیوار را میپذیرم.
             </span>
+            </div>
+            <div id="login-content-step2" class="hidden">
+                <h4 class="text-white font-bold">کد تایید را وارد کنید</h4>
+                <p class="text-secondary text-sm pt-8 pb-6">
+                    کد تایید به شماره <span>09352722131</span> را وارد کنید.
+                </p>
+                <div class="relative">
+                    <input type="number" placeholder="کد تایید 4 رقمی"
+                           class="w-full py-2 pr-2 pl-13 text-sm text-primary border border-secondary rounded-md direction-ltr placeholder:text-secondary placeholder:direction-rtl placeholder:text-right hover:border-primary focus:border-red">
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button class="bg-[#333] text-secondary py-1 px-2 rounded-full text-xs cursor-pointer hover:bg-[#333]/70">تغییر شماره موبایل</button>
+                </div>
+            </div>
         </main>
         <footer class="flex justify-end shadow-one bg-bgGray border-t border-secondary/20 p-4">
-            <button class="font-bold black bg-red py-1.5 px-6 hover:bg-[#c35767] transition-colors rounded-sm border-0">
-                تایید
-            </button>
+            <div id="login-footer-step1" class="">
+                <button class="font-bold black bg-red py-1.5 px-6 hover:bg-[#c35767] transition-colors rounded-sm border-0">
+                    تایید
+                </button>
+            </div>
+            <div id="login-footer-step2" class="flex gap-x-10 items-center hidden">
+                <div id="request-timer" class="flex gap-x-6 items-center text-secondary/50 text-sm font-bold">
+                    <span>درخواست مجدد</span>
+                    <span>20</span>
+                </div>
+                <button class="font-bold black py-1.5 px-6 text-red hover:bg-red/5 transition-colors rounded-sm border border-red cursor-pointer hidden">
+                    درخواست کد
+                </button>
+                <button class="font-bold black bg-red py-1.5 px-8 hover:bg-[#c35767] transition-colors rounded-sm border-0 cursor-pointer">
+                    ورود
+                </button>
+            </div>
         </footer>
     </div>
 </section>
@@ -698,7 +727,6 @@
 <div id="loader" class="w-full h-screen fixed inset-0 flex items-center justify-center bottom-16 bg-bgGray z-50">
     <div class="w-10 h-10 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>
 </div>
-
 
 <script src="./js/pages/shared.js" type="module"></script>
 <script src="./js/pages/main.js" type="module"></script>
