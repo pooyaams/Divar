@@ -40,13 +40,17 @@ const calculateRelativeTime = (date) => {
     }
 }
 
-const setUrlSearchParam = (param, value) => {
+const setUrlSearchParam = (param, value, reload = true) => {
     const url = new URL(location.href);
     const searchParam = url.searchParams;
 
     searchParam.set(param, value);
 
-    location.href = url.href;
+    if (reload) {
+        location.href = url.href;
+    }else {
+        window.history.replaceState({}, "", url);
+    }
 }
 
 const getUrlSearchParam = (param) => {
@@ -55,13 +59,17 @@ const getUrlSearchParam = (param) => {
     return url.searchParams.get(param);
 }
 
-const deleteUrlSearchParam = (param) => {
+const deleteUrlSearchParam = (param, reload = true) => {
     const url = new URL(location.href);
     const searchParam = url.searchParams;
 
     searchParam.delete(param);
 
-    location.href = url.href;
+    if (reload) {
+        location.href = url.href;
+    }else{
+        window.history.replaceState({}, "", url);
+    }
 }
 
 const showModal = (id) => {

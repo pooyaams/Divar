@@ -17,8 +17,6 @@ window.addEventListener('load', async () => {
 
     loader.classList.add('hidden');
 
-    console.log(post)
-
     // show bread crumb
     breadcrumbContainer.insertAdjacentHTML("beforeend",
         `
