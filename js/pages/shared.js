@@ -4,22 +4,19 @@ import {
     deleteUrlSearchParam,
     getFromLocalStorage,
     getUrlSearchParam,
-    hideModal,
-    saveToLocalStorage,
     setUrlSearchParam,
     showModal,
 } from "../utils/utils.js";
-import {getAllLocations, showCitiesByProvinceId, showProvinces, showSelectedCities, generateCitiesTemplate} from "../utils/cities.js";
 import {getCategories, showSubCategoriesInMenu} from "../utils/categories.js";
 
 // menu categories
+const categoriesMenu = document.querySelector('#categories-menu');
 const categoriesDropdownMenu = document.querySelector('#categories-dropdown-menu');
 const categoryMenuContainer = document.querySelector('#category-menu-container');
 const subCategoryMenuContainer = document.querySelector('#subcategory-menu-container');
 const categoryMenuBtn = document.querySelector('#category-menu-btn');
 const categoriesMenuBackToAllPosts = document.querySelector('#categories-menu-back-to-all-posts');
-
-
+const categoryMenuOverlay = document.querySelector('#category-menu-overlay');
 
 window.addEventListener('load', async () => {
     showSocialAccounts();
@@ -34,13 +31,13 @@ window.addEventListener('load', async () => {
     // show category menu modal
     categoryMenuBtn?.addEventListener('click', () => {
         categoriesDropdownMenu?.classList.toggle('hidden');
-        overlay?.classList.toggle('hidden');
+        categoryMenuOverlay?.classList.toggle('hidden');
     });
 
     // hide categories menu modal
-    overlay?.addEventListener('click', () => {
+    categoryMenuOverlay?.addEventListener('click', () => {
         categoriesDropdownMenu?.classList.toggle('hidden');
-        overlay?.classList.toggle('hidden');
+        categoryMenuOverlay?.classList.toggle('hidden');
     });
 
     // show main categories
@@ -115,7 +112,7 @@ const globalSearchHandler = () => {
     const mobileSearchXIcon = document.querySelector('#mobile-search-input-full');
     const mobilSearchIcon = document.querySelector('#mobile-search-input-empty');
     const mobileSearchTop = document.querySelector('#mobile-search-top');
-    const SearchOverlay = document.querySelector('#search-modal-overlay');
+    const searchOverlay = document.querySelector('#search-modal-overlay');
     const mostSearchedItems = ["آپارتمان", "ماشین", "گوشی موبایل", "لپتاپ", "طلای دست دوم"];
 
     const globalSearchValue = getUrlSearchParam('search');
@@ -167,7 +164,7 @@ const globalSearchHandler = () => {
         globalSearchValue ? deleteUrlSearchParam('search') : "";
 
         laptopSearchModal.classList.remove('hidden');
-        SearchOverlay.classList.remove('hidden');
+        searchOverlay.classList.remove('hidden');
         globalSearchLaptopInput?.classList.remove('bg-bgGray', 'shadow-one');
     });
 
@@ -181,14 +178,15 @@ const globalSearchHandler = () => {
     });
 
     globalSearchLaptopInput?.addEventListener('click', () => {
-        showModal('laptop-search-modal');
+        laptopSearchModal.classList.remove('hidden');
+        searchOverlay.classList.remove('hidden');
         globalSearchLaptopInput?.classList.add('bg-bgGray', 'shadow-one');
     });
 
-    document.addEventListener('click', (e) => {
+    searchOverlay.addEventListener('click', (e) => {
         if (!e.target.closest('.search-input')) {
             laptopSearchModal.classList.add('hidden');
-            SearchOverlay.classList.add('hidden');
+            searchOverlay.classList.add('hidden');
             globalSearchLaptopInput?.classList.remove('bg-bgGray', 'shadow-one');
         }
     });
