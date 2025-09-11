@@ -24,7 +24,7 @@ const verifyOtp = async (phoneNumber, otp) => {
             },
             body: JSON.stringify({"phone": `${phoneNumber}`, otp: `${otp}`})
         });
-        return {status: res.ok, token: (await res.json()).data.token};
+        return res.ok ? (await res.json()).data.token : false;
     } catch (error) {
         console.error(error);
     }
