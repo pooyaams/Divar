@@ -159,9 +159,7 @@
     .direction-rtl {
         direction: rtl !important;
     }
-
 }
-
 
 @utility container {
 

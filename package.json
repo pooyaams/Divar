@@ -4,6 +4,7 @@
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.1.8",
+    "sweetalert2": "^11.23.0",
     "tailwindcss": "^4.1.8"
   }
 }

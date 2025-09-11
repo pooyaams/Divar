@@ -7,10 +7,18 @@ import {
     hideModal,
     saveToLocalStorage,
     setUrlSearchParam,
-    showModal
+    showModal,
 } from "../utils/utils.js";
 import {getAllLocations, showCitiesByProvinceId, showProvinces, showSelectedCities, generateCitiesTemplate} from "../utils/cities.js";
 import {getCategories, showSubCategoriesInMenu} from "../utils/categories.js";
+
+// menu categories
+const categoriesDropdownMenu = document.querySelector('#categories-dropdown-menu');
+const categoryMenuContainer = document.querySelector('#category-menu-container');
+const subCategoryMenuContainer = document.querySelector('#subcategory-menu-container');
+const categoryMenuBtn = document.querySelector('#category-menu-btn');
+const categoriesMenuBackToAllPosts = document.querySelector('#categories-menu-back-to-all-posts');
+
 
 
 window.addEventListener('load', async () => {
@@ -18,179 +26,26 @@ window.addEventListener('load', async () => {
     globalSearchHandler();
     showCityNameInNavbar();
 
-    // cities modal
-    const citiesModalContainer = document.querySelector('#cities-modal-container');
-    const citiesModalSubmit = document.querySelector('#cities-modal-submit');
-    const deleteAllCities = document.querySelector('#deleteAllCities');
-    const cancelCitiesModal = document.querySelector('#cancel-cities-modal');
-    const cityModalSearch = document.querySelector('#city-modal-search');
-    const citiesModalSearchXBtn = document.querySelector('#citiesModalSearchXBtn');
-    const overlay = document.querySelector('#overlay');
-
-    const locations = await getAllLocations();
-    const userCities = getFromLocalStorage('cities');
-    let selectedCities = [];
-
-    if (userCities) {
-        selectedCities = [...userCities];
-    }
-
-    // show selected cities
-    showSelectedCities(selectedCities);
-
-    // show all provinces
-    showProvinces(locations.provinces, citiesModalContainer, selectedCities);
-
-    // show province cities
-    document.addEventListener('click', (event) => {
-        const province = event.target.closest('.province');
-        if (!province) return;
-
-        const provinceId = province.dataset.id;
-
-        showCitiesByProvinceId(locations, provinceId, citiesModalContainer, selectedCities);
-    });
-
-    // back to all provinces
-    document.addEventListener('click', (event) => {
-        const backToAllProvinces = event.target.closest('#backToProvinces');
-        if (!backToAllProvinces) return;
-
-        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
-    });
-
-    // add or remove cities
-    document.addEventListener('change', (event) => {
-        const selectedCity = event.target.closest('.city');
-
-        const selectedCityInfo = locations.cities.find((city) => {
-            return +city.id === +selectedCity?.dataset.id;
-        });
-
-        if (selectedCity?.checked) {
-            selectedCities.push({name: selectedCityInfo.name, id: selectedCityInfo.id, provinceId: selectedCityInfo.province_id});
-            showSelectedCities(selectedCities);
-        } else {
-            selectedCities = selectedCities.filter((city) => {
-                return +city.id !== +selectedCity?.dataset.id;
-            });
-            showSelectedCities(selectedCities);
-        }
-    });
-
-    // delete city from selected cities
-    document.addEventListener('click', (event) => {
-        const xBtn = event.target.closest('.selected-cities-xBtn');
-
-        if (!xBtn) return;
-
-        selectedCities = selectedCities.filter((city) => {
-            return +city.id !== +xBtn.dataset.id;
-        });
-
-        showSelectedCities(selectedCities);
-
-        const cities = document.querySelectorAll('.city');
-        cities?.forEach((city) => {
-            if (city.dataset.id === xBtn.dataset.id) {
-                city.removeAttribute('checked');
-                city.checked = false;
-            }
-        });
-        document.querySelector('#whole-iran').checked = false;
-    });
-
-    // delete all selected cities
-    deleteAllCities.addEventListener('click', () => {
-        selectedCities = [];
-        showSelectedCities(selectedCities);
-
-        const cities = document.querySelectorAll('.city');
-        cities?.forEach((city) => {
-            city.removeAttribute('checked');
-            city.checked = false;
-        });
-
-        document.querySelector('#whole-iran').checked = false;
-    });
-
-    // search in cities
-    cityModalSearch.addEventListener('keyup', (event) => {
-        const searchValue = event.target.value;
-
-        if (searchValue){
-            citiesModalSearchXBtn.classList.remove('hidden');
-
-            const searchedCities = locations.cities.filter(city => city.name.startsWith(searchValue));
-            citiesModalContainer.innerHTML = '';
-            citiesModalContainer.insertAdjacentHTML("beforeend", generateCitiesTemplate(searchedCities, selectedCities))
-        }else{
-            citiesModalSearchXBtn.classList.add('hidden');
-            showProvinces(locations.provinces, citiesModalContainer, selectedCities);
-        }
-    });
-    citiesModalSearchXBtn.addEventListener("click", () => {
-        citiesModalSearchXBtn.classList.add('hidden');
-        citiesModalContainer.innerHTML = '';
-        cityModalSearch.value = '';
-        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
-    });
-
-    // select whole iran
-    citiesModalContainer.addEventListener('change', (event) => {
-        const wholeIran = event.target.closest('#whole-iran');
-        if (!wholeIran) return;
-
-        if (wholeIran.checked){
-            selectedCities = locations.cities.map((city) => {
-                return {name: city.name, id:city.id, provinceId: city.province_id}
-            });
-        }else{
-            selectedCities = [];
-        }
-
-
-        showSelectedCities(selectedCities)
-    });
-
-    // submit selected cities
-    citiesModalSubmit.addEventListener('click', () => {
-        saveToLocalStorage('cities', selectedCities);
-        location.reload();
-    });
-
-    // discard selected cities
-    cancelCitiesModal.addEventListener('click', () => {
-        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
-        selectedCities = userCities;
-        showSelectedCities(selectedCities);
-    });
-
     //------------------------------
     // menu categories
-    const categoriesDropdownMenu = document.querySelector('#categories-dropdown-menu');
-    const categoryMenuContainer = document.querySelector('#category-menu-container');
-    const subCategoryMenuContainer = document.querySelector('#subcategory-menu-container');
-    const categoryMenuBtn = document.querySelector('#category-menu-btn');
-    const categoriesMenuBackToAllPosts = document.querySelector('#categories-menu-back-to-all-posts');
 
     const categories = await getCategories();
 
     // show category menu modal
-    categoryMenuBtn.addEventListener('click', () => {
-        categoriesDropdownMenu.classList.toggle('hidden');
-        overlay.classList.toggle('hidden');
+    categoryMenuBtn?.addEventListener('click', () => {
+        categoriesDropdownMenu?.classList.toggle('hidden');
+        overlay?.classList.toggle('hidden');
     });
 
     // hide categories menu modal
-    overlay.addEventListener('click', () => {
-        categoriesDropdownMenu.classList.toggle('hidden');
-        overlay.classList.toggle('hidden');
+    overlay?.addEventListener('click', () => {
+        categoriesDropdownMenu?.classList.toggle('hidden');
+        overlay?.classList.toggle('hidden');
     });
 
     // show main categories
     categories.forEach((category, index) => {
-        categoryMenuContainer.insertAdjacentHTML("beforeend",
+        categoryMenuContainer?.insertAdjacentHTML("beforeend",
             `
                 <li class="category-item flex items-center justify-between ${index === 0 ? 'bg-secondary/5 text-primary/80' : ''}" data-id="${category._id}">
                     <span class="text-xs">${category.title}</span>
@@ -204,7 +59,7 @@ window.addEventListener('load', async () => {
 
     // show sub categories
     const categoryItems = document.querySelectorAll('.category-item');
-    categoryItems.forEach((categoryItem) => {
+    categoryItems?.forEach((categoryItem) => {
         categoryItem.addEventListener('mouseenter', (event) => {
             const target = event.target;
             const id = event.target.dataset.id;
@@ -218,7 +73,7 @@ window.addEventListener('load', async () => {
     showSubCategoriesInMenu(categories[0]._id, categories, subCategoryMenuContainer);
 
     // go to selected category
-    categoriesDropdownMenu.addEventListener('click', (event) => {
+    categoriesDropdownMenu?.addEventListener('click', (event) => {
         const subCategoryItem = event.target.closest('.subCategory-item');
         if (!subCategoryItem) return;
 
@@ -228,7 +83,7 @@ window.addEventListener('load', async () => {
     });
 
     // back to all posts
-    categoriesMenuBackToAllPosts.addEventListener('click', () => {
+    categoriesMenuBackToAllPosts?.addEventListener('click', () => {
         location.href = 'main.html'
     });
 
@@ -252,6 +107,7 @@ const showSocialAccounts = async () => {
 
 const globalSearchHandler = () => {
     const globalSearchLaptopInput = document.querySelector('#global-search-laptop-input');
+    const laptopSearchModal = document.querySelector('#laptop-search-modal');
     const globalSearchIcon = document.querySelector('#global-search-icon');
     const globalSearchXIcon = document.querySelector('#global-search-x-icon');
     const mostSearched = document.querySelectorAll('.most-searched');
@@ -259,6 +115,7 @@ const globalSearchHandler = () => {
     const mobileSearchXIcon = document.querySelector('#mobile-search-input-full');
     const mobilSearchIcon = document.querySelector('#mobile-search-input-empty');
     const mobileSearchTop = document.querySelector('#mobile-search-top');
+    const SearchOverlay = document.querySelector('#search-modal-overlay');
     const mostSearchedItems = ["آپارتمان", "ماشین", "گوشی موبایل", "لپتاپ", "طلای دست دوم"];
 
     const globalSearchValue = getUrlSearchParam('search');
@@ -309,7 +166,8 @@ const globalSearchHandler = () => {
 
         globalSearchValue ? deleteUrlSearchParam('search') : "";
 
-        hideModal('laptop-search-modal');
+        laptopSearchModal.classList.remove('hidden');
+        SearchOverlay.classList.remove('hidden');
         globalSearchLaptopInput?.classList.remove('bg-bgGray', 'shadow-one');
     });
 
@@ -329,7 +187,8 @@ const globalSearchHandler = () => {
 
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.search-input')) {
-            hideModal('laptop-search-modal');
+            laptopSearchModal.classList.add('hidden');
+            SearchOverlay.classList.add('hidden');
             globalSearchLaptopInput?.classList.remove('bg-bgGray', 'shadow-one');
         }
     });
@@ -365,4 +224,8 @@ const showCityNameInNavbar = () => {
         });
     }
 
+}
+
+export {
+    showCityNameInNavbar
 }
