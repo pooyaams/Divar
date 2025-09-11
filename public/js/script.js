@@ -31,34 +31,6 @@ document.addEventListener("click", (e) => {
     }
 });
 
-priceFilterInput?.forEach((input) => {
-    const parent = input.parentElement;
-    const p = parent.querySelector('p');
-    const svg = parent.querySelector('svg');
-
-    input.addEventListener('input', (e) => {
-        const value = input.value.replace(/,/g, "");
-        input.value = '';
-        if (!isNaN(value) && value) {
-            input.value = Number(value).toLocaleString();
-        }
-
-        if (input.value !== "") {
-            p.classList.add('hidden');
-            svg.classList.remove('hidden');
-        } else {
-            p.classList.remove('hidden');
-            svg.classList.add('hidden');
-        }
-    });
-
-    svg.addEventListener('click', () => {
-        input.value = "";
-        p.classList.remove('hidden');
-        svg.classList.add('hidden');
-    })
-});
-
 myDivarBtn?.addEventListener('click', (e) => {
 
     myDivarMenu.classList.remove('hidden');

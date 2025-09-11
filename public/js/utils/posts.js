@@ -7,12 +7,21 @@ const getPosts = async () => {
     let api = `${baseUrl}/v1/post/?city=${cities}`;
     const categoryId = getUrlSearchParam('category');
     const search = getUrlSearchParam('search');
+    const exchange = getUrlSearchParam('exchange');
+    const minPrice = getUrlSearchParam('minPrice');
+    const maxPrice = getUrlSearchParam('maxPrice');
 
     if (categoryId) {
         api += `&categoryId=${categoryId}`;
     }
     if (search) {
         api += `&search=${search}`;
+    }
+    if (exchange) {
+        api += `&exchange=${exchange}`;
+    }
+    if (maxPrice || minPrice) {
+        api += `&price=${minPrice}-${maxPrice}`;
     }
 
     try {
@@ -93,9 +102,15 @@ const getPostById = async (id) => {
     return await res.json();
 }
 
+const getAndShowPosts = async (parent) => {
+    const posts = await getPosts();
+    showPosts(posts.data.posts, parent);
+}
+
 export {
     getPosts,
     showPosts,
-    getPostById
+    getPostById,
+    getAndShowPosts
 }
 

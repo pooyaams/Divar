@@ -1,5 +1,5 @@
-import {getPosts, showPosts} from "../utils/posts.js";
-import {getFromLocalStorage} from "../utils/utils.js";
+import {getAndShowPosts, getPosts, showPosts} from "../utils/posts.js";
+import {deleteUrlSearchParam, getFromLocalStorage, getUrlSearchParam, setUrlSearchParam} from "../utils/utils.js";
 import {getCategories, showCategories} from "../utils/categories.js";
 
 const loader = document.querySelector('#loader');
@@ -7,11 +7,9 @@ const postsContainer = document.querySelector('#postsContainer');
 const categoryContainer = document.querySelector('#categoryContainer');
 const hasPic = document.querySelector('#has-picture');
 const hasExchange = document.querySelector('#has-exchange');
-const minPrice = document.querySelector('#min-price');
-const maxPrice = document.querySelector('#max-price');
+const minPrice = document.querySelector('#minPrice');
+const maxPrice = document.querySelector('#maxPrice');
 const priceInputX = document.querySelectorAll('.price-input-x');
-
-let dynamicFilters = {};
 
 window.addEventListener('load', async () => {
     const cities = getFromLocalStorage('cities');
@@ -33,32 +31,119 @@ window.addEventListener('load', async () => {
     showCategories(categories, categoryContainer);
 
     // static filters
+    const maxPriceValue = getUrlSearchParam('maxPrice');
+    const minPriceValue = getUrlSearchParam('minPrice');
+
+    if (getUrlSearchParam('exchange')) {
+        hasExchange.checked = true;
+        await getAndShowPosts(postsContainer);
+    }
+    if (maxPriceValue) {
+        maxPrice.value = Number(maxPriceValue).toLocaleString();
+        maxPrice.nextElementSibling.classList.add('hidden');
+        maxPrice.nextElementSibling.nextElementSibling.classList.remove('hidden');
+        await getAndShowPosts(postsContainer);
+    }
+    if (minPriceValue) {
+        minPrice.value = Number(minPriceValue).toLocaleString();
+        minPrice.nextElementSibling.classList.add('hidden');
+        minPrice.nextElementSibling.nextElementSibling.classList.remove('hidden');
+        await getAndShowPosts(postsContainer);
+    }
+
+    priceFilterInput?.forEach((input) => {
+        const parent = input.parentElement;
+        const p = parent.querySelector('p');
+        const svg = parent.querySelector('svg');
+
+        input.addEventListener('input', (e) => {
+            const value = input.value.replace(/,/g, "");
+            input.value = '';
+            if (!isNaN(value) && value) {
+                input.value = Number(value).toLocaleString();
+            }
+
+            if (input.value !== "") {
+                p.classList.add('hidden');
+                svg.classList.remove('hidden');
+            } else {
+                p.classList.remove('hidden');
+                svg.classList.add('hidden');
+            }
+        });
+
+        svg.addEventListener('click', async () => {
+            input.value = "";
+            p.classList.remove('hidden');
+            svg.classList.add('hidden');
+            deleteUrlSearchParam(`${input.id}`, false);
+
+            await getAndShowPosts(postsContainer);
+        })
+    });
+
     hasPic.addEventListener('change', () => {
-        filterPosts(posts);
+        let filteredPosts = [...posts];
+
+        if (hasPic.checked) {
+            filteredPosts = filteredPosts.filter(post => post.pics.length);
+        }
+
+        showPosts(filteredPosts, postsContainer);
     });
-    hasExchange.addEventListener('change', () => {
-        filterPosts(posts);
+    hasExchange.addEventListener('change', async () => {
+        if (hasExchange.checked) {
+            setUrlSearchParam('exchange', 'true', false);
+        }else {
+            deleteUrlSearchParam('exchange', false);
+        }
+
+        await getAndShowPosts(postsContainer);
     });
-    minPrice.addEventListener('blur', () => {
-        filterPosts(posts);
+    minPrice.addEventListener('blur', async () => {
+        if (minPrice.value.trim() !== ""){
+            setUrlSearchParam('minPrice', minPrice.value.replace(/,/g, ''), false)
+        }else {
+            deleteUrlSearchParam('minPrice', false);
+        }
+
+        await getAndShowPosts(postsContainer);
     });
-    maxPrice.addEventListener('blur', () => {
-        filterPosts(posts);
+    maxPrice.addEventListener('blur', async () => {
+        if (maxPrice.value.trim() !== ""){
+            setUrlSearchParam('maxPrice', maxPrice.value.replace(/,/g, ''), false)
+        }else {
+            deleteUrlSearchParam('maxPrice', false);
+        }
+
+        await getAndShowPosts(postsContainer);
     });
-    minPrice.addEventListener('keyup', (e) => {
+    minPrice.addEventListener('keyup', async (e) => {
         if (e.keyCode === 13){
-            filterPosts(posts);
+            if (minPrice.value.trim() !== ""){
+                setUrlSearchParam('minPrice', minPrice.value.replace(/,/g, ''), false)
+            }else {
+                deleteUrlSearchParam('minPrice', false);
+            }
+
+            await getAndShowPosts(postsContainer);
         }
     });
-    maxPrice.addEventListener('keyup', (e) => {
+    maxPrice.addEventListener('keyup', async (e) => {
         if (e.keyCode === 13){
-            filterPosts(posts);
+            if (maxPrice.value.trim() !== ""){
+                setUrlSearchParam('maxPrice', maxPrice.value.replace(/,/g, ''), false)
+            }else {
+                deleteUrlSearchParam('maxPrice', false);
+            }
+
+            await getAndShowPosts(postsContainer);
         }
     });
     priceInputX.forEach((x) => {
-        x.addEventListener('click', (event) => {
+        x.addEventListener('click', async (event) => {
             x.parentElement.querySelector('input').value = '';
-            filterPosts(posts);
+            await getAndShowPosts(postsContainer);
         });
     });
 
@@ -70,33 +155,7 @@ window.addEventListener('load', async () => {
             filterPosts(posts);
         });
     });
+
 });
 
-const filterPosts = (posts) => {
-    let filteredPosts = [...posts];
-    const minPriceValue = +minPrice.value.replace(/,/g, "");
-    const maxPriceValue = +maxPrice.value.replace(/,/g, "");
-
-    if (hasPic.checked) {
-        filteredPosts = filteredPosts.filter(post => post.pics.length);
-    }
-    if (hasExchange.checked) {
-        filteredPosts = filteredPosts.filter(post => post.exchenge === 'true');
-    }
-    if (minPriceValue) {
-
-        filteredPosts = filteredPosts.filter(post => post.price >= minPriceValue);
-    }
-    if (maxPriceValue) {
-        filteredPosts = filteredPosts.filter(post => post.price <= maxPriceValue);
-    }
-
-    for (const slug in dynamicFilters){
-        filteredPosts = filteredPosts.filter((post) =>
-            post.dynamicFields.some(field => field.slug === slug && field.data === dynamicFilters[slug])
-        );
-    }
-
-    showPosts(filteredPosts, postsContainer);
-}
 
