@@ -1,14 +1,7 @@
 const body = document.body;
-const filterBtn = document.querySelectorAll('.filter-btn');
 const priceFilterInput = document.querySelectorAll('.price-filter-input');
 const myDivarBtn = document.querySelector('#my-divar-btn');
 const myDivarMenu = document.querySelector('#my-divar-menu');
-const loginModalBtn = document.querySelector('#login-btn');
-const loginModal = document.querySelector('#login-modal');
-const loginModalXBtn = document.querySelector('#loginModalXBtn');
-const citiesModalBtn = document.querySelectorAll('.cities-modal-btn');
-const citiesModal = document.querySelector('#cities-modal');
-const cancelCitiesModal = document.querySelector('#cancel-cities-modal');
 const mobileSearch = document.querySelector('#mobile-search');
 const mobileSearchModal = document.querySelector('#mobile-search-modal');
 const mobileSearchBack = document.querySelector('#mobile-search-back');
@@ -70,34 +63,6 @@ myDivarBtn?.addEventListener('click', (e) => {
 
     myDivarMenu.classList.remove('hidden');
 })
-
-loginModalBtn?.addEventListener('click', (e) => {
-    loginModal.classList.remove('hidden');
-    overlay.classList.remove('hidden');
-    body.style.overflowY = 'hidden';
-});
-
-loginModalXBtn?.addEventListener('click', (e) => {
-    loginModal.classList.add('hidden');
-    overlay.classList.add('hidden');
-    body.style.overflowY = '';
-
-});
-
-citiesModalBtn?.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-        citiesModal.classList.remove('hidden');
-        overlay.classList.remove('hidden');
-        body.style.overflowY = 'hidden';
-    });
-})
-
-cancelCitiesModal?.addEventListener('click', (e) => {
-    citiesModal.classList.add('hidden');
-    overlay.classList.add('hidden');
-    body.style.overflowY = '';
-
-});
 
 document.addEventListener('click', (e) => {
     if (e.target !== myDivarBtn) {

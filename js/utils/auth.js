@@ -1,0 +1,56 @@
+import {baseUrl, getToken} from "./utils.js";
+
+const sendCode = async (phoneNumber) => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/auth/send`, {
+            method: 'POST',
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({"phone": `${phoneNumber}`})
+        });
+        return res.ok;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const verifyOtp = async (phoneNumber, otp) => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/auth/verify`, {
+            method: 'POST',
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({"phone": `${phoneNumber}`, otp: `${otp}`})
+        });
+        return {status: res.ok, token: (await res.json()).data.token};
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const getMe = async () =>{
+    try {
+        const res = await fetch(`${baseUrl}/v1/auth/me`, {
+            method: 'GET',
+            headers: {
+                "Authorization": `Bearer ${getToken()}`
+            }
+        });
+        return (await res.json()).data?.user;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const isLogin = async () => {
+    return !!(await getMe());
+}
+
+export {
+    sendCode,
+    verifyOtp,
+    getMe,
+    isLogin
+}

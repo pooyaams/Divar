@@ -66,10 +66,33 @@ const deleteUrlSearchParam = (param) => {
 
 const showModal = (id) => {
     document.querySelector(`#${id}`)?.classList.remove('hidden');
+    document.querySelector('#modal-overlay').classList.remove('hidden');
 }
 
 const hideModal = (id) => {
     document.querySelector(`#${id}`)?.classList.add('hidden');
+    document.querySelector('#modal-overlay')?.classList.add('hidden');
+}
+
+const showToast = (title, icon, timer) => {
+    Swal.fire({
+        toast: true,
+        position: 'top-start',
+        icon: icon,
+        title: title,
+        showConfirmButton: false,
+        timer: timer,
+        theme: 'dark',
+        // background: `${icon === 'success' ? '#22c55e' : '#ef4444'}`,
+        customClass: {
+            popup: 'mt-15',
+        }
+    });
+
+}
+
+const getToken = () => {
+    return getFromLocalStorage('token') || null;
 }
 
 export {
@@ -80,6 +103,8 @@ export {
     setUrlSearchParam,
     getUrlSearchParam,
     deleteUrlSearchParam,
-    showModal,
     hideModal,
+    showModal,
+    showToast,
+    getToken
 }

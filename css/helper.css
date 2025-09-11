@@ -117,3 +117,5 @@
 .custom-checkbox:checked ~ .checkmark:after {
     animation: checkAnim 0.2s forwards;
 }
+
+/*3dot dotLoader*/
