@@ -123,6 +123,7 @@ window.addEventListener('load', () => {
         const isNumberValid = /^09\d{9}$/.test(enteredNumber);
 
         submitNumberBtn.innerHTML = '<div class="size-4 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>';
+        submitNumberBtn.setAttribute('disabled', 'true');
 
         if (isNumberValid) {
             mobileNumberError.textContent = '';
@@ -144,6 +145,8 @@ window.addEventListener('load', () => {
         }
 
         submitNumberBtn.innerHTML = 'تایید';
+        submitNumberBtn.removeAttribute('disabled');
+
     });
 
     backToStep1.addEventListener('click', () => {
@@ -154,6 +157,8 @@ window.addEventListener('load', () => {
 
     resendCodeBtn.addEventListener('click', async () => {
         resendCodeBtn.innerHTML = '<div class="size-4 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>';
+        resendCodeBtn.setAttribute('disabled', 'true');
+
 
         const isCodeSend = await sendCode(mobileNumber.value);
         if (isCodeSend) {
@@ -161,24 +166,29 @@ window.addEventListener('load', () => {
             requestTimer.classList.remove('hidden');
 
             setLoginCodeTimer(5);
+            showToast('کد تایید ارسال شد.', 'success', 2000)
         }
 
         resendCodeBtn.innerHTML = 'درخواست کد';
+        resendCodeBtn.removeAttribute('disabled');
+
     });
 
     verifyOtpBtn.addEventListener('click', async () => {
         const enteredOtp = otpCode.value;
         const isOtpValid = /^\d{4}$/.test(enteredOtp);
 
+        verifyOtpBtn.innerHTML = '<div class="size-4 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>';
+        verifyOtpBtn.setAttribute('disabled', 'true');
+
         if (isOtpValid) {
             otpCodeError.textContent = '';
             otpCode.classList.replace('border-red', 'border-secondary');
-            verifyOtpBtn.innerHTML = '<div class="size-4 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>';
-            resendCodeBtn.setAttribute('disabled', 'true');
 
-            const {status: isOtpConfirmed, token} = await verifyOtp(mobileNumber.value, enteredOtp);
 
-            if (isOtpConfirmed) {
+            const token = await verifyOtp(mobileNumber.value, enteredOtp);
+
+            if (token) {
                 saveToLocalStorage('token', token);
                 verifyOtpBtn.innerHTML = 'ورود';
                 hideModal('login-modal');
@@ -190,12 +200,14 @@ window.addEventListener('load', () => {
                 otpCode.classList.replace('border-secondary', 'border-red');
             }
 
-            verifyOtpBtn.innerHTML = 'ورود';
         } else {
             otpCodeError.textContent = 'کد تایید معتبر نیست.';
             otpCode.classList.replace('border-secondary', 'border-red');
-            verifyOtpBtn.innerHTML = 'ورود';
         }
+
+        verifyOtpBtn.innerHTML = 'ورود';
+        verifyOtpBtn.removeAttribute('disabled');
+
     });
 
     const setLoginCodeTimer = (timerCount) => {
