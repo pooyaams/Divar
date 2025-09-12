@@ -1,4 +1,4 @@
-import {baseUrl, calculateRelativeTime, getUrlSearchParam} from "./utils.js";
+import {baseUrl, calculateRelativeTime, getToken, getUrlSearchParam} from "./utils.js";
 import {prepareCities} from "./cities.js";
 
 const getPosts = async () => {
@@ -91,10 +91,13 @@ const showPosts = (posts, parent) => {
 
 const getPostById = async (id) => {
     try {
-        const res = await fetch(`${baseUrl}/v1/post/${id}`);
+        const res = await fetch(`${baseUrl}/v1/post/${id}`, {
+            headers: {
+                Authorization: getToken() ? `Bearer ${getToken()}` : ''
+            }
+        });
 
         return await res.json();
-
     } catch (error) {
         console.error(error);
     }
@@ -107,10 +110,69 @@ const getAndShowPosts = async (parent) => {
     showPosts(posts.data.posts, parent);
 }
 
+const createNote = async (postId, noteText) => {
+    try {
+        return await fetch(`${baseUrl}/v1/note/`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${getToken()}`,
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                postId: postId,
+                content: noteText
+            })
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const editNote = async (noteId, noteText) => {
+    try {
+        return  await fetch(`${baseUrl}/v1/note/${noteId}`, {
+            method: 'PUT',
+            headers: {
+                Authorization: `Bearer ${getToken()}`,
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({content: noteText})
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const handleBookmark = async (postId, mood) => {
+    try {
+        if (mood === 'add') {
+            return  await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${getToken()}`,
+                }
+            });
+        }else if (mood === 'remove') {
+            return  await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${getToken()}`,
+                },
+            });
+        }
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export {
     getPosts,
     showPosts,
     getPostById,
-    getAndShowPosts
+    getAndShowPosts,
+    createNote,
+    editNote,
+    handleBookmark
 }
 

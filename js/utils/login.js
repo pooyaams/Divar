@@ -89,10 +89,6 @@ window.addEventListener('load', () => {
 
     })();
 
-    const loginContentStep1 = document.querySelector('#login-content-step1');
-    const loginContentStep2 = document.querySelector('#login-content-step2');
-    const loginFooterStep1 = document.querySelector('#login-footer-step1');
-    const loginFooterStep2 = document.querySelector('#login-footer-step2');
     const loginModalBtn = document.querySelector('#login-btn');
     const loginModalXBtn = document.querySelector('#loginModalXBtn');
     const mobileNumber = document.querySelector('#mobile-number');
@@ -228,27 +224,37 @@ window.addEventListener('load', () => {
         }, 1000);
     }
 
-    const goToLoginStep = (step) => {
-
-        if (step === 1){
-            loginContentStep1.classList.remove('hidden');
-            loginFooterStep1.classList.remove('hidden');
-            loginContentStep2.classList.add('hidden');
-            loginFooterStep2.classList.add('hidden');
-        }else if (step === 2){
-            loginContentStep1.classList.add('hidden');
-            loginFooterStep1.classList.add('hidden');
-            loginContentStep2.classList.remove('hidden');
-            loginFooterStep2.classList.remove('hidden');
-        }
-    }
-
-    const openLoginModal = () => {
-        goToLoginStep(1);
-        mobileNumber.value = '';
-        mobileNumber.focus();
-        otpCode.value = '';
-        showModal('login-modal');
-    }
 });
+
+const goToLoginStep = (step) => {
+
+    const loginContentStep1 = document.querySelector('#login-content-step1');
+    const loginContentStep2 = document.querySelector('#login-content-step2');
+    const loginFooterStep1 = document.querySelector('#login-footer-step1');
+    const loginFooterStep2 = document.querySelector('#login-footer-step2');
+
+    if (step === 1){
+        loginContentStep1.classList.remove('hidden');
+        loginFooterStep1.classList.remove('hidden');
+        loginContentStep2.classList.add('hidden');
+        loginFooterStep2.classList.add('hidden');
+    }else if (step === 2){
+        loginContentStep1.classList.add('hidden');
+        loginFooterStep1.classList.add('hidden');
+        loginContentStep2.classList.remove('hidden');
+        loginFooterStep2.classList.remove('hidden');
+    }
+}
+
+const openLoginModal = () => {
+    goToLoginStep(1);
+    document.querySelector('#mobile-number').value = '';
+    document.querySelector('#mobile-number').focus();
+    document.querySelector('#otp-code').value = '';
+    showModal('login-modal');
+}
+
+export {
+    openLoginModal
+}
 
