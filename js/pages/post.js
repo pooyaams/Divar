@@ -1,4 +1,4 @@
-import {calculateRelativeTime, getUrlSearchParam} from "../utils/utils.js";
+import {calculateRelativeTime, getUrlSearchParam, showToast} from "../utils/utils.js";
 import {createNote, editNote, getPostById, handleBookmark} from "../utils/posts.js";
 import {isLogin} from "../utils/auth.js";
 import {openLoginModal} from "../utils/login.js";
@@ -19,6 +19,11 @@ window.addEventListener('load', async () => {
     const mobileNoteBtn = document.querySelector('#mobile-note');
     const noteContainer = document.querySelector('#note-container');
     const backToAllPosts = document.querySelector('#backToAllPosts');
+    const showPhoneLaptop = document.querySelector('#show-phone-laptop');
+    const phoneContainerLaptop = document.querySelector('#phoneContainerLaptop');
+    const postPhoneNumber = document.querySelector('#postPhoneNumber');
+    const postPhoneNumberCopy = document.querySelector('#postPhoneNumberCopy');
+    const postNumberMobile = document.querySelector('#postNumberMobile');
 
     const id = getUrlSearchParam('id');
     let post = await getPostById(id);
@@ -150,7 +155,7 @@ window.addEventListener('load', async () => {
         }
 
         noteContainer.classList.remove('max-lg:hidden');
-        noteContainer.scrollIntoView({ behavior: "smooth" });
+        noteContainer.scrollIntoView({behavior: "smooth"});
 
     });
 
@@ -216,6 +221,75 @@ window.addEventListener('load', async () => {
 
 
     // backToAllPosts
-    backToAllPosts.addEventListener('click', () => {history.back()});
+    backToAllPosts.addEventListener('click', () => {
+        history.back()
+    });
+
+    // phone number
+    showPhoneLaptop.addEventListener('click', async () => {
+        if (!await isLogin()) {
+            openLoginModal();
+            return;
+        }
+
+        postPhoneNumber.innerHTML = post.creator.phone;
+
+        phoneContainerLaptop.classList.replace('max-h-0', 'max-h-34.5');
+        showPhoneLaptop.setAttribute('disabled', 'true');
+        showPhoneLaptop.classList.replace('cursor-pointer', 'cursor-not-allowed');
+        showPhoneLaptop.classList.replace('bg-red', 'bg-[#404040]');
+        showPhoneLaptop.classList.add('text-secondary');
+        showPhoneLaptop.classList.add('text-secondary');
+        showPhoneLaptop.classList.remove('hover:bg-red/90');
+    });
+
+    postPhoneNumberCopy.addEventListener('click', () => {
+        navigator.clipboard.writeText(`${post.creator.phone}`);
+        showToast('شماره تماس کپی شد.', 'success', 2000)
+    });
+
+    postNumberMobile.addEventListener('click', async () => {
+        if (!await isLogin()) {
+            openLoginModal();
+            return;
+        }
+
+        const showNumberTemplate = `
+            <div class="space-y-4 my-4">
+                <div class="flex items-center justify-between pt-6">
+                    <span class="text-secondary text-sm">شماره موبایل</span>
+                    <div class="flex items-center gap-x-3">
+                        <p id="" class="text-red pt-px text-sm">${post.creator.phone}</p>
+                        <svg id="postPhoneNumberCopyMobile" class="size-6 text-secondary hover:text-primary cursor-pointer">
+                            <use href="#copy"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-[#545454] text-secondary text-xs p-2 rounded">
+                    <span>درخواست بیعانه، از نشانه‌های کلاهبرداری</span>
+                    <p  class="pt-2">برای هر نوع پرداخت (بیعانه یا کل مبلغ)، از «پرداخت امن» استفاده کنید.</p>
+                </div>
+            </div>
+        `;
+
+        Swal.fire({
+            title: '',
+            html: showNumberTemplate,
+            showConfirmButton: false,
+            showCloseButton: true,
+            customClass: {
+                popup: 'rounded-2xl !bg-[#1e1e1e] !py-2 !max-sm:max-w-80',
+                title: '!text-primary',
+                closeButton: '!text-secondary hover:!text-red'
+            }
+        });
+
+        const postPhoneNumberCopyMobile = document.querySelector('#postPhoneNumberCopyMobile');
+        postPhoneNumberCopyMobile.addEventListener('click', () => {
+            console.log(post.creator.phone)
+            navigator.clipboard.writeText(`${post.creator.phone}`);
+        });
+
+    })
 
 });
