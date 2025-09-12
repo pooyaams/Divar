@@ -7,7 +7,6 @@ const mobileSearchModal = document.querySelector('#mobile-search-modal');
 const mobileSearchBack = document.querySelector('#mobile-search-back');
 const mobileSearchInput = document.querySelector('#mobile-search-input');
 const mobileNavbarItem = document.querySelectorAll('.mobile-navbar-item');
-const overlay = document.querySelector('#overlay');
 const slider = document.querySelector('#selected-cities-container');
 
 document.addEventListener("click", (e) => {
