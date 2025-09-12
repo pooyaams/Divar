@@ -17,6 +17,9 @@
               d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
               clip-rule="evenodd"/>
     </symbol>
+    <symbol id="bookmark-solid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" >
+        <path fill-rule="evenodd" d="M6.32 2.577a49.255 49.255 0 0 1 11.36 0c1.497.174 2.57 1.46 2.57 2.93V21a.75.75 0 0 1-1.085.67L12 18.089l-7.165 3.583A.75.75 0 0 1 3.75 21V5.507c0-1.47 1.073-2.756 2.57-2.93Z" clip-rule="evenodd" />
+    </symbol>
     <symbol id="bookmark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round"
@@ -103,10 +106,14 @@
             stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
     </symbol>
+    <symbol id="trash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+    </symbol>
+
 </svg>
 
 <!-- laptop header -->
-<header class="h-16 shadow-one hidden lg:block bg-bgGray sticky top-0 left-0 right-0 z-50">
+<header class="h-16 shadow-one hidden lg:block bg-bgGray fixed top-0 left-0 right-0 z-50">
     <nav class="max-w-360 h-full mx-auto flex justify-between px-4">
         <div class="header-right flex items-center gap-x-2 xl:gap-x-4">
             <!-- logo -->
@@ -117,15 +124,14 @@
             <span class="w-px h-6 bg-[#2c2c30]"></span>
             <!-- search & cities & categories -->
             <div class="flex items-center">
-                <div class="cities-modal-btn h-10 flex items-center gap-x-2 text-secondary px-3 xl:px-4 hover:bg-darkGray hover:text-primary rounded-sm transition-colors duration-300 cursor-pointer">
+                <div id="cities-modal-btn-laptop" class="h-10 flex items-center gap-x-2 text-secondary px-3 xl:px-4 hover:bg-darkGray hover:text-primary rounded-sm transition-colors duration-300 cursor-pointer">
                     <svg class="size-5">
                         <use href="#location"></use>
                     </svg>
                     <span class="cityNameNavbar text-sm font-bold"></span>
                 </div>
-                <div class="mega-menu relative text-secondary  transition-colors duration-300 cursor-pointer select-none">
-                    <div id="category-menu-btn"
-                         class="h-10 flex items-center gap-x-2 hover:bg-darkGray hover:text-primary pr-3 xl:pr-4 pl-3 rounded-sm">
+                <div class="categories-menu relative text-secondary  transition-colors duration-300 cursor-pointer select-none">
+                    <div id="category-menu-btn" class="h-10 flex items-center gap-x-2 hover:bg-darkGray hover:text-primary pr-3 xl:pr-4 pl-3 rounded-sm">
                         <span class="text-sm font-bold">دسته ها</span>
                         <svg class="size-5">
                             <use href="#chevron-down"></use>
@@ -134,15 +140,13 @@
                     <div id="categories-dropdown-menu"
                          class="grid grid-cols-12 absolute top-13 w-300 h-130 bg-bgGray shadow-box rounded-sm divide-x divide-secondary/30 p-8 hidden">
                         <div class="col-span-2 pl-4">
-                            <div id="categories-menu-back-to-all-posts"
-                                 class="flex items-center gap-x-2 text-secondary border border-secondary/10 px-2 py-1.5 rounded-sm hover:bg-secondary/10">
+                            <div id="categories-menu-back-to-all-posts" class="flex items-center gap-x-2 text-secondary border border-secondary/10 px-2 py-1.5 rounded-sm hover:bg-secondary/10">
                                 <svg class="size-3">
                                     <use href="#arrow-right"></use>
                                 </svg>
                                 <span class="text-xs">همه ی آگهی ها</span>
                             </div>
-                            <ul id="category-menu-container"
-                                class="flex flex-col gap-y-2 pt-4 *:px-2 *:py-1.5 *:rounded">
+                            <ul id="category-menu-container" class="flex flex-col gap-y-2 pt-4 *:px-2 *:py-1.5 *:rounded">
                                 <!--categories-->
                             </ul>
                         </div>
@@ -253,24 +257,24 @@
 </header>
 
 <!--mobile top nav-->
-<section class="fixed top-0 left-0 right-0 bg-[#333] shadow-box p-4 lg:hidden">
+<section class="fixed top-0 left-0 right-0 bg-[#333] shadow-one p-4 lg:hidden z-50">
     <div class="flex items-center justify-between text-primary/80">
         <!--right-->
         <div class="">
-            <svg class="size-5 hover:text-primary transition-colors duration-300">
+            <svg id="backToAllPosts" class="size-5 hover:text-primary transition-colors duration-300">
                 <use href="#arrow-right"></use>
             </svg>
         </div>
 
         <!--left-->
         <div class="flex items-center gap-x-4 *:hover:text-primary *:transition-colors *:duration-300">
-            <svg class="size-5">
-                <use href="#bookmark"></use>
-            </svg>
-            <svg class="size-5">
+            <div id="bookmark-container-mobile">
+
+            </div>
+            <svg id="mobile-note" class="size-5">
                 <use href="#document"></use>
             </svg>
-            <svg class="size-5">
+            <svg class="share-post size-5">
                 <use href="#share"></use>
             </svg>
         </div>
@@ -316,12 +320,9 @@
                         </button>
                     </div>
                     <div class="flex items-center gap-x-4 text-secondary">
-                        <div class="p-2 hover:bg-secondary/10 hover:text-primary transition-colors rounded-full">
-                            <svg class="size-5">
-                                <use href="#bookmark"></use>
-                            </svg>
+                        <div id="bookmark-container-laptop" class="p-2 hover:bg-secondary/10 hover:text-primary transition-colors rounded-full cursor-pointer">
                         </div>
-                        <div id="share-post" class="p-2 hover:bg-secondary/10 hover:text-primary transition-colors rounded-full">
+                        <div class="share-post p-2 hover:bg-secondary/10 hover:text-primary transition-colors rounded-full">
                             <svg class="size-5">
                                 <use href="#share"></use>
                             </svg>
@@ -365,9 +366,16 @@
             </div>
 
             <!--note-->
-            <div class="max-lg:hidden py-4">
-                <textarea id="" rows="5" placeholder="یادداشت شما..."
-                          class="w-full text-secondary border border-secondary resize-none p-2 px-3 hover:border-primary rounded focus:border-red focus:outline-0"></textarea>
+            <div id="note-container" class="max-lg:hidden py-4 scroll-m-12">
+                <div class="relative">
+                    <textarea id="post-note" rows="5" placeholder="یادداشت شما..."
+                              class="w-full text-secondary border border-secondary resize-none p-2 px-3  rounded focus:border-primary focus:outline-0"></textarea>
+                    <div id="note-delete-btn" class="absolute bottom-3 left-1 cursor-pointer p-2 rounded-full hover:bg-secondary/5 hidden">
+                        <svg class="size-5 text-secondary">
+                            <use href="#trash"></use>
+                        </svg>
+                    </div>
+                </div>
                 <span class="text-xs text-secondary">یادداشت تنها برای شما قابل دیدن است و پس از حذف آگهی، پاک خواهد شد.</span>
             </div>
 
@@ -445,106 +453,21 @@
     </div>
 </section>
 
-<!--blur overlay-->
-<div id="overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
-
-<!--cities modal-->
-<section id="cities-modal" class="fixed inset-0 flex justify-center items-center z-40 hidden">
-    <div class="w-full md:w-125 max-md:h-dvh max-md:overflow-auto">
-        <div class="bg-bgGray rounded-md shadow-box">
-            <header class="sticky top-0 bg-bgGray flex flex-col gap-y-5 py-6 px-4 sm:px-8 shadow-one z-50">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-white font-bold text-lg cursor-pointer">انتخاب شهر</h3>
-                    <div id="deleteAllCities"
-                         class="text-red px-2 py-1 rounded-full text-xs hover:bg-red/10 cursor-pointer hidden">
-                        حذف همه
-                    </div>
-                </div>
-                <div id="selected-cities-container"
-                     class="flex gap-x-3 px-px cursor-pointer overflow-x-auto scrollbar-hide">
-                    <!--selected cities-->
-                </div>
-                <div class="">
-                    <div class="relative">
-                        <input type="text" placeholder="جستجو در شهرها" id="city-modal-search"
-                               class="w-full py-2 px-10 border border-white/30 rounded-md font-bold text-white/80 text-sm">
-                        <svg class="size-5 absolute top-2.5 right-3 text-white/60 cursor-pointer">
-                            <use href="#magnifying-glass"></use>
-                        </svg>
-                        <svg id="citiesModalSearchXBtn"
-                             class="size-5 absolute top-2.5 left-3 text-white/60 cursor-pointer hover:bg-secondary/20 rounded-full hidden">
-                            <use href="#x-mark"></use>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-            <main class="cities-container md:h-[400px] overflow-auto custom-scroll mx-px px-4 sm:px-8 py-2">
-                <div id="cities-modal-container" class="divide-y divide-secondary/10 ">
-                </div>
-            </main>
-            <footer class="sticky bottom-0 shadow-one bg-bgGray border-t border-secondary/20 px-4 pt-4 sm:px-8 sm:py-4">
-                <div class="flex gap-x-4">
-                    <button id="cancel-cities-modal"
-                            class="flex-1 font-bold text-secondary border border-secondary py-2 hover:bg-darkGray transition-colors rounded-sm cursor-pointer">
-                        انصراف
-                    </button>
-                    <button id="cities-modal-submit" type="button"
-                            class="flex-1 font-bold black bg-red py-2 hover:bg-[#c35767] transition-colors rounded-sm cursor-pointer">
-                        تایید
-                    </button>
-                </div>
-            </footer>
-        </div>
-    </div>
-</section>
-
-<!--login modal-->
-<section id="login-modal" class="fixed bottom-0 left-0 right-0 sm:inset-0 flex justify-center items-center z-40 hidden">
-    <div class="sm:w-125 max-h-150 bg-bgGray rounded-md shadow-box">
-        <header class="flex flex-col gap-y-5 py-6 px-6 shadow-one">
-            <div class="flex items-center justify-between">
-                <h3 class="text-primary font-bold cursor-pointer">ورود به حساب کاریری</h3>
-                <div id="loginModalXBtn"
-                     class="text-white/60 p-1.5 rounded-full text-xs hover:bg-white/5 hover:text-white">
-                    <svg class="size-5">
-                        <use href="#x-mark"></use>
-                    </svg>
-                </div>
-            </div>
-        </header>
-        <main class="py-11 px-6">
-            <h4 class="text-white font-bold">شمارهٔ موبایل خود را وارد کنید</h4>
-            <p class="text-secondary text-sm pt-8 pb-6">
-                برای استفاده از امکانات دیوار، لطفاً شمارهٔ موبایل خود را وارد کنید. کد تأیید به این شماره پیامک خواهد
-                شد.
-            </p>
-            <div class="relative">
-                <input type="number" autocomplete="tel" placeholder="شماره موبایل"
-                       class="w-full py-2 pr-2 pl-13 text-sm text-primary border border-secondary rounded-md direction-ltr placeholder:text-secondary placeholder:direction-rtl placeholder:text-right hover:border-primary focus:border-red">
-                <span class="absolute top-2 left-2 inline-flex items-center justify-center px-2 py-1 rounded-full text-primary bg-secondary/10 text-xs">۹۸+</span>
-            </div>
-            <span class="block text-xs font-bold text-secondary pt-6">
-                <a href="#" class="text-red">شرایط استفاده خدمات</a>
-                 و
-                <a href="#" class="text-red">حریم خصوصی</a>
-                دیوار را میپذیرم.
-            </span>
-        </main>
-        <footer class="flex justify-end shadow-one bg-bgGray border-t border-secondary/20 p-4">
-            <button class="font-bold black bg-red py-1.5 px-6 hover:bg-[#c35767] transition-colors rounded-sm border-0">
-                تایید
-            </button>
-        </footer>
-    </div>
-</section>
+<!--overlay-->
+<div id="modal-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
+<div id="category-menu-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
+<div id="search-modal-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
 
 <!--loader-->
 <div id="loader" class="w-full h-screen fixed inset-0 flex items-center justify-center bottom-16 bg-bgGray z-50">
     <div class="w-10 h-10 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>
 </div>
 
+<script src="./vendor/sweetalert2/sweetalert2@11.js"></script>
 <script src="./js/script.js"></script>
 <script src="./js/pages/shared.js" type="module"></script>
+<script src="./js/utils/login.js" type="module"></script>
+<script src="./js/utils/citiesModal.js" type="module"></script>
 <script src="./js/pages/post.js" type="module"></script>
 </body>
 </html>
