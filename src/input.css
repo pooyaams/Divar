@@ -159,6 +159,20 @@
     .direction-rtl {
         direction: rtl !important;
     }
+
+    .postPhotosThumbsSwiper .swiper-slide img {
+        @apply opacity-50 blur-[0.2px] transition;
+    }
+
+    .postPhotosThumbsSwiper .swiper-slide-thumb-active img {
+        @apply opacity-100 blur-[0];
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        @apply !size-5 !font-bold rounded-full flex items-center justify-center;
+    }
+
 }
 
 

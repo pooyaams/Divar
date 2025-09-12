@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
 
+    <link rel="stylesheet" href="./vendor/swiperjs/swiper-bundle.min.css">
     <link rel="stylesheet" href="./css/helper.css">
     <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -287,8 +288,16 @@
 
 <main class="max-w-256 mx-auto lg:pt-10 px-4">
     <!--mobile image-->
-    <div class="lg:hidden pt-4">
-        <img class="w-full h-full bg-cover" src="./images/ad1.webp" alt="">
+    <div id="postPhotosContainerMobile" class="lg:hidden pt-4">
+        <div class="swiper max-w-120 h-90 postPhotosMobileSwiper w-full overflow-hidden">
+            <div class="swiper-wrapper postPhotosContainerSwiperMobile">
+
+            </div>
+
+            <!-- دکمه‌های قبلی/بعدی -->
+            <div class="swiper-button-next !text-white"></div>
+            <div class="swiper-button-prev !text-white"></div>
+        </div>
     </div>
 
     <!--breadcrumb-->
@@ -380,8 +389,24 @@
         <!--left-->
         <div class="">
             <!--images-->
-            <div class="max-w-120 h-90 max-lg:hidden">
-                <img class="w-full h-full bg-cover" src="./images/ad1.webp" alt="">
+            <div id="postPhotosContainerLaptop" class="max-lg:hidden select-none">
+                <!-- Main Swiper -->
+                <div class="swiper max-w-120 h-90 postPhotosMainSwiper w-full overflow-hidden">
+                    <div class="swiper-wrapper postPhotosContainerMain">
+
+                    </div>
+
+                    <!-- دکمه‌های قبلی/بعدی -->
+                    <div class="swiper-button-next !text-white"></div>
+                    <div class="swiper-button-prev !text-white"></div>
+                </div>
+
+                <!-- Thumbs Swiper -->
+                <div class="swiper postPhotosThumbsSwiper mt-4 w-full h-24 max-lg:hidden">
+                    <div class="swiper-wrapper postPhotosContainerThumbs">
+
+                    </div>
+                </div>
             </div>
 
             <!--note-->
@@ -483,7 +508,9 @@
 </div>
 
 <script src="./vendor/sweetalert2/sweetalert2@11.js"></script>
+<script src="./vendor/swiperjs/swiper-bundle.min.js"></script>
 <script src="./js/script.js"></script>
+<script src="./js/swiper.js" type="module"></script>
 <script src="./js/pages/shared.js" type="module"></script>
 <script src="./js/utils/login.js" type="module"></script>
 <script src="./js/utils/citiesModal.js" type="module"></script>

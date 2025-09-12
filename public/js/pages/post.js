@@ -1,7 +1,8 @@
-import {calculateRelativeTime, getFromLocalStorage, getUrlSearchParam, showToast} from "../utils/utils.js";
+import {baseUrl, calculateRelativeTime, getUrlSearchParam, showToast} from "../utils/utils.js";
 import {createNote, editNote, getPostById, handleBookmark} from "../utils/posts.js";
 import {isLogin} from "../utils/auth.js";
 import {openLoginModal} from "../utils/login.js";
+import {swiperMain, swiperThumbs, swiperMobile} from "../swiper.js";
 
 window.addEventListener('load', async () => {
     const loader = document.querySelector('#loader');
@@ -24,6 +25,10 @@ window.addEventListener('load', async () => {
     const postPhoneNumber = document.querySelector('#postPhoneNumber');
     const postPhoneNumberCopy = document.querySelector('#postPhoneNumberCopy');
     const postNumberMobile = document.querySelector('#postNumberMobile');
+    const postPhotosContainerLaptop = document.querySelector('#postPhotosContainerLaptop');
+    const postPhotosContainerSwiperMobile = document.querySelector('.postPhotosContainerSwiperMobile');
+    const postPhotosContainerMain = document.querySelector('.postPhotosContainerMain');
+    const postPhotosContainerThumbs = document.querySelector('.postPhotosContainerThumbs');
 
     const id = getUrlSearchParam('id');
     let post = await getPostById(id);
@@ -290,6 +295,39 @@ window.addEventListener('load', async () => {
             navigator.clipboard.writeText(`${post.creator.phone}`);
         });
 
-    })
+    });
+
+    // post photo
+    if (post.pics.length === 0){
+        postPhotosContainerLaptop.classList.add('hidden');
+        postPhotosContainerMobile.classList.add('hidden');
+    }
+    post.pics.forEach((pic, index) => {
+        postPhotosContainerMain.insertAdjacentHTML('beforeend',
+            `
+                <div class="swiper-slide">
+                    <img src="${baseUrl}/${pic.path}" class="w-full h-full object-cover" alt="post pic"/>
+                </div>
+            `
+        );
+        postPhotosContainerThumbs.insertAdjacentHTML('beforeend',
+            `
+                <div class="swiper-slide !h-17  cursor-pointer ${index === 0 ? 'swiper-slide-thumb-active' : ''}">
+                    <img src="${baseUrl}/${pic.path}" class="w-full h-full object-cover rounded" alt="post pic"/>
+                </div>
+            `
+        );
+        postPhotosContainerSwiperMobile.insertAdjacentHTML('beforeend',
+            `
+                <div class="swiper-slide">
+                    <img src="${baseUrl}/${pic.path}" class="w-full h-full object-cover" alt="post pic"/>
+                </div>
+            `
+        );
+    });
+
+    swiperMain.update();
+    swiperThumbs.update();
+    swiperMobile.update();
 
 });
