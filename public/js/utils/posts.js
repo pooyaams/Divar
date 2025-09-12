@@ -144,19 +144,21 @@ const editNote = async (noteId, noteText) => {
 }
 
 const handleBookmark = async (postId, mood) => {
+    const token = getToken();
+    if (!token) return;
     try {
         if (mood === 'add') {
             return  await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
                 method: 'POST',
                 headers: {
-                    Authorization: `Bearer ${getToken()}`,
+                    Authorization: `Bearer ${token}`,
                 }
             });
         }else if (mood === 'remove') {
             return  await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
                 method: 'DELETE',
                 headers: {
-                    Authorization: `Bearer ${getToken()}`,
+                    Authorization: `Bearer ${token}`,
                 },
             });
         }
