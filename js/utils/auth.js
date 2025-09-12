@@ -31,11 +31,15 @@ const verifyOtp = async (phoneNumber, otp) => {
 }
 
 const getMe = async () =>{
+    const token = getToken();
+
+    if (!token) return;
+
     try {
         const res = await fetch(`${baseUrl}/v1/auth/me`, {
             method: 'GET',
             headers: {
-                "Authorization": `Bearer ${getToken()}`
+                Authorization: `Bearer ${token}`
             }
         });
         return (await res.json()).data?.user;

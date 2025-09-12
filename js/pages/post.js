@@ -1,4 +1,4 @@
-import {calculateRelativeTime, getUrlSearchParam, showToast} from "../utils/utils.js";
+import {calculateRelativeTime, getFromLocalStorage, getUrlSearchParam, showToast} from "../utils/utils.js";
 import {createNote, editNote, getPostById, handleBookmark} from "../utils/posts.js";
 import {isLogin} from "../utils/auth.js";
 import {openLoginModal} from "../utils/login.js";

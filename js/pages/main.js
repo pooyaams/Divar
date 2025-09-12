@@ -13,9 +13,8 @@ const priceInputX = document.querySelectorAll('.price-input-x');
 
 window.addEventListener('load', async () => {
     const cities = getFromLocalStorage('cities');
-    if (!cities?.length) {
-        location.href = 'index.html';
-    }
+
+    if (!cities) {window.location.href = 'index.html'}
 
     document.title = `دیوار ${cities[0].name} و ${cities.length > 1 ? cities.length - 1 + ' شهر دیگر - ' : ''} آگهی های رایگان خرید، فروش و استخدام | دیوار`
 

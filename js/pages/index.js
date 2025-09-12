@@ -44,7 +44,7 @@ const citySearch = (event, allCities) => {
             searchedCities.forEach((city) => {
                 citySearchResult.insertAdjacentHTML("beforeend",
                     `
-                        <li><span onclick="citySelectHandler('${city.name}', '${city.id}'provinceId)">${city.name}</span></li>
+                        <li><span onclick="citySelectHandler('${city.name}', '${city.id}', '${city.provinceId}')">${city.name}</span></li>
                     `
                 );
             });
@@ -67,10 +67,7 @@ const citySelectHandler = (cityName, cityId, provinceId) => {
 }
 
 const goToLastCity = () => {
-    const city = getFromLocalStorage('city');
-    if (city) {
-        location.href = 'main.html';
-    }
+    if (getFromLocalStorage('cities')) {window.location.href = 'main.html'}
 }
 
 window.citySelectHandler = citySelectHandler;

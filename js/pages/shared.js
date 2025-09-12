@@ -183,7 +183,7 @@ const globalSearchHandler = () => {
         globalSearchLaptopInput?.classList.add('bg-bgGray', 'shadow-one');
     });
 
-    searchOverlay.addEventListener('click', (e) => {
+    searchOverlay?.addEventListener('click', (e) => {
         if (!e.target.closest('.search-input')) {
             laptopSearchModal.classList.add('hidden');
             searchOverlay.classList.add('hidden');
@@ -191,7 +191,7 @@ const globalSearchHandler = () => {
         }
     });
 
-    mostSearched.forEach((elm) => {
+    mostSearched?.forEach((elm) => {
         mostSearchedItems.forEach((item) => {
             elm.insertAdjacentHTML('beforeend',
                 `
