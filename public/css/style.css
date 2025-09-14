@@ -1046,6 +1046,9 @@
   .text-center {
     text-align: center;
   }
+  .text-start {
+    text-align: start;
+  }
   .font-vazir {
     font-family: var(--font-vazir);
   }
@@ -1076,6 +1079,9 @@
   .text-xs\/6 {
     font-size: var(--text-xs);
     line-height: calc(var(--spacing) * 6);
+  }
+  .text-\[10px\] {
+    font-size: 10px;
   }
   .leading-6 {
     --tw-leading: calc(var(--spacing) * 6);
@@ -1260,9 +1266,19 @@
       cursor: pointer;
     }
   }
+  .\*\:flex-col {
+    :is(& > *) {
+      flex-direction: column;
+    }
+  }
   .\*\:items-center {
     :is(& > *) {
       align-items: center;
+    }
+  }
+  .\*\:items-start {
+    :is(& > *) {
+      align-items: flex-start;
     }
   }
   .\*\:justify-between {

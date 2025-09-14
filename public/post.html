@@ -148,7 +148,7 @@
 </svg>
 
 <!-- laptop header -->
-<header class="h-16 shadow-one hidden lg:block bg-bgGray fixed top-0 left-0 right-0 z-50">
+<header class="h-16 shadow-one hidden lg:block bg-bgGray sticky top-0 left-0 right-0 z-50">
     <nav class="max-w-360 h-full mx-auto flex justify-between px-4">
         <div class="header-right flex items-center gap-x-2 xl:gap-x-4">
             <!-- logo -->
@@ -157,61 +157,15 @@
             </div>
             <!-- divider -->
             <span class="w-px h-6 bg-[#2c2c30]"></span>
-            <!-- search & cities & categories -->
+            <!-- cities  -->
             <div class="flex items-center">
-                <div id="cities-modal-btn-laptop" class="h-10 flex items-center gap-x-2 text-secondary px-3 xl:px-4 hover:bg-darkGray hover:text-primary rounded-sm transition-colors duration-300 cursor-pointer">
+                <div id="cities-modal-btn-laptop"
+                     class="h-10 flex items-center gap-x-2 text-secondary px-3 xl:px-4 hover:bg-darkGray hover:text-primary rounded-sm transition-colors duration-300 cursor-pointer">
                     <svg class="size-5">
                         <use href="#location"></use>
                     </svg>
                     <span class="cityNameNavbar text-sm font-bold"></span>
                 </div>
-                <div class="categories-menu relative text-secondary  transition-colors duration-300 cursor-pointer select-none">
-                    <div id="category-menu-btn" class="h-10 flex items-center gap-x-2 hover:bg-darkGray hover:text-primary pr-3 xl:pr-4 pl-3 rounded-sm">
-                        <span class="text-sm font-bold">دسته ها</span>
-                        <svg class="size-5">
-                            <use href="#chevron-down"></use>
-                        </svg>
-                    </div>
-                    <div id="categories-dropdown-menu"
-                         class="grid grid-cols-12 absolute top-13 w-300 h-130 bg-bgGray shadow-box rounded-sm divide-x divide-secondary/30 p-8 hidden">
-                        <div class="col-span-2 pl-4">
-                            <div id="categories-menu-back-to-all-posts" class="flex items-center gap-x-2 text-secondary border border-secondary/10 px-2 py-1.5 rounded-sm hover:bg-secondary/10">
-                                <svg class="size-3">
-                                    <use href="#arrow-right"></use>
-                                </svg>
-                                <span class="text-xs">همه ی آگهی ها</span>
-                            </div>
-                            <ul id="category-menu-container" class="flex flex-col gap-y-2 pt-4 *:px-2 *:py-1.5 *:rounded">
-                                <!--categories-->
-                            </ul>
-                        </div>
-                        <div class="col-span-10">
-                            <div id="subcategory-menu-container" class="[column-width:300px] columns-auto pr-4">
-                                <!--subcategories-->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <form class="search-input relative flex mr-2" onsubmit="return false">
-                    <input id="global-search-laptop-input" autocomplete="off" type="text"
-                           placeholder="جستجو در همهٔ آگهی‌ها"
-                           class="w-70 xl:w-120 h-10 bg-[#ffffff14] rounded-sm pr-3 text-primary text-sm  focus:outline-0">
-                    <div class="absolute left-2 top-3 text-[#ffffff52]">
-                        <svg id="global-search-icon" class="size-4">
-                            <use href="#magnifying-glass"></use>
-                        </svg>
-                        <svg id="global-search-x-icon" class="size-4 hidden">
-                            <use href="#x-mark"></use>
-                        </svg>
-                    </div>
-                    <div id="laptop-search-modal"
-                         class="absolute left-0 right-0 top-10 w-full bg-bgGray shadow-one p-4 border-t border-secondary/5 hidden">
-                        <span class="text-sm text-bold text-secondary pt-2"> بیشترین جستجو های دیوار</span>
-                        <ul class="most-searched flex flex-wrap gap-3 pt-4">
-                            <!--most searched-->
-                        </ul>
-                    </div>
-                </form>
             </div>
         </div>
 
@@ -289,11 +243,6 @@
                     </svg>
                     پشتبانی
                 </button>
-            </div>
-            <div class="h-10 flex items-center px-4 rounded-sm bg-[#D14757] hover:bg-[#db707d] text-[#242424] font-vazir font-medium mr-2 transition-colors duration-300 cursor-pointer **:cursor-pointer">
-                <a href="#" class=" flex items-center gap-x-2">
-                    ثبت آگهی
-                </a>
             </div>
         </div>
     </nav>
