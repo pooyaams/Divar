@@ -33,7 +33,7 @@ const verifyOtp = async (phoneNumber, otp) => {
 const getMe = async () =>{
     const token = getToken();
 
-    if (!token) return;
+    if (!token || token.length === '') return;
 
     try {
         const res = await fetch(`${baseUrl}/v1/auth/me`, {

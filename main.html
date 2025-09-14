@@ -175,6 +175,9 @@
         </g>
 
     </symbol>
+    <symbol id="logout" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
+    </symbol>
 </svg>
 
 <!-- laptop header -->
@@ -262,11 +265,14 @@
                             </svg>
                             <div class="text-xs">ورود</div>
                         </div>
-                        <div class="flex items-center gap-x-2 px-3 py-3">
+                        <div id="userInfo" class="flex items-center gap-x-2 px-3 py-3 hidden">
                             <svg class="size-4">
-                                <use href="#star"></use>
+                                <use href="#user"></use>
                             </svg>
-                            <div class="text-xs">دبوار حرفه ایی</div>
+                            <div class="text-xs">
+                                <p>کاربر دیوار</p>
+                                <p class="pt-2" id="phoneNumberNavbar"></p>
+                            </div>
                         </div>
                         <div class="flex items-center gap-x-2 px-3 py-3">
                             <svg class="size-4">
@@ -292,7 +298,12 @@
                             </svg>
                             <div class="text-xs">تنظیمات</div>
                         </div>
-
+                        <div id="logoutBtn" class="flex items-center gap-x-2 px-3 py-3 hidden">
+                            <svg class="size-4">
+                                <use href="#logout"></use>
+                            </svg>
+                            <div class="text-xs">خروج</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -454,8 +465,27 @@
                     </ul>
                 </div>
                 <div id="socials-container"
-                     class="social flex justify-center items-center gap-x-8 my-4 **:hover:text-primary **:transition-colors **:duration-300">
-                    <!--social media accounts-->
+                     class="social flex justify-center items-center gap-x-8 my-4 text-secondary **:hover:text-primary **:transition-colors **:duration-300">
+                    <a href="#">
+                        <svg class="size-5">
+                            <use href="#instagram"></use>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="size-5">
+                            <use href="#linkedin"></use>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="size-5">
+                            <use href="#aparat"></use>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="size-5">
+                            <use href="#twitter"></use>
+                        </svg>
+                    </a>
                 </div>
                 <div class="namad flex my-10">
                     <a href="#"><img src="./images/etemad.png" alt=""></a>

@@ -4,6 +4,7 @@ import {
     saveToLocalStorage,
     showToast, showModal
 } from "./utils.js";
+import {showDivarMenu} from "../pages/shared.js";
 
 window.addEventListener('load', () => {
 
@@ -102,6 +103,7 @@ window.addEventListener('load', () => {
     const otpCode = document.querySelector('#otp-code');
     const verifyOtpBtn = document.querySelector('#verify-otp');
     const otpCodeError = document.querySelector('#otp-code-error');
+    const logoutBtn = document.querySelector('#logoutBtn');
 
     let loginTimer;
 
@@ -130,7 +132,7 @@ window.addEventListener('load', () => {
                 goToLoginStep(2);
                 usersPhoneNumber.textContent = enteredNumber;
 
-                setLoginCodeTimer(5);
+                setLoginCodeTimer(30);
             } else {
                 mobileNumberError.textContent = 'شماره تماس معتبر نیست.';
                 mobileNumber.classList.replace('border-secondary', 'border-red');
@@ -161,7 +163,7 @@ window.addEventListener('load', () => {
             resendCodeBtn.classList.add('hidden');
             requestTimer.classList.remove('hidden');
 
-            setLoginCodeTimer(5);
+            setLoginCodeTimer(30);
             showToast('کد تایید ارسال شد.', 'success', 2000)
         }
 
@@ -190,6 +192,7 @@ window.addEventListener('load', () => {
                 hideModal('login-modal');
                 otpCode.value = '';
 
+                await showDivarMenu()
                 showToast('با موفقیت وارد شدید.', 'success', 3000)
             } else {
                 otpCodeError.textContent = 'کد تایید معتبر نیست.';
@@ -205,6 +208,12 @@ window.addEventListener('load', () => {
         verifyOtpBtn.removeAttribute('disabled');
 
     });
+
+    logoutBtn.addEventListener('click', async () => {
+        saveToLocalStorage('token', '');
+        await showDivarMenu();
+        showToast('از حساب خود خارج شدید.', 'success', 3000);
+    })
 
     const setLoginCodeTimer = (timerCount) => {
 
