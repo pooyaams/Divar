@@ -210,8 +210,8 @@ window.addEventListener('load', () => {
     });
 
     logoutBtn.addEventListener('click', async () => {
-        saveToLocalStorage('token', '');
-        await showDivarMenu();
+        localStorage.removeItem('token');
+        location.href = 'main.html';
         showToast('از حساب خود خارج شدید.', 'success', 3000);
     })
 
