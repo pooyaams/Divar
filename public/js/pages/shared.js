@@ -8,6 +8,7 @@ import {
     showModal,
 } from "../utils/utils.js";
 import {getCategories, showSubCategoriesInMenu} from "../utils/categories.js";
+import {getMe, isLogin} from "../utils/auth.js";
 
 // menu categories
 const categoriesMenu = document.querySelector('#categories-menu');
@@ -19,9 +20,12 @@ const categoriesMenuBackToAllPosts = document.querySelector('#categories-menu-ba
 const categoryMenuOverlay = document.querySelector('#category-menu-overlay');
 
 window.addEventListener('load', async () => {
-    showSocialAccounts();
+    // showSocialAccounts();
     globalSearchHandler();
     showCityNameInNavbar();
+
+    // my Divar Menu
+    await showDivarMenu();
 
     //------------------------------
     // menu categories
@@ -56,18 +60,20 @@ window.addEventListener('load', async () => {
 
     // show sub categories
     const categoryItems = document.querySelectorAll('.category-item');
-    categoryItems?.forEach((categoryItem) => {
-        categoryItem.addEventListener('mouseenter', (event) => {
-            const target = event.target;
-            const id = event.target.dataset.id;
+    if (categoryItems.length) {
+        categoryItems?.forEach((categoryItem) => {
+            categoryItem.addEventListener('mouseenter', (event) => {
+                const target = event.target;
+                const id = event.target.dataset.id;
 
-            categoryItems.forEach(item => item.classList.remove('bg-secondary/5', 'text-primary/80'));
-            target.classList.add('bg-secondary/5', 'text-primary/80');
+                categoryItems.forEach(item => item.classList.remove('bg-secondary/5', 'text-primary/80'));
+                target.classList.add('bg-secondary/5', 'text-primary/80');
 
-            showSubCategoriesInMenu(id, categories, subCategoryMenuContainer);
+                showSubCategoriesInMenu(id, categories, subCategoryMenuContainer);
+            });
         });
-    });
-    showSubCategoriesInMenu(categories[0]._id, categories, subCategoryMenuContainer);
+        showSubCategoriesInMenu(categories[0]._id, categories, subCategoryMenuContainer);
+    }
 
     // go to selected category
     categoriesDropdownMenu?.addEventListener('click', (event) => {
@@ -86,21 +92,21 @@ window.addEventListener('load', async () => {
 
 });
 
-const showSocialAccounts = async () => {
-    const SocialResponse = await getSocials();
-
-    const socialContainer = document.querySelector('#socials-container');
-
-    SocialResponse.data.socials.forEach((social) => {
-        socialContainer?.insertAdjacentHTML("beforeend",
-            `
-                <a href="${social.link}">
-                    <img src="${baseUrl}/${social.icon.path}" class="size-5" alt="${social.name}">
-                </a>
-            `
-        )
-    })
-}
+// const showSocialAccounts = async () => {
+//     const SocialResponse = await getSocials();
+//
+//     const socialContainer = document.querySelector('#socials-container');
+//
+//     SocialResponse.data.socials.forEach((social) => {
+//         socialContainer?.insertAdjacentHTML("beforeend",
+//             `
+//                 <a href="${social.link}">
+//                     <img src="${baseUrl}/${social.icon.path}" class="size-5" alt="${social.name}">
+//                 </a>
+//             `
+//         )
+//     })
+// }
 
 const globalSearchHandler = () => {
     const globalSearchLaptopInput = document.querySelector('#global-search-laptop-input');
@@ -224,6 +230,26 @@ const showCityNameInNavbar = () => {
 
 }
 
+const showDivarMenu = async () => {
+    const loginBtn = document.querySelector('#login-btn');
+    const logoutBtn = document.querySelector('#logoutBtn');
+    const userInfo = document.querySelector('#userInfo');
+    const phoneNumberNavbar = document.querySelector('#phoneNumberNavbar');
+
+    if (await isLogin()) {
+        const user = await getMe();
+        loginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        userInfo.classList.remove('hidden');
+        phoneNumberNavbar.innerHTML = `تلفن ${user.phone}`;
+    }else {
+        loginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        userInfo.classList.add('hidden');
+    }
+}
+
 export {
-    showCityNameInNavbar
+    showCityNameInNavbar,
+    showDivarMenu
 }

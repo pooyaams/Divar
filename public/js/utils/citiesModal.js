@@ -95,7 +95,6 @@ window.addEventListener('load', async () => {
     // show cities modal
     citiesModalBtnLaptop?.addEventListener('click', () => {
         showModal('cities-modal');
-        console.log('citiesModalBtnLaptop')
     });
 
     citiesModalBtnMobile?.addEventListener('click', () => {
