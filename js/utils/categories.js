@@ -234,11 +234,60 @@ const showSubCategoriesInMenu = (id, categories, parent) => {
     })
 }
 
+const showCategoriesForNewPost = (categories, parent, backTo, backToId) => {
+
+    const showDescriptionBtn = document.querySelector('#showDescriptionBtn');
+
+    if (backTo && backToId) {
+        parent.innerHTML = `
+            <button data-id="${backToId}" type="button" class="backBtn">
+                <span class="flex items-center gap-x-3">
+                    <svg class="size-4">
+                        <use href="#arrow-right"></use>
+                    </svg>
+                    <span class="text-sm">بازگشت به ${backTo}</span>
+                </span>
+            </button>
+        `
+    } else {
+        parent.innerHTML = '';
+    }
+
+    categories.forEach((category) => {
+        parent.insertAdjacentHTML("beforeend",
+            `
+                <button data-id="${category._id}" type="button" class="category w-full flex flex-col text-secondary cursor-pointer py-4 pr-2 hover:text-primary">
+                    <span class="flex items-center justify-between">
+                        <span class="text-sm">${category.title}</span>
+                        <svg class="size-5 rotate-90">
+                            <use href="#chevron-down"></use>
+                        </svg>
+                    </span>
+                    <span class="categoryDescription text-[10px] text-secondary/50 text-start pt-2 ${showDescriptionBtn.checked ? '' : 'hidden'}">${category.description}</span>
+                </button>
+            `
+        );
+    });
+}
+
+const getAllSubCategories = async () => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/category/sub`);
+
+        return (await res.json()).data.categories;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 window.categoryClickHandler = categoryClickHandler;
 window.deleteUrlSearchParam = deleteUrlSearchParam;
 
 export {
     getCategories,
     showCategories,
-    showSubCategoriesInMenu
+    showSubCategoriesInMenu,
+    showCategoriesForNewPost,
+    getAllSubCategories
 }

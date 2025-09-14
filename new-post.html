@@ -77,7 +77,10 @@
         <path stroke-linecap="round" stroke-linejoin="round"
               d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15"/>
     </symbol>
-
+    <symbol id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+    </symbol>
 </svg>
 
 <!-- laptop header -->
@@ -197,8 +200,32 @@
         <p class="text-secondary/70 text-sm pt-3">با جستجو در کادر زیر دسته آگهی را مشخص کنید.</p>
 
         <form>
-            <input type="text" placeholder="مثلا: اجاره مسکونی, پراید, مبل و ..."
-                   class="w-full h-10 border border-secondary/50 rounded outline-0 mt-5 py-px px-2 focus:border-primary">
+            <div class="relative mt-4">
+                <input id="categorySearchInput" type="text" class="w-full h-10 text-primary rounded border border-secondary/60 hover:border-primary/50 focus:border-primary/80 pr-2 pl-10 py-px" placeholder="جستجوی دسته بندی">
+
+                <!--X icon-->
+                <div id="categorySearchXMark" class="absolute top-2.5 left-2 cursor-pointer hidden">
+                    <svg class="size-5 text-secondary/60">
+                        <use href="#x-mark"></use>
+                    </svg>
+                </div>
+
+                <!--search result-->
+                <div class="w-full absolute bg-bgGray shadow-box z-10">
+                    <!--not found-->
+                    <div id="CategorySearchNotFound" class="h-70 flex flex-col justify-center items-center hidden">
+                        <img src="./images/city-search-icon.png" alt="search-icon">
+                        <span class="text-secondary text-xs"> نتیجه ایی برای جستجوی شما یافت نشد.</span>
+                    </div>
+
+                    <!--result-->
+                    <div id="categorySearchResultContainer" class="max-h-80 overflow-auto custom-scroll hidden">
+                        <ul id="categorySearchResult" class="flex flex-col text-primary text-sm *:p-4 *:hover:bg-secondary/5 divide-y divide-secondary/5">
+                            <!--search result-->
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </form>
     </header>
     <section class="mt-4">
@@ -212,7 +239,7 @@
             </label>
         </div>
         <div id="newPostCategories"
-             class="divide-y divide-secondary/10 border-b border-secondary/10 mt-4 *:w-full *:flex *:flex-col *:text-secondary *:cursor-pointer *:py-4 *:pr-2 **:hover:text-primary">
+             class="divide-y divide-secondary/10 border-b border-secondary/10 mt-4 *:w-full *:flex *:flex-col *:text-secondary *:cursor-pointer *:py-4 *:pr-2 *:hover:text-primary">
 
         </div>
     </section>

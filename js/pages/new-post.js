@@ -1,5 +1,5 @@
 import {isLogin} from "../utils/auth.js";
-import {getCategories} from "../utils/categories.js";
+import {getCategories, showCategoriesForNewPost, getAllSubCategories} from "../utils/categories.js";
 
 window.addEventListener('load', async () => {
 
@@ -7,13 +7,22 @@ window.addEventListener('load', async () => {
     const newPostCategories = document.querySelector('#newPostCategories');
     const showDescriptionBtn = document.querySelector('#showDescriptionBtn');
     const pageBack = document.querySelector('#pageBack');
+    const categorySearchInput = document.querySelector('#categorySearchInput');
+    const categorySearchNotFound = document.querySelector('#CategorySearchNotFound');
+    const categorySearchResultContainer = document.querySelector('#categorySearchResultContainer');
+    const categorySearchXMark = document.querySelector('#categorySearchXMark');
+    const categorySearchResult = document.querySelector('#categorySearchResult');
+
 
     if (!await isLogin()) {
         location.href = 'main.html';
         return;
     }
 
-    const categories = await getCategories();
+    const res = await Promise.allSettled([getCategories(), getAllSubCategories()]);
+
+    const categories = res[0].value;
+    const subCategories = res[1].value;
 
     loader.classList.add('hidden');
 
@@ -32,6 +41,7 @@ window.addEventListener('load', async () => {
         }
     });
 
+    // show sub category
     document.addEventListener('click', (event) => {
         const categoryBtn = event.target.closest('.category');
         if (!categoryBtn) return;
@@ -54,6 +64,7 @@ window.addEventListener('load', async () => {
 
     });
 
+    // back to category
     document.addEventListener('click', (event) => {
         const backBtn = event.target.closest('.backBtn');
         if (!backBtn) return;
@@ -70,41 +81,43 @@ window.addEventListener('load', async () => {
 
     });
 
+    // back to main page
     pageBack.addEventListener('click', () => {
         history.back();
-    })
+    });
+
+    // category search
+    categorySearchInput.addEventListener('keyup', (event) => {
+        const searchValue = event.target.value;
+
+        if (searchValue.trim() !== ""){
+            categorySearchXMark.classList.remove('hidden');
+
+            const searchedCategories = subCategories.filter(subCategory => subCategory.title.startsWith(searchValue) || subCategory.description.includes(searchValue));
+
+            if (searchedCategories.length) {
+                categorySearchResultContainer.classList.remove('hidden');
+                categorySearchNotFound.classList.add('hidden');
+
+                showCategoriesForNewPost(searchedCategories, categorySearchResult)
+            }else {
+                categorySearchNotFound.classList.remove('hidden');
+                categorySearchResultContainer.classList.add('hidden');
+            }
+        }else {
+            categorySearchXMark.classList.add('hidden');
+            categorySearchNotFound.classList.add('hidden');
+            categorySearchResultContainer.classList.add('hidden');
+        }
+
+    });
+
+    categorySearchXMark.addEventListener('click', () => {
+        categorySearchInput.value = '';
+        categorySearchNotFound.classList.add('hidden');
+        categorySearchResultContainer.classList.add('hidden');
+        categorySearchXMark.classList.add('hidden');
+        categorySearchResult.innerHTML = '';
+    });
 });
 
-const showCategoriesForNewPost = (categories, parent, backTo, backToId) => {
-
-    if (backTo && backToId) {
-        parent.innerHTML = `
-            <button data-id="${backToId}" type="button" class="backBtn">
-                <span class="flex items-center gap-x-3">
-                    <svg class="size-4">
-                        <use href="#arrow-right"></use>
-                    </svg>
-                    <span class="text-sm">بازگشت به ${backTo}</span>
-                </span>
-            </button>
-        `
-    } else {
-        parent.innerHTML = '';
-    }
-
-    categories.forEach((category) => {
-        parent.insertAdjacentHTML("beforeend",
-            `
-                <button data-id="${category._id}" type="button" class="category">
-                    <span class="flex items-center justify-between">
-                        <span class="text-sm">${category.title}</span>
-                        <svg class="size-5 rotate-90">
-                            <use href="#chevron-down"></use>
-                        </svg>
-                    </span>
-                    <span class="categoryDescription text-[10px] text-secondary/50 text-start pt-2 hidden">${category.description}</span>
-                </button>
-            `
-        );
-    });
-}
