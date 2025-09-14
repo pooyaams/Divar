@@ -1,6 +1,5 @@
 import {getSocials} from "../utils/socials.js";
 import {
-    baseUrl,
     deleteUrlSearchParam,
     getFromLocalStorage,
     getUrlSearchParam,
@@ -9,6 +8,7 @@ import {
 } from "../utils/utils.js";
 import {getCategories, showSubCategoriesInMenu} from "../utils/categories.js";
 import {getMe, isLogin} from "../utils/auth.js";
+import {openLoginModal} from "../utils/login.js";
 
 // menu categories
 const categoriesMenu = document.querySelector('#categories-menu');
@@ -89,6 +89,18 @@ window.addEventListener('load', async () => {
     categoriesMenuBackToAllPosts?.addEventListener('click', () => {
         location.href = 'main.html'
     });
+
+    // new post Btn
+    document.addEventListener('click', async (event) => {
+        const newPostBtn = event.target.closest('.newPostBtn')
+        if (!newPostBtn) return;
+
+        if (!await isLogin()) {
+            openLoginModal();
+        }else {
+            location.href = 'new-post.html';
+        }
+    })
 
 });
 
