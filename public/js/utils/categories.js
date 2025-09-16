@@ -281,6 +281,17 @@ const getAllSubCategories = async () => {
     }
 }
 
+const getSubCategoryById = async (id) => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/category/sub/${id}`);
+
+        return (await res.json()).data.category;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 window.categoryClickHandler = categoryClickHandler;
 window.deleteUrlSearchParam = deleteUrlSearchParam;
 
@@ -289,5 +300,6 @@ export {
     showCategories,
     showSubCategoriesInMenu,
     showCategoriesForNewPost,
-    getAllSubCategories
+    getAllSubCategories,
+    getSubCategoryById
 }

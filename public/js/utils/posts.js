@@ -1,4 +1,4 @@
-import {baseUrl, calculateRelativeTime, getToken, getUrlSearchParam} from "./utils.js";
+import {baseUrl, calculateRelativeTime, getToken, getUrlSearchParam, showToast} from "./utils.js";
 import {prepareCities} from "./cities.js";
 
 const getPosts = async () => {
@@ -37,7 +37,7 @@ const getPosts = async () => {
 const showPosts = (posts, parent) => {
     parent.innerHTML = "";
 
-    if (posts.length){
+    if (posts.length) {
         parent.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3';
         posts.forEach((post) => {
             parent.insertAdjacentHTML("beforeend",
@@ -79,7 +79,7 @@ const showPosts = (posts, parent) => {
             `
             );
         });
-    }else {
+    } else {
         parent.className = 'flex items-center justify-center mt-20';
         parent.insertAdjacentHTML("beforeend",
             `
@@ -130,7 +130,7 @@ const createNote = async (postId, noteText) => {
 
 const editNote = async (noteId, noteText) => {
     try {
-        return  await fetch(`${baseUrl}/v1/note/${noteId}`, {
+        return await fetch(`${baseUrl}/v1/note/${noteId}`, {
             method: 'PUT',
             headers: {
                 Authorization: `Bearer ${getToken()}`,
@@ -148,14 +148,14 @@ const handleBookmark = async (postId, mood) => {
     if (!token) return;
     try {
         if (mood === 'add') {
-            return  await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
+            return await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${token}`,
                 }
             });
-        }else if (mood === 'remove') {
-            return  await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
+        } else if (mood === 'remove') {
+            return await fetch(`${baseUrl}/v1/bookmark/${postId}`, {
                 method: 'DELETE',
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -168,6 +168,38 @@ const handleBookmark = async (postId, mood) => {
     }
 }
 
+const createPost = async (title, price, description, cityId, neighborhoodId, categoryId, exchange, images, map, dynamicFields) => {
+
+    const formData = new FormData();
+    formData.append("city", cityId);
+    formData.append("neighborhood", neighborhoodId);
+    formData.append("title", title);
+    formData.append("description", description);
+    formData.append("price", price);
+    formData.append("exchange", exchange);
+    formData.append("map",map);
+    formData.append("pics", images);
+    formData.append("categoryFields", dynamicFields);
+
+    try{
+        const res = await fetch(`${baseUrl}/v1/post/${categoryId}`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${getToken()}`
+            },
+            body: formData
+        });
+
+        if (res.status === 201) {
+            showToast('آگهی با موفقیت ثبت شد.', 'success', 3000);
+        }else {
+            showToast('آگهی ثبت نشد.', 'error', 3000);
+        }
+    }catch (err){
+        console.log(err)
+    }
+}
+
 export {
     getPosts,
     showPosts,
@@ -175,6 +207,7 @@ export {
     getAndShowPosts,
     createNote,
     editNote,
-    handleBookmark
+    handleBookmark,
+    createPost
 }
 

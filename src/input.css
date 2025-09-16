@@ -85,7 +85,7 @@
             @apply relative min-w-34 h-34 flex justify-center;
 
             img {
-                @apply  mr-1 rounded-sm;
+                @apply mr-1 rounded-sm;
             }
 
             .up {
@@ -156,6 +156,7 @@
     .direction-ltr {
         direction: ltr !important;
     }
+
     .direction-rtl {
         direction: rtl !important;
     }
@@ -173,6 +174,20 @@
         @apply !size-5 !font-bold rounded-full flex items-center justify-center;
     }
 
+    /*choices js*/
+    .choices__item--choice {
+        @apply hover:bg-primary/10 p-2 cursor-pointer text-secondary;
+    }
+
+    .choices__item--choice:hover {
+        background-color: hsla(0, 0%, 100%, 0.1) !important;
+    }
+
+    /* حذف رنگ پس‌زمینه برای گزینه‌های highlight */
+    .choices__item--choice.is-highlighted,
+    .choices__item--choice.is-selected {
+        background-color: hsla(0, 0%, 100%, 0.1) !important;
+    }
 }
 
 
