@@ -58,7 +58,7 @@ window.addEventListener('load', async () => {
             if (subCategory) {
                 showCategoriesForNewPost(subCategory.subCategories, newPostCategories, subCategory.title, subCategory.parent);
             } else {
-                location.href = `register-new-post.html?category=${categoryId}`;
+                location.href = `register-post.html?category=${categoryId}`;
             }
         }
 

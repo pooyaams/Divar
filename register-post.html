@@ -8,6 +8,8 @@
     <title>ثبت آگهی در دیوار</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="images/logo.svg">
+    <link rel="stylesheet" href="./vendor/choicejs/choices.min.css"/>
+    <link rel="stylesheet" href="./vendor/leaflet/leaflet.css"/>
     <link rel="stylesheet" href="./css/helper.css">
     <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -81,14 +83,20 @@
             stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
     </symbol>
-    <symbol id="image" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+    <symbol id="image" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
     </symbol>
-
+    <symbol id="trash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
+    </symbol>
 </svg>
 
 <!-- laptop header -->
-<header class="h-16 shadow-one hidden lg:block bg-bgGray sticky top-0 left-0 right-0 z-50">
+<header class="h-16 shadow-one hidden lg:block bg-bgGray sticky top-0 left-0 right-0 z-[99999999999]">
     <nav class="max-w-360 h-full mx-auto flex justify-between px-4">
         <div class="header-right flex items-center gap-x-2 xl:gap-x-4">
             <!-- logo -->
@@ -202,39 +210,36 @@
     <div class="">
         <h2 class="text-secondary text-2xl font-bold">ثبت آگهی</h2>
     </div>
-    
+
     <!--category-->
     <div class="w-full flex justify-between items-center text-secondary mt-8 lg:pr-2">
         <div class="">
             <h3 class="font-bold text-sm  pb-3">دسته بندی</h3>
-            <span class="text-xs ">سواری و وانت</span>
+            <span id="subCategoryTitle" class="text-xs pr-2">سواری و وانت</span>
         </div>
-        <a href="./new-post.html" class="h-12 flex items-center justify-center bg-red text-white text-sm rounded px-4 hover:bg-[#c35767]">تغییر دسته بندی</a>
+        <a href="./new-post.html"
+           class="h-12 flex items-center justify-center bg-red text-white text-sm rounded px-4 hover:bg-[#c35767]">تغییر
+            دسته بندی</a>
     </div>
-    
+
     <!--city-->
-    <div class="text-secondary mt-4 lg:pr-2">
+    <div class="text-secondary mt-6 lg:pr-2 z-50">
         <h3 class="font-bold text-sm  pb-3">شهر</h3>
-        <select id="newPostCity" class="w-full p-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer">
+        <select id="newPostCity">
             <option value="" class="hidden">شهر را انتخاب کنید.</option>
-            <option value="">شهر را انتخاب کنید.</option>
-            <option value="">شهر را انتخاب کنید.</option>
-            <option value="">شهر را انتخاب کنید.</option>
         </select>
 
-        <label for="newPostNei" class="block font-bold text-sm pb-3 mt-5">محله</label>
-        <select id="newPostNei" class="w-full p-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer">
+        <label for="newPostNeighborhood" class="block font-bold text-sm pb-3 mt-5">محله</label>
+        <select id="newPostNeighborhood"
+                class="w-full p-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer">
             <option value="" class="hidden">محله را انتخاب کنید.</option>
-            <option value="">محله را انتخاب کنید.</option>
-            <option value="">محله را انتخاب کنید.</option>
-            <option value="">محله را انتخاب کنید.</option>
         </select>
     </div>
-    
+
     <!--map-->
     <div class="text-secondary mt-4 lg:pr-2">
-        <h3 class="font-bold text-sm  pb-3">شهر</h3>
-
+        <h3 class="font-bold text-sm pb-3">موقعیت مکانی</h3>
+        <div id="map" class="w-full h-96 rounded"></div>
     </div>
 
     <!--image-->
@@ -242,70 +247,64 @@
         <h3 class="font-bold text-sm pb-2">عکس آگهی</h3>
         <span class="block text-xs">افزودنِ عکس بازدید آگهی شما را تا سه برابر افزایش می‌دهد.</span>
         <div class="">
-            <div id="selectedImages" class="grid grid-cols-4 gap-4 mt-4">
+            <div id="selectedImagesContainer" class="grid grid-cols-3 sm:grid-cols-4 gap-4 mt-4">
                 <!--input-->
                 <div class="">
-                    <input type="file" id="newPostImages" class="hidden" multiple>
-                    <label for="newPostImages" class="!size-25 flex flex-col gap-2 items-center justify-center rounded border border-dashed border-red cursor-pointer">
+                    <input type="file" id="newPostImagesInput" class="hidden" accept="image/*" multiple>
+                    <label for="newPostImagesInput"
+                           class="!size-25 flex flex-col gap-2 items-center justify-center rounded border border-dashed border-red cursor-pointer">
                         <svg class="size-5">
                             <use href="#image"></use>
                         </svg>
                         <span class="text-xs">انتخاب عکس</span>
                     </label>
                 </div>
-
-                <!--selected images-->
-                <img src="./images/ad1.webp" class="!size-25 rounded" alt="">
-                <img src="./images/ad1.webp" class="!size-25 rounded" alt="">
-                <img src="./images/ad1.webp" class="!size-25 rounded" alt="">
-                <img src="./images/ad1.webp" class="!size-25 rounded" alt="">
-                <img src="./images/ad1.webp" class="!size-25 rounded" alt="">
             </div>
         </div>
         <span class="block text-xs my-4">تعداد عکس‌های انتخاب شده نباید بیشتر از 10 باشد.</span>
     </div>
 
-    <!--dynamic filters-->
-    <div class="space-y-8 my-8">
-        <div class="text-secondary">
-            <h3 class="font-bold text-sm  pb-3">شهر</h3>
-            <select id="test" class="w-full p-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer">
-                <option value="" class="hidden">شهر را انتخاب کنید.</option>
-                <option value="">شهر را انتخاب کنید.</option>
-                <option value="">شهر را انتخاب کنید.</option>
-                <option value="">شهر را انتخاب کنید.</option>
-            </select>
-        </div>
-        <div class="text-secondary">
-            <h3 class="font-bold text-sm  pb-3">شهر</h3>
-            <select id="test" class="w-full p-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer">
-                <option value="" class="hidden">شهر را انتخاب کنید.</option>
-                <option value="">شهر را انتخاب کنید.</option>
-                <option value="">شهر را انتخاب کنید.</option>
-                <option value="">شهر را انتخاب کنید.</option>
-            </select>
-        </div>
-        <div class="text-secondary">
-            <h3 class="font-bold text-sm  pb-3">شهر</h3>
-            <input class="w-full h-10 py-px px-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer focus:border-primary" placeholder="مقدار تستی را وارد کنید">
-        </div>
+    <!--dynamic fields-->
+    <div id="dynamicFieldsContainer" class="space-y-8 my-8">
+
     </div>
 
     <!--static details-->
     <div class="space-y-8 my-8">
+        <div class="flex items-center justify-between text-secondary">
+            <label for="exchange">
+                <span class="text-sm font-bold text-secondary">مایل به معاوضه</span>
+            </label>
+            <label class="switch">
+                <input id="exchange" class="checkbox" type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="text-secondary">
+            <h3 class="font-bold text-sm  pb-3">قیمت کل</h3>
+            <input type="number" id="price" class="w-full h-10 py-px px-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer focus:border-primary"
+                   placeholder="قیمت کل را وارد کنید">
+        </div>
         <div class="text-secondary">
             <h3 class="font-bold text-sm  pb-3">عنوان آگهی</h3>
-            <input class="w-full h-10 py-px px-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer focus:border-primary" placeholder="عنوان آگهی را وارد کنید">
+            <input type="text" id="title" class="w-full h-10 py-px px-2 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer focus:border-primary"
+                   placeholder="عنوان آگهی را وارد کنید">
         </div>
         <div class="text-secondary">
             <h3 class="font-bold text-sm  pb-3">توضیحات آگهی</h3>
-            <textarea rows="8" class="w-full p-3 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer focus:border-primary" placeholder="توضیحات آگهی را وارد کنید"></textarea>
+            <textarea id="description" rows="8"
+                      class="w-full p-3 text-sm bg-bgGray rounded shadow-one text-secondary border border-secondary/20 outline-0 cursor-pointer focus:border-primary"
+                      placeholder="توضیحات آگهی را وارد کنید"></textarea>
         </div>
     </div>
 
     <div class="flex justify-end gap-x-4">
-        <button class="w-30 h-9.5 text-secondary flex items-center justify-center rounded hover:bg-secondary/20 border border-secondary cursor-pointer">انصراف</button>
-        <button class="w-30 h-10 bg-red text-white flex items-center justify-center rounded  hover:bg-[#c35767] cursor-pointer">تایید</button>
+        <button id="postCancelBtn" class="w-30 h-9.5 text-secondary flex items-center justify-center rounded hover:bg-secondary/20 border border-secondary cursor-pointer">
+            انصراف
+        </button>
+        <button id="postSubmitBtn" class="w-30 h-10 bg-red text-white flex items-center justify-center rounded  hover:bg-[#c35767] cursor-pointer">
+            تایید
+        </button>
     </div>
 
 </main>
@@ -313,10 +312,13 @@
 <div id="modal-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
 
 <!--loader-->
-<div id="loader" class="w-full h-screen fixed inset-0 flex items-center justify-center bottom-16 bg-bgGray z-50 hidden">
+<div id="loader" class="w-full h-screen fixed inset-0 flex items-center justify-center bottom-16 bg-bgGray z-50">
     <div class="w-10 h-10 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>
 </div>
 
+<script src="./vendor/choicejs/choices.min.js"></script>
+<script src="./vendor/sweetalert2/sweetalert2@11.js"></script>
+<script src="./vendor/leaflet/leaflet.js"></script>
 <script src="./js/script.js"></script>
 <script src="./js/pages/shared.js" type="module"></script>
 <script src="./js/utils/citiesModal.js" type="module"></script>
