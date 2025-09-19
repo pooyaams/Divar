@@ -97,10 +97,10 @@ window.addEventListener('load', async () => {
 
         if (!await isLogin()) {
             openLoginModal();
-        }else {
+        } else {
             location.href = 'new-post.html';
         }
-    })
+    });
 
 });
 
@@ -247,18 +247,34 @@ const showDivarMenu = async () => {
     const logoutBtn = document.querySelector('#logoutBtn');
     const userInfo = document.querySelector('#userInfo');
     const phoneNumberNavbar = document.querySelector('#phoneNumberNavbar');
+    const verify = document.querySelector('#verify');
 
     if (await isLogin()) {
         const user = await getMe();
-        loginBtn.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        userInfo.classList.remove('hidden');
-        phoneNumberNavbar.innerHTML = `تلفن ${user.phone}`;
-    }else {
-        loginBtn.classList.remove('hidden');
-        logoutBtn.classList.add('hidden');
-        userInfo.classList.add('hidden');
+        loginBtn?.classList.add('hidden');
+        logoutBtn?.classList.remove('hidden');
+        userInfo?.classList.remove('hidden', 'cursor-pointer');
+        verify?.classList.remove('hidden');
+        phoneNumberNavbar && (phoneNumberNavbar.innerHTML = `تلفن ${user.phone}`);
+    } else {
+        loginBtn?.classList.remove('hidden');
+        logoutBtn?.classList.add('hidden');
+        userInfo?.classList.add('hidden');
+        verify?.classList.add('hidden');
     }
+
+    document.addEventListener('click', async (event) => {
+        const item = event.target.closest('.my-divar-item');
+        if (!item) return;
+
+        if (!await isLogin()) {
+            openLoginModal();
+            return;
+        }
+
+        location.href = `my-divar/${item.dataset.page}.html`;
+    });
+
 }
 
 export {

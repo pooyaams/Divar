@@ -31,13 +31,12 @@ document.addEventListener("click", (e) => {
 });
 
 myDivarBtn?.addEventListener('click', (e) => {
-
     myDivarMenu.classList.remove('hidden');
 })
 
 document.addEventListener('click', (e) => {
     if (e.target !== myDivarBtn) {
-        myDivarMenu.classList.add('hidden');
+        myDivarMenu?.classList.add('hidden');
     }
 });
 
@@ -65,6 +64,7 @@ mobileNavbarItem?.forEach((btn) => {
     });
 });
 
+// cities modal selected cities scroll
 let isDown = false;
 let startX;
 let scrollLeft;

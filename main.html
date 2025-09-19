@@ -178,6 +178,14 @@
     <symbol id="logout" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
     </symbol>
+    <symbol id="folder" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l2.122 2.12a1.5 1.5 0 0 0 1.06.44H18A2.25 2.25 0 0 1 20.25 9v.776" />
+    </symbol>
+    <symbol id="shield-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
+    </symbol>
 </svg>
 
 <!-- laptop header -->
@@ -274,13 +282,25 @@
                                 <p class="pt-2" id="phoneNumberNavbar"></p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-x-2 px-3 py-3">
+                        <div id="verify" data-page="verify" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
+                            <svg class="size-4">
+                                <use href="#shield-check"></use>
+                            </svg>
+                            <div class="text-xs">تایید حساب کابری</div>
+                        </div>
+                        <div data-page="posts" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
+                            <svg class="size-4">
+                                <use href="#folder"></use>
+                            </svg>
+                            <div class="text-xs">آگهی های من</div>
+                        </div>
+                        <div data-page="bookmarks" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
                             <svg class="size-4">
                                 <use href="#bookmark"></use>
                             </svg>
                             <div class="text-xs">نشان ها</div>
                         </div>
-                        <div class="flex items-center gap-x-2 px-3 py-3">
+                        <div data-page="notes" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
                             <svg class="size-4">
                                 <use href="#paper"></use>
                             </svg>
