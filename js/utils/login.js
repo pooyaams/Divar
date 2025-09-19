@@ -13,7 +13,7 @@ window.addEventListener('load', () => {
         const isLoginModalExists = document.querySelector('#login-modal');
         const loginModalTemplate = `
             <!--login modal-->
-            <section id="login-modal" class="fixed bottom-0 left-0 right-0 sm:inset-0 flex justify-center items-center z-40 hidden">
+            <section id="login-modal" class="fixed bottom-0 left-0 right-0 sm:inset-0 flex justify-center items-center z-100 hidden">
                 <div class="w-full sm:w-125 max-h-150 bg-bgGray rounded-md shadow-box">
                     <header class="flex flex-col gap-y-5 py-6 px-6 shadow-one">
                         <div class="flex items-center justify-between">
@@ -104,10 +104,17 @@ window.addEventListener('load', () => {
     const verifyOtpBtn = document.querySelector('#verify-otp');
     const otpCodeError = document.querySelector('#otp-code-error');
     const logoutBtn = document.querySelector('#logoutBtn');
+    const loginBtnMobile = document.querySelector('#loginBtnMobile');
+    const logoutBtnMobile = document.querySelector('#logoutBtnMobile');
 
     let loginTimer;
 
     loginModalBtn?.addEventListener('click', (e) => {
+        openLoginModal();
+        otpCode.value = '';
+    });
+
+    loginBtnMobile?.addEventListener('click', (e) => {
         openLoginModal();
         otpCode.value = '';
     });
@@ -210,7 +217,11 @@ window.addEventListener('load', () => {
     });
 
     logoutBtn?.addEventListener('click', async () => {
-        logout()
+        logout();
+    });
+
+    logoutBtnMobile?.addEventListener('click', async () => {
+        logout();
     });
 
     const setLoginCodeTimer = (timerCount) => {

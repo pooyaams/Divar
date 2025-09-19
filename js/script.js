@@ -61,6 +61,10 @@ mobileNavbarItem?.forEach((btn) => {
 
         e.currentTarget.classList.add('text-red');
         e.currentTarget.classList.remove('text-secondary');
+
+        if (btn.id !== 'mobile-myDivar') {
+            document.querySelector('#mobile-myDivar').classList.add('hidden')
+        }
     });
 });
 
