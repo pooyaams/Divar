@@ -4,7 +4,6 @@ import {
     getFromLocalStorage,
     getUrlSearchParam,
     setUrlSearchParam,
-    showModal,
 } from "../utils/utils.js";
 import {getCategories, showSubCategoriesInMenu} from "../utils/categories.js";
 import {getMe, isLogin} from "../utils/auth.js";
@@ -18,6 +17,9 @@ const subCategoryMenuContainer = document.querySelector('#subcategory-menu-conta
 const categoryMenuBtn = document.querySelector('#category-menu-btn');
 const categoriesMenuBackToAllPosts = document.querySelector('#categories-menu-back-to-all-posts');
 const categoryMenuOverlay = document.querySelector('#category-menu-overlay');
+const mobileNavbarMyDivarBtn = document.querySelector('#mobile-navbar-myDivar');
+const mobileMyDivar = document.querySelector('#mobile-myDivar');
+const mobileBottomNavbarBookmarks = document.querySelector('#mobileBottomNavbarBookmarks');
 
 window.addEventListener('load', async () => {
     // showSocialAccounts();
@@ -102,6 +104,21 @@ window.addEventListener('load', async () => {
         }
     });
 
+    // mydivar mobile
+    mobileNavbarMyDivarBtn.addEventListener('click', () => {
+        mobileMyDivar.classList.remove('hidden');
+    });
+
+    // mobile bottom navbar bookmarks btn
+    mobileBottomNavbarBookmarks?.addEventListener('click', async () => {
+        if (!await isLogin()) {
+            openLoginModal();
+            mobileBottomNavbarBookmarks.classList.replace('text-red', 'text-secondary')
+            return;
+        }
+
+        location.href = 'my-divar/bookmarks.html';
+    })
 });
 
 // const showSocialAccounts = async () => {
@@ -248,6 +265,11 @@ const showDivarMenu = async () => {
     const userInfo = document.querySelector('#userInfo');
     const phoneNumberNavbar = document.querySelector('#phoneNumberNavbar');
     const verify = document.querySelector('#verify');
+    const loginBtnMobile = document.querySelector('#loginBtnMobile');
+    const userInfoMobile = document.querySelector('#userInfoMobile');
+    const phoneNumberMydivarMobile = document.querySelector('#phoneNumberMydivarMobile');
+    const verifyMobile = document.querySelector('#verifyMobile');
+    const logoutBtnMobile = document.querySelector('#logoutBtnMobile');
 
     if (await isLogin()) {
         const user = await getMe();
@@ -256,11 +278,24 @@ const showDivarMenu = async () => {
         userInfo?.classList.remove('hidden', 'cursor-pointer');
         verify?.classList.remove('hidden');
         phoneNumberNavbar && (phoneNumberNavbar.innerHTML = `تلفن ${user.phone}`);
+
+        // mobile my divar
+        loginBtnMobile?.classList.add('hidden');
+        logoutBtnMobile?.classList.remove('hidden');
+        userInfoMobile?.classList.remove('hidden', 'cursor-pointer');
+        verifyMobile?.classList.remove('hidden');
+        phoneNumberMydivarMobile && (phoneNumberMydivarMobile.innerHTML = `تلفن ${user.phone}`);
     } else {
         loginBtn?.classList.remove('hidden');
         logoutBtn?.classList.add('hidden');
         userInfo?.classList.add('hidden');
         verify?.classList.add('hidden');
+
+        // my divar mobile
+        loginBtnMobile?.classList.remove('hidden');
+        logoutBtnMobile?.classList.add('hidden');
+        userInfoMobile?.classList.add('hidden');
+        verifyMobile?.classList.add('hidden');
     }
 
     document.addEventListener('click', async (event) => {

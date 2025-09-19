@@ -572,7 +572,7 @@
 </section>
 
 <!--mobile bottom navbar-->
-<div class="sticky bottom-0 left-0 right-0 block lg:hidden">
+<div class="sticky bottom-0 left-0 right-0 block lg:hidden z-40">
     <div class="flex justify-between items-center bg-[#333]">
         <a class="mobile-navbar-item flex-1 flex flex-col items-center gap-y-1 py-3 text-red" href="#">
             <svg class="size-5">
@@ -580,7 +580,7 @@
             </svg>
             <span class="text-xs font-bold">آگهی ها</span>
         </a>
-        <button class="mobile-navbar-item flex-1 flex flex-col items-center gap-y-1 py-3 text-secondary">
+        <button id="mobileBottomNavbarBookmarks" class="mobile-navbar-item flex-1 flex flex-col items-center gap-y-1 py-3 text-secondary">
             <svg class="size-5">
                 <use href="#bookmark"></use>
             </svg>
@@ -644,6 +644,74 @@
         <ul class="most-searched flex flex-wrap gap-3">
             <!--most searched-->
         </ul>
+    </div>
+</section>
+
+<!--mobil my-divar-->
+<section id="mobile-myDivar" class="fixed inset-0 bg-bgGray z-30 overflow-auto hidden">
+    <div class="sticky top-0 left-0 right-0 flex items-center gap-x-3 bg-[#333] py-2 px-3">
+        <span class="text-secondary font-bold py-2">دیوار من</span>
+    </div>
+    <div id="my-divar-menu-mobile" class="text-secondary">
+        <div class="py-2">
+            <div id="loginBtnMobile" class="flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#login"></use>
+                </svg>
+                <div class="text-xs">ورود</div>
+            </div>
+            <div id="userInfoMobile" class="flex items-center gap-x-2 px-3 py-3 mb-2 border-b border-secondary/10">
+                <svg class="size-4">
+                    <use href="#user"></use>
+                </svg>
+                <div class="text-xs">
+                    <p>کاربر دیوار</p>
+                    <p class="pt-2" id="phoneNumberMydivarMobile"></p>
+                </div>
+            </div>
+            <div id="verifyMobile" data-page="verify" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#shield-check"></use>
+                </svg>
+                <div class="text-xs">تایید حساب کابری</div>
+            </div>
+            <div data-page="posts" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#folder"></use>
+                </svg>
+                <div class="text-xs">آگهی های من</div>
+            </div>
+            <div data-page="bookmarks" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#bookmark"></use>
+                </svg>
+                <div class="text-xs">نشان ها</div>
+            </div>
+            <div data-page="notes" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#paper"></use>
+                </svg>
+                <div class="text-xs">یادداشت ها</div>
+            </div>
+            <div class="flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#history"></use>
+                </svg>
+                <div class="text-xs">بازدید های اخیر</div>
+            </div>
+            <div class="flex items-center gap-x-2 px-3 py-3">
+                <svg class="size-4">
+                    <use href="#setting"></use>
+                </svg>
+                <div class="text-xs">تنظیمات</div>
+            </div>
+            <div id="logoutBtnMobile" class="flex items-center gap-x-2 px-3 py-4 my-2 border-b border-t border-secondary/10">
+                <svg class="size-4">
+                    <use href="#logout"></use>
+                </svg>
+                <div class="text-xs">خروج</div>
+            </div>
+        </div>
     </div>
 </section>
 
