@@ -116,7 +116,7 @@ window.addEventListener('load', () => {
         hideModal('login-modal');
     });
 
-    submitNumberBtn.addEventListener('click', async () => {
+    submitNumberBtn?.addEventListener('click', async () => {
         const enteredNumber = mobileNumber.value;
         const isNumberValid = /^09\d{9}$/.test(enteredNumber);
 
@@ -147,13 +147,13 @@ window.addEventListener('load', () => {
 
     });
 
-    backToStep1.addEventListener('click', () => {
+    backToStep1?.addEventListener('click', () => {
         goToLoginStep(1);
         mobileNumber.focus();
         clearInterval(loginTimer);
     });
 
-    resendCodeBtn.addEventListener('click', async () => {
+    resendCodeBtn?.addEventListener('click', async () => {
         resendCodeBtn.innerHTML = '<div class="size-4 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>';
         resendCodeBtn.setAttribute('disabled', 'true');
 
@@ -172,7 +172,7 @@ window.addEventListener('load', () => {
 
     });
 
-    verifyOtpBtn.addEventListener('click', async () => {
+    verifyOtpBtn?.addEventListener('click', async () => {
         const enteredOtp = otpCode.value;
         const isOtpValid = /^\d{4}$/.test(enteredOtp);
 
@@ -192,7 +192,7 @@ window.addEventListener('load', () => {
                 hideModal('login-modal');
                 otpCode.value = '';
 
-                await showDivarMenu()
+                await showDivarMenu();
                 showToast('با موفقیت وارد شدید.', 'success', 3000)
             } else {
                 otpCodeError.textContent = 'کد تایید معتبر نیست.';
@@ -209,11 +209,9 @@ window.addEventListener('load', () => {
 
     });
 
-    logoutBtn.addEventListener('click', async () => {
-        localStorage.removeItem('token');
-        location.href = 'main.html';
-        showToast('از حساب خود خارج شدید.', 'success', 3000);
-    })
+    logoutBtn?.addEventListener('click', async () => {
+        logout()
+    });
 
     const setLoginCodeTimer = (timerCount) => {
 
@@ -263,7 +261,14 @@ const openLoginModal = () => {
     showModal('login-modal');
 }
 
+const logout = () => {
+    localStorage.removeItem('token');
+    location.href = 'main.html';
+    showToast('از حساب خود خارج شدید.', 'success', 3000);
+}
+
 export {
-    openLoginModal
+    openLoginModal,
+    logout
 }
 

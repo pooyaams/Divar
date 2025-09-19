@@ -103,6 +103,28 @@ const getToken = () => {
     return getFromLocalStorage('token') || null;
 }
 
+const showQuestionModal = (title, callback) => {
+    Swal.fire({
+        title: title,
+        icon: 'question',
+        showCancelButton: true,
+        cancelButtonText: 'خیر',
+        showConfirmButton: true,
+        confirmButtonText: 'بله',
+        reverseButtons: true,
+        customClass: {
+            popup: '!bg-bgGray',
+            title: '!text-xl !text-white',
+            confirmButton: '!bg-red !text-white !px-8 !py-2.5',
+            cancelButton: '!bg-transparent !border !border-secondary !text-secondary !px-8 !py-2'
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            callback();
+        }
+    });
+}
+
 export {
     baseUrl,
     saveToLocalStorage,
@@ -114,5 +136,6 @@ export {
     hideModal,
     showModal,
     showToast,
-    getToken
+    getToken,
+    showQuestionModal
 }

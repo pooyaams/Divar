@@ -48,8 +48,12 @@
     .ad-card {
         @apply p-1 md:p-2;
 
+        article {
+            @apply flex flex-col border border-[#fff]/8
+        }
+
         .content {
-            @apply flex border border-[#fff]/8 p-4 rounded-sm;
+            @apply flex p-4 rounded-sm;
         }
 
         .info {

@@ -52,9 +52,28 @@ const isLogin = async () => {
     return !!(await getMe());
 }
 
+const verifyUser = async (nationalCode) => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/user/identity`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${getToken()}`,
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({nationalCode})
+        });
+
+        return res.ok;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export {
     sendCode,
     verifyOtp,
     getMe,
-    isLogin
+    isLogin,
+    verifyUser
 }

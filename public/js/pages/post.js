@@ -1,5 +1,5 @@
 import {baseUrl, calculateRelativeTime, getUrlSearchParam, showToast} from "../utils/utils.js";
-import {createNote, editNote, getPostById, handleBookmark} from "../utils/posts.js";
+import {createNote, deleteNote, editNote, getPostById, handleBookmark} from "../utils/posts.js";
 import {isLogin} from "../utils/auth.js";
 import {openLoginModal} from "../utils/login.js";
 import {swiperMain, swiperThumbs, swiperMobile} from "../swiper.js";
@@ -130,7 +130,11 @@ window.addEventListener('load', async () => {
         const noteText = event.target.value;
 
         if (noteId) {
-            await editNote(noteId, noteText);
+            if (noteText.trim() !== "") {
+                await editNote(noteId, noteText);
+            }else {
+                await deleteNote(noteId);
+            }
         } else {
             await createNote(post._id, noteText);
         }
@@ -143,12 +147,11 @@ window.addEventListener('load', async () => {
             noteDeleteBtn.classList.remove('hidden');
         } else {
             noteDeleteBtn.classList.add('hidden');
-
         }
     })
 
     noteDeleteBtn.addEventListener('click', async () => {
-        await editNote(noteId, "");
+        await deleteNote(noteId)
         postNote.value = '';
         noteDeleteBtn.classList.add('hidden');
     });

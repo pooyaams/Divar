@@ -102,7 +102,6 @@ const getPostById = async (id) => {
         console.error(error);
     }
 
-    return await res.json();
 }
 
 const getAndShowPosts = async (parent) => {
@@ -137,6 +136,19 @@ const editNote = async (noteId, noteText) => {
                 "content-type": "application/json"
             },
             body: JSON.stringify({content: noteText})
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+const deleteNote = async (noteId) => {
+    try {
+        await fetch(`${baseUrl}/v1/note/${noteId}`, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${getToken()}`,
+            }
         });
     } catch (error) {
         console.error(error);
@@ -200,6 +212,36 @@ const createPost = async (title, price, description, cityId, neighborhoodId, cat
     }
 }
 
+const getBookmarkedPosts = async () => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/user/bookmarks`, {
+            headers: {
+                Authorization: `Bearer ${getToken()}`
+            }
+        });
+
+        return await res.json();
+    } catch (error) {
+        console.error(error);
+    }
+
+}
+
+const getUserNotes = async () => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/user/notes`, {
+            headers: {
+                Authorization: `Bearer ${getToken()}`
+            }
+        });
+
+        return await res.json();
+    } catch (error) {
+        console.error(error);
+    }
+
+}
+
 export {
     getPosts,
     showPosts,
@@ -207,7 +249,10 @@ export {
     getAndShowPosts,
     createNote,
     editNote,
+    deleteNote,
     handleBookmark,
-    createPost
+    createPost,
+    getBookmarkedPosts,
+    getUserNotes
 }
 
