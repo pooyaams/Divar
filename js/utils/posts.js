@@ -212,30 +212,35 @@ const createPost = async (title, price, description, cityId, neighborhoodId, cat
     }
 }
 
-const getBookmarkedPosts = async () => {
+const getBookmarkedPosts = async (page = 1, limit = 10) => {
     try {
-        const res = await fetch(`${baseUrl}/v1/user/bookmarks`, {
+        const res = await fetch(`${baseUrl}/v1/user/bookmarks?page=${page}&limit=${limit}`, {
             headers: {
                 Authorization: `Bearer ${getToken()}`
             }
         });
 
-        return await res.json();
+        const responseData = await res.json();
+
+        return {posts: responseData.data.posts, paginationData: responseData.data.pagination}
     } catch (error) {
         console.error(error);
     }
 
 }
 
-const getUserNotes = async () => {
+const getUserNotes = async (page = 1, limit = 10) => {
     try {
-        const res = await fetch(`${baseUrl}/v1/user/notes`, {
+        const res = await fetch(`${baseUrl}/v1/user/notes?page=${page}&limit=${limit}`, {
             headers: {
                 Authorization: `Bearer ${getToken()}`
             }
         });
 
-        return await res.json();
+        const responseData = await res.json();
+
+        return {posts: responseData.data.posts, paginationData: responseData.data.pagination}
+
     } catch (error) {
         console.error(error);
     }

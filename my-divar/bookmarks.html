@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>نشان های من</title>
 
+    <link rel="stylesheet" href="../css/helper.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="bg-bgGray">
@@ -159,7 +160,7 @@
     <div class="grid grid-cols-12 gap-x-6">
 
         <!--laptop side bar-->
-        <aside class="col-span-2 sidebar sticky top-0 bottom-0 overflow-scroll pt-25 hidden lg:block">
+        <aside  class="col-span-2 sidebar sticky top-0 bottom-0 overflow-scroll pt-25 hidden lg:block">
             <!--header-->
             <header class="w-full flex justify-start text-secondary border-b border-secondary/10">
                 <div id="userInfoInMyDivarSidebar" class="p-3">
@@ -272,16 +273,17 @@
         </aside>
 
         <!--main content-->
-        <main class="col-span-12 lg:col-span-10 main-content lg:pt-25">
-            <div>
-                <h2 class="font-bold text-secondary py-4">آگهی های نشان دار</h2>
+        <main class="col-span-12 lg:col-span-10 main-content">
+            <div class="min-h-screen flex flex-col">
+                <h2 class="font-bold text-secondary py-4 pt-25">آگهی های نشان دار</h2>
                 <div id="noBookmark" class="flex justify-center flex-col items-center hidden">
                     <img src="../images/no-bookmark.svg" alt="no bookmark" class="size-50">
                     <span class="text-secondary text-xs">هیچ آگهی نشان داری یافت نشد.</span>
                 </div>
-                <div id="myBookmarksContainer" class="grid grid-cols-1 lg:grid-cols-2 pb-5">
+                <div id="myBookmarksContainer" class="flex-1 grid grid-cols-1 lg:grid-cols-2">
 
                 </div>
+                <div id="paginationContainer" class="flex justify-center py-8"></div>
             </div>
         </main>
     </div>

@@ -271,15 +271,18 @@
         </aside>
 
         <!--main content-->
-        <main class="col-span-12 lg:col-span-10 main-content lg:pt-25">
-            <div>
+        <main class="col-span-12 lg:col-span-10 main-content">
+            <div class="min-h-screen flex flex-col">
+                <h2 class="font-bold text-secondary py-4 pt-25">آگهی های یادداشت دار</h2>
                 <div id="noNote" class="flex justify-center flex-col items-center hidden">
                     <img src="../images/no-note.svg" alt="no note" class="size-50">
                     <span class="text-secondary text-xs">هیچ یادداشتی یافت نشد.</span>
                 </div>
-                <div id="myNotesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div id="myNotesContainer" class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4">
 
                 </div>
+                <div id="paginationContainer" class="flex justify-center py-8"></div>
+
             </div>
         </main>
     </div>
