@@ -163,7 +163,7 @@
 <section class="container overflow-visible">
     <div class="grid grid-cols-12 gap-x-6">
         <!--laptop side bar-->
-        <aside class="col-span-2 sidebar sticky top-0 bottom-0 overflow-scroll pt-25 hidden lg:block">
+        <aside  class="col-span-2 sidebar sticky top-0 bottom-0 overflow-scroll pt-25 hidden lg:block">
             <!--header-->
             <header class="w-full flex justify-start text-secondary border-b border-secondary/10">
                 <div id="userInfoInMyDivarSidebar" class="p-3">
@@ -173,8 +173,7 @@
                         </svg>
                         <p>کاربر دیوار</p>
                     </div>
-                    <p class="pt-2 pr-5 xl:pr-8 text-secondary/50 text-xs" id="phoneNumberMyDivarSidebar">تلفن
-                        09352722131</p>
+                    <p class="pt-2 pr-5 xl:pr-8 text-secondary/50 text-xs" id="phoneNumberMyDivarSidebar">تلفن 09352722131</p>
                 </div>
             </header>
 
@@ -182,7 +181,7 @@
             <main class="w-full py-4 px-2">
                 <ul class="flex flex-col gap-y-6 text-secondary *:hover:text-primary *:transition text-sm xl:text-base">
                     <li>
-                        <a href="./verify.html" class="flex items-center gap-x-3 text-red">
+                        <a href="./verify.html" class="flex items-center gap-x-3">
                             <svg class="size-4 xl:size-5">
                                 <use href="#shield-check"></use>
                             </svg>
@@ -198,7 +197,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="./bookmarks.html" class="flex items-center gap-x-3">
+                        <a href="./bookmarks.html" class="flex items-center gap-x-3 text-red">
                             <svg class="size-4 xl:size-5">
                                 <use href="#bookmark"></use>
                             </svg>
@@ -222,7 +221,7 @@
                         </a>
                     </li>
                     <li class="border-t border-b border-secondary/10">
-                        <button class="flex items-center gap-x-3 py-4 cursor-pointer">
+                        <button id="myDivarLogout" class="flex items-center gap-x-3 py-4 cursor-pointer">
                             <svg class="size-4 xl:size-5">
                                 <use href="#logout"></use>
                             </svg>
