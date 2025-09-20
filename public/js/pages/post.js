@@ -1,4 +1,11 @@
-import {baseUrl, calculateRelativeTime, getUrlSearchParam, showToast} from "../utils/utils.js";
+import {
+    baseUrl,
+    calculateRelativeTime,
+    getFromLocalStorage,
+    getUrlSearchParam,
+    saveToLocalStorage,
+    showToast
+} from "../utils/utils.js";
 import {createNote, deleteNote, editNote, getPostById, handleBookmark} from "../utils/posts.js";
 import {isLogin} from "../utils/auth.js";
 import {openLoginModal} from "../utils/login.js";
@@ -29,6 +36,7 @@ window.addEventListener('load', async () => {
     const postPhotosContainerSwiperMobile = document.querySelector('.postPhotosContainerSwiperMobile');
     const postPhotosContainerMain = document.querySelector('.postPhotosContainerMain');
     const postPhotosContainerThumbs = document.querySelector('.postPhotosContainerThumbs');
+    const map = document.querySelector('#map');
 
     const id = getUrlSearchParam('id');
     let post = (await getPostById(id)).data.post;
@@ -108,7 +116,7 @@ window.addEventListener('load', async () => {
                 alert('لینک اشتراک گذاری کپی شد.');
             }
         });
-    })
+    });
 
     // note
     const postLastNote = post.note?.content;
@@ -171,7 +179,6 @@ window.addEventListener('load', async () => {
 
     });
 
-
     // bookmark
     let isBookmarked = post?.bookmarked;
 
@@ -231,6 +238,19 @@ window.addEventListener('load', async () => {
         }
     }
 
+
+    // Map
+    map.innerHTML = `
+        <iframe
+          class="w-full rounded"
+          height="350"
+          style="border:0"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=${post.map.x},${post.map.y}&hl=fa&z=13&output=embed">
+        </iframe>
+    `;
 
     // backToAllPosts
     backToAllPosts.addEventListener('click', () => {
@@ -337,4 +357,17 @@ window.addEventListener('load', async () => {
     swiperThumbs.update();
     swiperMobile.update();
 
+
+    // add to recent
+    const recentSeen = getFromLocalStorage('recent');
+
+    if (recentSeen) {
+        const isSeenBefore = recentSeen.find((recent) => recent === post._id);
+        if (!isSeenBefore) {
+            recentSeen.length === 10 ? recentSeen.shift() : '';
+            saveToLocalStorage('recent', [...recentSeen, post._id]);
+        }
+    }else {
+        saveToLocalStorage('recent', [post._id]);
+    }
 });

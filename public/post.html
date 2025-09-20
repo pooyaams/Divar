@@ -8,6 +8,7 @@
     <title>Document</title>
 
     <link rel="stylesheet" href="./vendor/swiperjs/swiper-bundle.min.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo.svg">
     <link rel="stylesheet" href="./css/helper.css">
     <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -234,7 +235,7 @@
                             </svg>
                             <div class="text-xs">یادداشت ها</div>
                         </div>
-                        <div class="flex items-center gap-x-2 px-3 py-3">
+                        <div data-page="recent" class="my-divar-item flex items-center gap-x-2 px-3 py-3">
                             <svg class="size-4">
                                 <use href="#history"></use>
                             </svg>
@@ -441,10 +442,8 @@
             </div>
 
             <!--map-->
-            <div class="py-4">
-                <iframe class="w-full h-80 rounded"
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d146.74385358160362!2d53.03915647100547!3d36.556496571330165!2m3!1f21.610579089962407!2f0!3f0!3m2!1i1024!2i768!4f35!5e1!3m2!1sen!2s!4v1757429110304!5m2!1sen!2s"
-                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div id="map" class="py-4">
+
             </div>
 
             <!--report-->
