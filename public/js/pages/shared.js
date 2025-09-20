@@ -105,7 +105,7 @@ window.addEventListener('load', async () => {
     });
 
     // mydivar mobile
-    mobileNavbarMyDivarBtn.addEventListener('click', () => {
+    mobileNavbarMyDivarBtn?.addEventListener('click', () => {
         mobileMyDivar.classList.remove('hidden');
     });
 

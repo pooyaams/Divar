@@ -1,50 +1,59 @@
 import {getBookmarkedPosts, handleBookmark} from "../../utils/posts.js";
-import {calculateRelativeTime, baseUrl} from "../../utils/utils.js";
+import {calculateRelativeTime, baseUrl, showQuestionModal} from "../../utils/utils.js";
+import Pagination from "../../utils/pagination.js";
 
 window.addEventListener('load', async () => {
     const loader = document.querySelector('#loader');
     const myBookmarksContainer = document.querySelector('#myBookmarksContainer');
 
-    let bookmarkedPosts = (await getBookmarkedPosts()).data.posts;
+    let {posts, paginationData} = await getBookmarkedPosts();
 
     loader.classList.add('hidden');
 
     // showPosts
-    showBookmarkedPosts(bookmarkedPosts, myBookmarksContainer);
+    showBookmarkedPosts(posts, myBookmarksContainer);
+
+    const pagination = new Pagination({
+        container: '#paginationContainer',
+        page: +paginationData.page,
+        totalPages: paginationData.totalPages,
+        onPageChange: async (newPage) => {
+            ({posts, paginationData} = await getBookmarkedPosts(newPage));
+            showBookmarkedPosts(posts, myBookmarksContainer);
+            document.documentElement.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            })
+        }
+    });
 
     myBookmarksContainer.addEventListener('click', (event) => {
         const deleteBtn = event.target.closest('.deleteBookmark');
         if (!deleteBtn) return;
 
-        Swal.fire({
-            title: 'نشان حذف شود؟',
-            icon: 'question',
-            showCancelButton: true,
-            cancelButtonText: 'خیر',
-            showConfirmButton: true,
-            confirmButtonText: 'بله',
-            reverseButtons: true,
-            customClass: {
-                popup: '!bg-bgGray',
-                title: '!text-xl !text-white',
-                confirmButton: '!bg-red !text-white !px-8 !py-2.5',
-                cancelButton: '!bg-transparent !border !border-secondary !text-secondary !px-8 !py-2'
+        showQuestionModal('نشان حذف شود؟', async () => {
+            await handleBookmark(deleteBtn.dataset.id, 'remove');
+            posts = posts.filter(post => post._id !== deleteBtn.dataset.id);
+
+            if (posts.length === 0 && +paginationData.page > 1) {
+                ({posts, paginationData} = await getBookmarkedPosts(+paginationData.page - 1));
+            }else {
+                ({posts, paginationData} = await getBookmarkedPosts(+paginationData.page));
             }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                handleBookmark(deleteBtn.dataset.id, 'remove');
-                bookmarkedPosts = bookmarkedPosts.filter(post => post._id !== deleteBtn.dataset.id);
-                showBookmarkedPosts(bookmarkedPosts, myBookmarksContainer);
-            }
-        });
+
+            pagination.reset(+paginationData.page, paginationData.totalPages);
+            showBookmarkedPosts(posts, myBookmarksContainer);
+        })
     });
 });
 
 const showBookmarkedPosts = (posts, parent) => {
     const noBookmark = document.querySelector('#noBookmark');
+    const paginationContainer = document.querySelector('#paginationContainer');
 
     if (posts.length) {
         noBookmark.classList.add('hidden');
+        paginationContainer.classList.remove('hidden');
         parent.classList.remove('hidden');
 
         parent.innerHTML = '';
@@ -100,6 +109,7 @@ const showBookmarkedPosts = (posts, parent) => {
     } else {
         noBookmark.classList.remove('hidden');
         parent.classList.add('hidden');
+        paginationContainer.classList.add('hidden');
     }
 
 }
