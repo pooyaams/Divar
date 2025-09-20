@@ -217,11 +217,11 @@ window.addEventListener('load', () => {
     });
 
     logoutBtn?.addEventListener('click', async () => {
-        logout();
+        logout('./main.html');
     });
 
     logoutBtnMobile?.addEventListener('click', async () => {
-        logout();
+        logout('./main.html');
     });
 
     const setLoginCodeTimer = (timerCount) => {
@@ -272,7 +272,7 @@ const openLoginModal = () => {
     showModal('login-modal');
 }
 
-const logout = () => {
+const logout = (destination) => {
     Swal.fire({
         title: 'از حساب خود خارج میشوید؟',
         icon: 'question',
@@ -290,7 +290,7 @@ const logout = () => {
     }).then((result) => {
         if (result.isConfirmed) {
             localStorage.removeItem('token');
-            location.href = 'main.html';
+            location.href = destination;
         }
     });
 }

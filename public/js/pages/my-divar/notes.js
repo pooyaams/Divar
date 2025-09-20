@@ -1,4 +1,4 @@
-import {deleteNote, getBookmarkedPosts, getUserNotes} from "../../utils/posts.js";
+import {deleteNote, getUserNotes} from "../../utils/posts.js";
 import {baseUrl, showQuestionModal} from "../../utils/utils.js";
 import Pagination from "../../utils/pagination.js";
 
