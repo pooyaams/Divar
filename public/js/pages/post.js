@@ -31,8 +31,7 @@ window.addEventListener('load', async () => {
     const postPhotosContainerThumbs = document.querySelector('.postPhotosContainerThumbs');
 
     const id = getUrlSearchParam('id');
-    let post = await getPostById(id);
-    post = post.data.post;
+    let post = (await getPostById(id)).data.post;
 
     loader.classList.add('hidden');
 
@@ -129,6 +128,9 @@ window.addEventListener('load', async () => {
     postNote.addEventListener('blur', async (event) => {
         const noteText = event.target.value;
 
+        post = (await getPostById(id)).data.post;
+        noteId = post.note?._id
+
         if (noteId) {
             if (noteText.trim() !== "") {
                 await editNote(noteId, noteText);
@@ -136,7 +138,9 @@ window.addEventListener('load', async () => {
                 await deleteNote(noteId);
             }
         } else {
-            await createNote(post._id, noteText);
+            if (noteText.trim() !== "") {
+                await createNote(post._id, noteText);
+            }
         }
 
         noteText !== "" ? noteDeleteBtn.classList.remove('hidden') : '';
