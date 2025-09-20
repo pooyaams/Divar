@@ -8,12 +8,14 @@ window.addEventListener('load', async () => {
     const verifyNationalCode = document.querySelector('#verifyNationalCode');
     const errorText = document.querySelector('#errorText');
     const verifyBtn = document.querySelector('#verifyBtn');
+    const verificationDate = document.querySelector('#verificationDate');
 
     const user = await getMe();
 
     if (user.verified) {
         notVerified.classList.add('hidden');
         verified.classList.remove('hidden');
+        verificationDate.innerHTML = user.verificationTime.slice(0, 10).split('-').reverse().join("-");
     }else {
         notVerified.classList.remove('hidden');
         verified.classList.add('hidden');
