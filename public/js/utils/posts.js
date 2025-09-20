@@ -54,7 +54,7 @@ const showPosts = (posts, parent) => {
                                     </div>
                                     <div class="time-location">
                                         <span class="red-text">${calculateRelativeTime(post.createdAt)}</span>
-                                        <span> در ${post.neighborhood.name}</span>
+                                        <span> در ${post.city.name}, ${post.neighborhood?.name}</span>
                                     </div>
                                 </div>
                             </div>
@@ -247,6 +247,22 @@ const getUserNotes = async (page = 1, limit = 10) => {
 
 }
 
+const getUserPosts = async (page = 1, limit = 10) => {
+    try {
+        const res = await fetch(`${baseUrl}/v1/user/posts?page=${page}&limit=${limit}`, {
+            headers: {
+                Authorization: `Bearer ${getToken()}`
+            }
+        });
+
+        const responseData = await res.json();
+
+        return {posts: responseData.data.posts, paginationData: responseData.data.pagination};
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export {
     getPosts,
     showPosts,
@@ -258,6 +274,7 @@ export {
     handleBookmark,
     createPost,
     getBookmarkedPosts,
-    getUserNotes
+    getUserNotes,
+    getUserPosts
 }
 

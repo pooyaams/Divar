@@ -181,7 +181,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="./posts.html" class="flex items-center gap-x-3 ">
+                        <a href="./posts.html" class="flex items-center gap-x-3 text-red">
                             <svg class="size-4 xl:size-5">
                                 <use href="#folder"></use>
                             </svg>
@@ -189,7 +189,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="./bookmarks.html" class="flex items-center gap-x-3 text-red">
+                        <a href="./bookmarks.html" class="flex items-center gap-x-3 ">
                             <svg class="size-4 xl:size-5">
                                 <use href="#bookmark"></use>
                             </svg>
@@ -268,18 +268,24 @@
         </aside>
 
         <!--main content-->
-        <main class="col-span-12 lg:col-span-10 main-content lg:pt-25">
+        <main class="min-h-[calc(100vh-56px)] lg:min-h-screen flex flex-col col-span-12 lg:col-span-10 main-content lg:pt-25">
             <div class="my-[13.5px] border-b border-secondary/10">
-                <div class="max-w-130 mx-auto flex items-center justify-center text-secondary text-sm max-md:text-xs">
-                    <button class="flex-1 py-4 border-b-3 border-red text-red cursor-pointer">همه</button>
-                    <button class="flex-1 py-4 border-red cursor-pointer">فعال</button>
-                    <button class="flex-1 py-4 border-red cursor-pointer">نیم کاره</button>
-                    <button class="flex-1 py-4 border-red cursor-pointer">غیر فعال</button>
+                <div id="postSortContainer" class="max-w-130 mx-auto flex items-center justify-center text-secondary text-sm max-md:text-xs">
+                    <button data-sort="all" class="postSort flex-1 py-4 border-b-3 border-red text-red cursor-pointer">همه</button>
+                    <button data-sort="published" class="postSort flex-1 py-4 border-red cursor-pointer">تایید شده</button>
+                    <button data-sort="rejected" class="postSort flex-1 py-4 border-red cursor-pointer">رد شده</button>
+                    <button data-sort="pending" class="postSort flex-1 py-4 border-red cursor-pointer">صف انتظار</button>
                 </div>
             </div>
-            <div id="myPostsContainer">
+            <div>
+                <div id="noPost" class="flex justify-center flex-col items-center hidden">
+                    <span class="text-secondary text-xs py-6">هیچ آگهی ایی یافت نشد.</span>
+                </div>
+                <div id="myPostsContainer" class="flex-1 space-y-4">
 
+                </div>
             </div>
+            <div id="paginationContainer" class="flex justify-center py-6"></div>
         </main>
     </div>
 </section>
@@ -288,7 +294,7 @@
 <div id="modal-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden"></div>
 
 <!--loader-->
-<div id="loader" class="w-full h-screen fixed inset-0 flex items-center justify-center bottom-16 bg-bgGray z-50 hidden">
+<div id="loader" class="w-full h-screen fixed inset-0 flex items-center justify-center bottom-16 bg-bgGray z-50">
     <div class="w-10 h-10 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div>
 </div>
 
@@ -297,5 +303,6 @@
 <script src="../js/pages/my-divar/shared.js" type="module"></script>
 <script src="../js/utils/citiesModal.js" type="module"></script>
 <script src="../js/script.js" type="module"></script>
+<script src="../js/pages/my-divar/posts.js" type="module"></script>
 </body>
 </html>
