@@ -82,6 +82,7 @@ window.addEventListener('load', async () => {
     const cityModalSearch = document.querySelector('#city-modal-search');
     const citiesModalSearchXBtn = document.querySelector('#citiesModalSearchXBtn');
     const postsContainer = document.querySelector('#postsContainer');
+    const slider = document.querySelector('#selected-cities-container');
 
     // cities modal
     const locations = await getAllLocations();
@@ -242,5 +243,31 @@ window.addEventListener('load', async () => {
         selectedCities = userCities;
         showSelectedCities(selectedCities);
         hideModal('cities-modal')
+    });
+
+    // cities modal selected cities scroll
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    slider?.addEventListener('mousedown', (e) => {
+        isDown = true;
+        slider.classList.add('cursor-grabbing');
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+    });
+    slider?.addEventListener('mouseleave', () => {
+        isDown = false;
+        slider.classList.remove('cursor-grabbing');
+    });
+    slider?.addEventListener('mouseup', () => {
+        isDown = false;
+        slider.classList.remove('cursor-grabbing');
+    });
+    slider?.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 1.5; // سرعت اسکرول
+        slider.scrollLeft = scrollLeft - walk;
     });
 });

@@ -36,6 +36,12 @@
     input[type='checkbox']{
         accent-color: black !important;
     }
+
+    input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #242424 inset !important;
+        -webkit-text-fill-color: hsla(0, 0%, 100%, 0.56) !important;
+    }
+
 }
 
 @layer components {

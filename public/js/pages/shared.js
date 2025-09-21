@@ -273,7 +273,6 @@ const showDivarMenu = async () => {
 
     if (await isLogin()) {
         const user = await getMe();
-        console.log(user)
         loginBtn?.classList.add('hidden');
         logoutBtn?.classList.remove('hidden');
         userInfo?.classList.remove('hidden', 'cursor-pointer');

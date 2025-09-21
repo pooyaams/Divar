@@ -19,6 +19,20 @@
         <path stroke-linecap="round" stroke-linejoin="round"
               d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
     </symbol>
+    <symbol id="magnifying-glass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+        <path fill-rule="evenodd"
+              d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+              clip-rule="evenodd"/>
+    </symbol>
+    <symbol id="chevron-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd"
+              d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+              clip-rule="evenodd"/>
+    </symbol>
+    <symbol id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+    </symbol>
     <symbol id="user" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
             stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round"
@@ -145,7 +159,7 @@
 
 <!--mobile header-->
 <header class="shadow-one block lg:hidden bg-bgGray sticky top-0 left-0 right-0 z-50">
-    <div class="flex items-center gap-x-2 py-4 px-2 text-secondary">
+    <div id="myDivarBackBtn" class="flex items-center gap-x-2 py-4 px-2 text-secondary">
         <svg class="size-6">
             <use href="#arrow-right"></use>
         </svg>
@@ -278,7 +292,7 @@
         </aside>
 
         <!--main content-->
-        <main class="min-h-[calc(100vh-56px)] lg:min-h-screen flex flex-col col-span-12 lg:col-span-10 main-content lg:pt-25">
+        <main class="min-h-[calc(100vh-56px)] lg:min-h-screen flex flex-col col-span-12 lg:col-span-10 main-content  lg:pt-25">
             <div class="my-[13.5px] border-b border-secondary/10">
                 <div id="postSortContainer" class="max-w-130 mx-auto flex items-center justify-center text-secondary text-sm max-md:text-xs">
                     <button data-sort="all" class="postSort flex-1 py-4 border-b-3 border-red text-red cursor-pointer">همه</button>
