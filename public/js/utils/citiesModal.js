@@ -96,17 +96,22 @@ window.addEventListener('load', async () => {
     // show cities modal
     citiesModalBtnLaptop?.addEventListener('click', () => {
         showModal('cities-modal');
+        cityModalSearch && (cityModalSearch.value = '');
+        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+        citiesModalSearchXBtn?.classList.add('hidden');
+
     });
 
     citiesModalBtnMobile?.addEventListener('click', () => {
         showModal('cities-modal');
+        cityModalSearch && (cityModalSearch.value = '');
+        showProvinces(locations.provinces, citiesModalContainer, selectedCities);
+        citiesModalSearchXBtn?.classList.add('hidden');
+
     });
 
     // show selected cities
     showSelectedCities(selectedCities);
-
-    // show all provinces
-    showProvinces(locations.provinces, citiesModalContainer, selectedCities);
 
     // show province cities
     document.addEventListener('click', (event) => {
@@ -226,8 +231,8 @@ window.addEventListener('load', async () => {
         citiesModalSubmit.innerHTML = '<div class="flex items-center justify-center"><div class="size-4 border-4 border-t-red border-gray-300 rounded-full animate-spin"></div></div>';
         citiesModalSubmit.setAttribute('disabled', 'true');
 
-        const posts = await getPosts();
-        showPosts(posts.data.posts, postsContainer);
+        saveToLocalStorage('refreshPosts', Date.now());
+        window.dispatchEvent(new StorageEvent("storage", { key: "refreshPosts" }));
 
         citiesModalSubmit.innerHTML = 'تایید';
         citiesModalSubmit.setAttribute('disabled', 'false');

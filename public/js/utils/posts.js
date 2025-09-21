@@ -1,10 +1,10 @@
 import {baseUrl, calculateRelativeTime, getToken, getUrlSearchParam, showToast} from "./utils.js";
 import {prepareCities} from "./cities.js";
 
-const getPosts = async () => {
+const getPosts = async (page = 1, limit = 21) => {
     const cities = prepareCities();
 
-    let api = `${baseUrl}/v1/post/?city=${cities}`;
+    let api = `${baseUrl}/v1/post/?city=${cities}&page=${page}&limit=${limit}`;
     const categoryId = getUrlSearchParam('category');
     const search = getUrlSearchParam('search');
     const exchange = getUrlSearchParam('exchange');
@@ -34,8 +34,11 @@ const getPosts = async () => {
     }
 }
 
-const showPosts = (posts, parent) => {
-    parent && (parent.innerHTML = "");
+const showPosts = (posts, parent, append = false) => {
+
+    if (!append) {
+        parent && (parent.innerHTML = "");
+    }
 
     if (posts.length) {
         parent && (parent.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3');
