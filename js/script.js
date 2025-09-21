@@ -7,7 +7,7 @@ const mobileSearchModal = document.querySelector('#mobile-search-modal');
 const mobileSearchBack = document.querySelector('#mobile-search-back');
 const mobileSearchInput = document.querySelector('#mobile-search-input');
 const mobileNavbarItem = document.querySelectorAll('.mobile-navbar-item');
-const slider = document.querySelector('#selected-cities-container');
+
 
 document.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn"); // کلاس دکمه‌هات
@@ -68,28 +68,3 @@ mobileNavbarItem?.forEach((btn) => {
     });
 });
 
-// cities modal selected cities scroll
-let isDown = false;
-let startX;
-let scrollLeft;
-slider?.addEventListener('mousedown', (e) => {
-    isDown = true;
-    slider.classList.add('cursor-grabbing');
-    startX = e.pageX - slider.offsetLeft;
-    scrollLeft = slider.scrollLeft;
-});
-slider?.addEventListener('mouseleave', () => {
-    isDown = false;
-    slider.classList.remove('cursor-grabbing');
-});
-slider?.addEventListener('mouseup', () => {
-    isDown = false;
-    slider.classList.remove('cursor-grabbing');
-});
-slider?.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - slider.offsetLeft;
-    const walk = (x - startX) * 1.5; // سرعت اسکرول
-    slider.scrollLeft = scrollLeft - walk;
-});

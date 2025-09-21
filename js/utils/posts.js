@@ -35,12 +35,12 @@ const getPosts = async () => {
 }
 
 const showPosts = (posts, parent) => {
-    parent.innerHTML = "";
+    parent && (parent.innerHTML = "");
 
     if (posts.length) {
-        parent.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3';
+        parent && (parent.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3');
         posts.forEach((post) => {
-            parent.insertAdjacentHTML("beforeend",
+            parent?.insertAdjacentHTML("beforeend",
                 `
                 <div class="ad-card">
                     <article>
@@ -80,8 +80,8 @@ const showPosts = (posts, parent) => {
             );
         });
     } else {
-        parent.className = 'flex items-center justify-center mt-20';
-        parent.insertAdjacentHTML("beforeend",
+        parent && (parent.className = 'flex items-center justify-center mt-20');
+        parent?.insertAdjacentHTML("beforeend",
             `
                 <span class="font-bold text-red text-xl">آگهی یافت نشد.</span>
             `
