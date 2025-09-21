@@ -1,8 +1,9 @@
-import {getAndShowPosts, getPosts, showPosts} from "../utils/posts.js";
+import {getPosts, showPosts} from "../utils/posts.js";
 import {deleteUrlSearchParam, getFromLocalStorage, getUrlSearchParam, setUrlSearchParam} from "../utils/utils.js";
 import {getCategories, showCategories} from "../utils/categories.js";
 
 const loader = document.querySelector('#loader');
+const postsLoader = document.querySelector('#postsLoader');
 const postsContainer = document.querySelector('#postsContainer');
 const categoryContainer = document.querySelector('#categoryContainer');
 const hasPic = document.querySelector('#has-picture');
@@ -10,6 +11,10 @@ const hasExchange = document.querySelector('#has-exchange');
 const minPrice = document.querySelector('#minPrice');
 const maxPrice = document.querySelector('#maxPrice');
 const priceInputX = document.querySelectorAll('.price-input-x');
+
+let page = 1;
+let totalPage = null;
+let loading = false;
 
 window.addEventListener('load', async () => {
     const cities = getFromLocalStorage('cities');
@@ -26,8 +31,25 @@ window.addEventListener('load', async () => {
     loader.classList.add('hidden');
 
     showPosts(posts, postsContainer);
-
     showCategories(categories, categoryContainer);
+
+    window.addEventListener('scroll', () => {
+        const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
+        if (nearBottom && !loading) {
+            loadMorePosts(false);
+        }
+    });
+
+    window.addEventListener('storage', (event) => {
+        console.log(event.key)
+        if (event.key === 'refreshPosts') {
+            page = 1;
+            totalPage = null;
+            loading = false;
+
+            loadMorePosts(true);
+        }
+    })
 
     // static filters
     const maxPriceValue = getUrlSearchParam('maxPrice');
@@ -35,19 +57,23 @@ window.addEventListener('load', async () => {
 
     if (getUrlSearchParam('exchange')) {
         hasExchange.checked = true;
-        await getAndShowPosts(postsContainer);
+
+        page = 1;
+        await loadMorePosts(true);
     }
     if (maxPriceValue) {
         maxPrice.value = Number(maxPriceValue).toLocaleString();
         maxPrice.nextElementSibling.classList.add('hidden');
         maxPrice.nextElementSibling.nextElementSibling.classList.remove('hidden');
-        await getAndShowPosts(postsContainer);
+        page = 1;
+        await loadMorePosts(true);
     }
     if (minPriceValue) {
         minPrice.value = Number(minPriceValue).toLocaleString();
         minPrice.nextElementSibling.classList.add('hidden');
         minPrice.nextElementSibling.nextElementSibling.classList.remove('hidden');
-        await getAndShowPosts(postsContainer);
+        page = 1;
+        await loadMorePosts(true);
     }
 
     priceFilterInput?.forEach((input) => {
@@ -77,7 +103,8 @@ window.addEventListener('load', async () => {
             svg.classList.add('hidden');
             deleteUrlSearchParam(`${input.id}`, false);
 
-            await getAndShowPosts(postsContainer);
+            page = 1;
+            await loadMorePosts(true);
         })
     });
 
@@ -97,7 +124,8 @@ window.addEventListener('load', async () => {
             deleteUrlSearchParam('exchange', false);
         }
 
-        await getAndShowPosts(postsContainer);
+        page = 1;
+        await loadMorePosts(true);
     });
     minPrice.addEventListener('blur', async () => {
         if (minPrice.value.trim() !== ""){
@@ -106,7 +134,8 @@ window.addEventListener('load', async () => {
             deleteUrlSearchParam('minPrice', false);
         }
 
-        await getAndShowPosts(postsContainer);
+        page = 1;
+        await loadMorePosts(true);
     });
     maxPrice.addEventListener('blur', async () => {
         if (maxPrice.value.trim() !== ""){
@@ -115,7 +144,8 @@ window.addEventListener('load', async () => {
             deleteUrlSearchParam('maxPrice', false);
         }
 
-        await getAndShowPosts(postsContainer);
+        page = 1;
+        await loadMorePosts(true);
     });
     minPrice.addEventListener('keyup', async (e) => {
         if (e.keyCode === 13){
@@ -125,7 +155,8 @@ window.addEventListener('load', async () => {
                 deleteUrlSearchParam('minPrice', false);
             }
 
-            await getAndShowPosts(postsContainer);
+            page = 1;
+            await loadMorePosts(true);
         }
     });
     maxPrice.addEventListener('keyup', async (e) => {
@@ -136,13 +167,15 @@ window.addEventListener('load', async () => {
                 deleteUrlSearchParam('maxPrice', false);
             }
 
-            await getAndShowPosts(postsContainer);
+            page = 1;
+            await loadMorePosts(true);
         }
     });
     priceInputX.forEach((x) => {
         x.addEventListener('click', async (event) => {
             x.parentElement.querySelector('input').value = '';
-            await getAndShowPosts(postsContainer);
+            page = 1;
+            await loadMorePosts(true);
         });
     });
 
@@ -154,7 +187,23 @@ window.addEventListener('load', async () => {
             filterPosts(posts);
         });
     });
-
 });
+
+const loadMorePosts = async (reset = false) => {
+    if (loading) return;
+    if (totalPage && page >= totalPage) return;
+
+    postsLoader.classList.remove('hidden');
+    loading = true;
+
+    const postsData = await getPosts(page + 1);
+    page = +postsData.data.pagination.page;
+    totalPage = postsData.data.pagination.totalPages;
+    const posts = postsData.data.posts;
+
+    showPosts(posts, postsContainer, !reset);
+    postsLoader.classList.add('hidden');
+    loading = false;
+}
 
 
