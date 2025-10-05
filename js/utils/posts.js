@@ -52,12 +52,12 @@ const showPosts = (posts, parent, append = false) => {
                                 <h3 class="title">${post.title}</h3>
                                 <div class="card-footer">
                                     <div class="details">
-                                        <p>${post.dynamicFields[0].data}</p>
+                                        <p>${post.dynamicFields[0]?.data}</p>
                                         <p>${post.price === 0 ? 'توافقی' : post.price.toLocaleString() + ' تومان '}</p>
                                     </div>
                                     <div class="time-location">
                                         <span class="red-text">${calculateRelativeTime(post.createdAt)}</span>
-                                        <span> در ${post.city.name}, ${post.neighborhood?.name}</span>
+                                        <span> در ${post.city.name}${post.neighborhood?.name !== 'not found' && post.neighborhood?.name !== 'تمام شهر' ? ', ' + post.neighborhood?.name : ""}</span>
                                     </div>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@ const showPosts = (posts, parent, append = false) => {
                                 ${
                     post.pics.length ?
                         `
-                                            <img src="${baseUrl}/${post.pics[0].path}" alt="">
+                                            <img class="size-full" src="${baseUrl}/${post.pics[0].path}" alt="">
                                         `
                         :
                         `

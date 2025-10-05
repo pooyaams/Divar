@@ -16,7 +16,7 @@ window.addEventListener('load', async () => {
         const isCitiesModalExists = document.querySelector('#cities-modal');
         const citiesModalTemplate = `
             <!--cities modal-->
-            <section id="cities-modal" class="fixed inset-0 flex justify-center items-center z-40 hidden">
+            <section id="cities-modal" class="fixed inset-0 flex justify-center items-center z-60 hidden">
                 <div class="w-full md:w-125 max-md:h-dvh max-md:overflow-auto">
                     <div class="bg-bgGray rounded-md shadow-box">
                         <header class="sticky top-0 bg-bgGray flex flex-col gap-y-5 py-6 px-4 sm:px-8 shadow-one z-50">

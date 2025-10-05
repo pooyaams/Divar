@@ -305,6 +305,9 @@
   .z-50 {
     z-index: 50;
   }
+  .z-60 {
+    z-index: 60;
+  }
   .z-100 {
     z-index: 100;
   }
@@ -1194,8 +1197,8 @@
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
   }
-  .pt-12 {
-    padding-top: calc(var(--spacing) * 12);
+  .pt-15 {
+    padding-top: calc(var(--spacing) * 15);
   }
   .pt-25 {
     padding-top: calc(var(--spacing) * 25);
@@ -1953,6 +1956,11 @@
       padding-block: calc(var(--spacing) * 6);
     }
   }
+  .max-lg\:pb-20 {
+    @media (width < 64rem) {
+      padding-bottom: calc(var(--spacing) * 20);
+    }
+  }
   .max-lg\:text-sm {
     @media (width < 64rem) {
       font-size: var(--text-sm);
@@ -2275,15 +2283,15 @@
           line-height: calc(var(--spacing) * 7);
         }
       }
-      .details {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+      .details p {
+        padding-block: calc(var(--spacing) * 1);
+        font-size: var(--text-xs);
+        line-height: var(--tw-leading, var(--text-xs--line-height));
+        @media (width >= 64rem) {
+          font-size: 13px;
+        }
       }
       .time-location {
-        overflow: hidden !important;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         padding-right: calc(var(--spacing) * 0.5);
         font-size: var(--text-xs);
         line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -2294,8 +2302,7 @@
           font-weight: var(--font-weight-normal);
         }
         @media (width >= 64rem) {
-          font-size: var(--text-sm);
-          line-height: var(--tw-leading, var(--text-sm--line-height));
+          font-size: 13px;
         }
         .red-text {
           color: #d14757;
@@ -2306,7 +2313,8 @@
       position: relative;
       display: flex;
       height: calc(var(--spacing) * 34);
-      min-width: calc(var(--spacing) * 34);
+      width: calc(var(--spacing) * 34);
+      flex-shrink: 0;
       justify-content: center;
       img {
         margin-right: calc(var(--spacing) * 1);
