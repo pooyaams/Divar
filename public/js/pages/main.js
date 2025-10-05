@@ -35,13 +35,12 @@ window.addEventListener('load', async () => {
 
     window.addEventListener('scroll', () => {
         const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
-        if (nearBottom && !loading) {
+        if (nearBottom && !loading && posts.length) {
             loadMorePosts(false);
         }
     });
 
     window.addEventListener('storage', (event) => {
-        console.log(event.key)
         if (event.key === 'refreshPosts') {
             page = 1;
             totalPage = null;
@@ -201,7 +200,10 @@ const loadMorePosts = async (reset = false) => {
     totalPage = postsData.data.pagination.totalPages;
     const posts = postsData.data.posts;
 
-    showPosts(posts, postsContainer, !reset);
+    if(posts.length) {
+        showPosts(posts, postsContainer, !reset);
+    }
+
     postsLoader.classList.add('hidden');
     loading = false;
 }

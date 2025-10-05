@@ -69,19 +69,14 @@
                 @apply text-sm md:text-base/7 line-clamp-2 font-bold overflow-hidden text-primary ;
             }
 
-            .details {
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
+            .details p {
+                @apply text-xs lg:text-[13px] py-1
             }
 
             .time-location {
 
-                overflow: hidden !important;
-                text-overflow: ellipsis;
-                white-space: nowrap;
 
-                @apply pr-0.5 text-xs lg:text-sm font-bold md:font-normal ;
+                @apply pr-0.5 text-xs lg:text-[13px] font-bold md:font-normal ;
 
                 .red-text {
                     @apply text-[#d14757];
@@ -92,7 +87,7 @@
 
         .image {
 
-            @apply relative min-w-34 h-34 flex justify-center;
+            @apply relative w-34 h-34 flex justify-center shrink-0;
 
             img {
                 @apply mr-1 rounded-sm;
