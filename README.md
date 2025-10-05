@@ -7,7 +7,7 @@ The backend is deployed on **Liara** and provides secure OTP-based authenticatio
 
 ## 🔗 Live Demo
 
-👉 **Demo Link:** _[Add your deployment URL here]_
+👉 **Demo Link:** _[Check Here](https://pooyaams.github.io/Divar/)_
 
 ---
 
